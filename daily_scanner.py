@@ -217,7 +217,12 @@ def fetch_book(token_id: str):
 
 
 def scan_football_polymarket(state):
-    tags = ["premier-league", "la-liga", "serie-a", "bundesliga"]
+    tags = [
+        "soccer", "premier-league", "la-liga", "serie-a", "bundesliga",
+        "ligue-1", "champions-league", "europa-league", "primeira-liga",
+        "efl-championship", "scottish-premiership", "mls", "copa-del-rey",
+        "fa-cup", "brazil",
+    ]
     raw_matches = {}
     for tag in tags:
         try:
@@ -251,7 +256,7 @@ def scan_football_polymarket(state):
                 if toks:
                     raw_matches[base]["markets"].append({"question": m.get("question", ""), "kind": parsed[0], "param": parsed[1], "token": toks[0]})
 
-    matches = sorted(raw_matches.values(), key=lambda x: len(x["markets"]), reverse=True)[:10]
+    matches = sorted(raw_matches.values(), key=lambda x: len(x["markets"]), reverse=True)[:20]
     all_toks = list({m["token"] for mt in matches for m in mt["markets"]})
     books = {}
     with ThreadPoolExecutor(max_workers=14) as ex:
@@ -325,6 +330,133 @@ def scan_football_polymarket(state):
 
     approved.sort(key=lambda r: r["ev_adj_pct"], reverse=True)
     return modeled_summary, approved, flagged
+
+
+def _nhl_prob(lh: float, la: float, kind: str, param: float) -> float:
+    ph = np.array([poisson.pmf(i, lh) for i in range(13)])
+    pa = np.array([poisson.pmf(j, la) for j in range(13)])
+    g = np.outer(ph, pa)
+    if kind == "team0_ml":
+        # Away wins in regulation + 50% of ties (OT/shootout approximation)
+        return float(np.triu(g, 1).sum() + 0.5 * np.trace(g))
+    if kind == "over":
+        return float(sum(g[i, j] for i in range(13) for j in range(13) if i + j > param))
+    if kind == "away_spread":
+        return float(sum(g[i, j] for i in range(13) for j in range(13) if j + param > i))
+    if kind == "home_spread":
+        return float(sum(g[i, j] for i in range(13) for j in range(13) if i + param > j))
+    return 0.5
+
+
+def scan_nhl_polymarket(state):
+    """Scan ultra-liquid NHL games ($1.2M+ 24h volume) via Poisson inversion with OT tie-split."""
+    try:
+        r = requests.get(
+            "https://gamma-api.polymarket.com/events",
+            params={"active": "true", "closed": "false", "tag_slug": "nhl", "limit": 15, "order": "volume24hr", "ascending": "false"},
+            headers=HEADERS, timeout=8,
+        )
+        evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
+    except Exception:
+        evs = []
+
+    games = []
+    for e in evs:
+        title = e.get("title", "")
+        if " vs. " not in title:
+            continue
+        parts = title.split(" vs. ")
+        if len(parts) != 2:
+            continue
+        t0, t1 = parts[0].strip(), parts[1].strip()
+        mkts = []
+        for m in (e.get("markets") or []):
+            q = m.get("question", "")
+            ql = q.lower().strip()
+            if any(k in ql for k in ["1p", "2p", "3p", "period", "goal scorer", "shot", "point"]):
+                continue
+            parsed = None
+            if ql == f"{t0.lower()} vs. {t1.lower()}":
+                parsed = ("team0_ml", 0.0)
+            else:
+                mo = re.search(r"vs\.?.+?:\s*o/u\s*([0-9]+(?:\.[0-9]+)?)$", ql)
+                if mo:
+                    parsed = ("over", float(mo.group(1)))
+                else:
+                    ms = re.search(r"spread:\s*(.+?)\s*\(([+-]?[0-9]+(?:\.[0-9]+)?)\)$", ql)
+                    if ms:
+                        tn, val = ms.group(1).strip(), float(ms.group(2))
+                        if t1.lower() in tn or tn in t1.lower():
+                            parsed = ("home_spread", val)
+                        elif t0.lower() in tn or tn in t0.lower():
+                            parsed = ("away_spread", val)
+            if not parsed:
+                continue
+            try:
+                toks = json.loads(m.get("clobTokenIds") or "[]")
+            except Exception:
+                continue
+            if toks:
+                mkts.append({"question": q, "kind": parsed[0], "param": parsed[1], "token": toks[0]})
+        if len(mkts) >= 4:
+            games.append({"event": title, "mkts": mkts})
+
+    all_toks = list({m["token"] for g in games for m in g["mkts"]})
+    books = {}
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futs = {ex.submit(fetch_book, t): t for t in all_toks}
+        for fut in as_completed(futs):
+            v = fut.result()
+            if v:
+                books[futs[fut]] = v
+
+    modeled, approved, flagged = [], [], []
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    for g in games:
+        linked = [{**m, **books[m["token"]]} for m in g["mkts"] if m["token"] in books]
+        anchors = [x for x in linked if x["spread"] <= 0.03 and x["depth_2c"] >= 100.0 and 0.10 <= x["mid"] <= 0.90]
+        if len(anchors) < 4:
+            continue
+
+        def loss(params):
+            lh, la = params
+            return sum((math.log1p(a["depth_2c"]) / max(a["spread"], 0.01)) * (_nhl_prob(lh, la, a["kind"], a["param"]) - a["mid"]) ** 2 for a in anchors)
+
+        res = minimize(loss, x0=[3.1, 2.9], bounds=[(1.0, 5.5), (1.0, 5.5)], method="L-BFGS-B")
+        lh, la = float(res.x[0]), float(res.x[1])
+        modeled.append({"event": g["event"], "tag": "nhl", "lh": round(lh, 2), "la": round(la, 2), "n_anchors": len(anchors)})
+
+        for x in linked:
+            if x["spread"] > MAX_SPREAD or x["depth_2c"] < MIN_DEPTH_2C_USD:
+                continue
+            fair_p = _nhl_prob(lh, la, x["kind"], x["param"])
+            adj_p = max(0.01, fair_p - PROB_HAIRCUT)
+            maker_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
+            if MIN_PRICE <= maker_px <= MAX_PRICE:
+                eff_odd = 1.0 / maker_px
+                ev_m = adj_p * eff_odd - 1.0
+                if ev_m >= MIN_EV_MAKER_ADJ:
+                    b_net = eff_odd - 1.0
+                    fk = (b_net * adj_p - (1.0 - adj_p)) / b_net
+                    stake = min(state["bankroll"] * MAX_BET_PCT, max(0.0, state["bankroll"] * fk * KELLY_FRACTION))
+                    shares = max(5.0, round(stake / maker_px, 1)) if (5.0 * maker_px) <= state["bankroll"] * 0.035 else 0.0
+                    stake_final = round(shares * maker_px, 2)
+                    rec = {
+                        "date_utc": today_str, "venue": "Polymarket", "sport": "NHL",
+                        "event": g["event"], "pick": x["question"], "mode": "MAKER_0%",
+                        "exec_price": maker_px, "eff_odd": round(eff_odd, 3),
+                        "fair_p_pct": round(fair_p * 100.0, 1), "adj_p_pct": round(adj_p * 100.0, 1),
+                        "ev_adj_pct": round(ev_m * 100.0, 2), "stake_usd": stake_final,
+                        "shares": shares, "depth_2c_usd": x["depth_2c"], "spread": x["spread"],
+                    }
+                    if ev_m > MAX_SANITY_EV:
+                        flagged.append(rec)
+                    elif stake_final > 0:
+                        approved.append(rec)
+
+    approved.sort(key=lambda r: r["ev_adj_pct"], reverse=True)
+    return modeled, approved, flagged
 
 
 def scan_nba_rebounds_watchlist(bankroll: float):
@@ -457,14 +589,23 @@ def main():
         print("STOP-DRAWDOWN TRIGGERED — No new entries allowed until manual model review.")
         return
 
-    # 1. Football Dixon-Coles Inversion on Polymarket
+    # 1. Global Football Dixon-Coles Inversion on Polymarket
     modeled, approved, flagged = scan_football_polymarket(st)
-    print(f"[1] POLYMARKET FUTEBOL (Dixon-Coles, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
+    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 15 ligas/tags, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
     print(f"    Jogos qualificados analisados: {len(modeled)}")
     for m in modeled:
         print(f"      - {m['event']} [{m['tag']}] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
 
-    # Log new approved signals respecting daily exposure & order caps
+    # 2. NHL Poisson Inversion on Polymarket (SHADOW MODE until OT/empty-net tail bias is calibrated)
+    nhl_modeled, nhl_approved, nhl_flagged = scan_nhl_polymarket(st)
+    print(f"\n[2] POLYMARKET NHL — MODO SHADOW/OBSERVAÇÃO (não grava no ledger até calibrar OT/O/U 7.5):")
+    print(f"    Jogos qualificados analisados: {len(nhl_modeled)} | Alertas shadow: {len(nhl_approved)}")
+    for m in nhl_modeled:
+        print(f"      - {m['event']} [nhl] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
+
+    all_flagged = flagged + nhl_flagged
+
+    # Log ONLY calibrated Global Football signals respecting daily exposure & order caps
     rem_exp = max(0.0, st["bankroll"] * MAX_DAILY_PCT - st["today_exposure"])
     rem_orders = max(0, MAX_DAILY_ORDERS - st["today_orders"])
     logged = []
@@ -479,15 +620,15 @@ def main():
         rem_orders -= 1
         logged.append(rec)
 
-    print(f"\n    Sinais APROVADOS (EV_Maker ajustado >= +{MIN_EV_MAKER_ADJ*100:.0f}%): {len(approved)} | Novos registrados: {len(logged)}")
+    print(f"\n    SINAIS FUTEBOL APROVADOS (EV_Maker ajustado >= +{MIN_EV_MAKER_ADJ*100:.0f}%): {len(approved)} | Novos registrados: {len(logged)}")
     for r in approved:
-        print(f"      [MAKER 0%] {r['event']} | {r['pick']} @ {r['exec_price']:.2f} (odd {r['eff_odd']:.2f}) | Fair {r['fair_p_pct']:.1f}% -> Adj {r['adj_p_pct']:.1f}% | EV {r['ev_adj_pct']:+.2f}% | Stake ${r['stake_usd']:.2f} ({r['shares']:.1f} sh)")
-    if flagged:
-        print(f"    Bloqueados por FLAG_NEWS_CHECK (EV > +{MAX_SANITY_EV*100:.0f}%): {len(flagged)}")
+        print(f"      [MAKER 0%] [{r['sport']}] {r['event']} | {r['pick']} @ {r['exec_price']:.2f} (odd {r['eff_odd']:.2f}) | Fair {r['fair_p_pct']:.1f}% -> Adj {r['adj_p_pct']:.1f}% | EV {r['ev_adj_pct']:+.2f}% | Stake ${r['stake_usd']:.2f} ({r['shares']:.1f} sh)")
+    if all_flagged:
+        print(f"    Bloqueados por FLAG_NEWS_CHECK (EV > +{MAX_SANITY_EV*100:.0f}%): {len(all_flagged)}")
 
-    # 2. NBA Player Rebounds watchlist for manual .bet.br odds check
+    # 3. NBA Player Rebounds watchlist for manual .bet.br odds check
     nba_watch = scan_nba_rebounds_watchlist(st["bankroll"])
-    print(f"\n[2] WATCHLIST NBA REBOTES (PAPER TRADING em casas .bet.br — conferir odd real >= Min Odd):")
+    print(f"\n[3] WATCHLIST NBA REBOTES (PAPER TRADING em casas .bet.br — conferir odd real >= Min Odd):")
     for w in nba_watch:
         print(f"      {w['player'][:20]:<21} {w['match']:<11} {w['lean']:<10} (L10 {w['avg_l10']} | v2 {w['proj_v2']}) | AdjP {w['adj_p_pct']:.1f}% | MinOdd +4%: {w['min_odd_ev4']:.2f} | Stake ${w['stake_usd']:.2f}")
 
@@ -498,7 +639,9 @@ def main():
             "bankroll_state": {k: v for k, v in st.items() if k != "existing_keys"},
             "football_modeled": modeled,
             "football_approved_maker": approved,
-            "football_flagged_news": flagged,
+            "nhl_modeled": nhl_modeled,
+            "nhl_approved_maker": nhl_approved,
+            "flagged_news": all_flagged,
             "nba_betbr_watchlist": nba_watch,
         }, f, indent=2, ensure_ascii=False)
     print(f"\nSaved: {out_path}\nLedger: {LEDGER_PATH}")
