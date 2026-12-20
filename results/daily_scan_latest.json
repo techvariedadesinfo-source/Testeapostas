@@ -1,0 +1,94 @@
+{
+  "generated_at_utc": "2026-12-20 23:10 UTC",
+  "bankroll_state": {
+    "bankroll": 100.0,
+    "peak": 100.0,
+    "dd_pct": 0.0,
+    "n_settled": 0,
+    "n_pending": 0,
+    "roi_pct": 0.0,
+    "paused": false,
+    "today_exposure": 0.0,
+    "today_orders": 0
+  },
+  "football_modeled": [
+    {
+      "event": "Chelsea FC vs. Aston Villa FC",
+      "tag": "premier-league",
+      "lh": 1.84,
+      "la": 1.42,
+      "n_anchors": 12
+    },
+    {
+      "event": "Athletic Club vs. Real Betis Balompié",
+      "tag": "la-liga",
+      "lh": 1.79,
+      "la": 1.2,
+      "n_anchors": 12
+    }
+  ],
+  "football_approved_maker": [],
+  "football_flagged_news": [],
+  "nba_betbr_watchlist": [
+    {
+      "player": "Aday Mara",
+      "match": "OKC @ ATL",
+      "lean": "Under 9.5",
+      "avg_l10": 9.6,
+      "proj_v2": 7.8,
+      "adj_p_pct": 67.9,
+      "min_odd_ev4": 1.53,
+      "stake_usd": 2.0
+    },
+    {
+      "player": "Collin Murray-Boyles",
+      "match": "HOU @ TOR",
+      "lean": "Under 5.5",
+      "avg_l10": 5.9,
+      "proj_v2": 4.2,
+      "adj_p_pct": 70.8,
+      "min_odd_ev4": 1.47,
+      "stake_usd": 2.0
+    },
+    {
+      "player": "Kawhi Leonard",
+      "match": "HOU @ TOR",
+      "lean": "Under 6.5",
+      "avg_l10": 6.7,
+      "proj_v2": 5.0,
+      "adj_p_pct": 70.7,
+      "min_odd_ev4": 1.47,
+      "stake_usd": 2.0
+    },
+    {
+      "player": "Anthony Davis",
+      "match": "WSH @ BKN",
+      "lean": "Under 12.5",
+      "avg_l10": 12.8,
+      "proj_v2": 11.2,
+      "adj_p_pct": 63.3,
+      "min_odd_ev4": 1.64,
+      "stake_usd": 2.0
+    },
+    {
+      "player": "Chet Holmgren",
+      "match": "OKC @ ATL",
+      "lean": "Under 11.5",
+      "avg_l10": 11.2,
+      "proj_v2": 9.6,
+      "adj_p_pct": 67.7,
+      "min_odd_ev4": 1.54,
+      "stake_usd": 2.0
+    },
+    {
+      "player": "Jalen Johnson",
+      "match": "OKC @ ATL",
+      "lean": "Under 8.5",
+      "avg_l10": 8.7,
+      "proj_v2": 7.4,
+      "adj_p_pct": 64.7,
+      "min_odd_ev4": 1.61,
+      "stake_usd": 2.0
+    }
+  ]
+}

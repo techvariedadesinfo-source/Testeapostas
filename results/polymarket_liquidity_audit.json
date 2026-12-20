@@ -1,0 +1,540 @@
+{
+  "tag_stats": {
+    "NBA": {
+      "n_events": 12,
+      "n_match_events": 10,
+      "sample_vol24": 230466,
+      "sample_liq": 6722557
+    },
+    "NFL": {
+      "n_events": 12,
+      "n_match_events": 11,
+      "sample_vol24": 978252,
+      "sample_liq": 24277642
+    },
+    "Futebol (EPL)": {
+      "n_events": 12,
+      "n_match_events": 12,
+      "sample_vol24": 584905,
+      "sample_liq": 5132481
+    },
+    "Futebol (La Liga)": {
+      "n_events": 12,
+      "n_match_events": 12,
+      "sample_vol24": 237929,
+      "sample_liq": 6575607
+    },
+    "Futebol (Serie A)": {
+      "n_events": 12,
+      "n_match_events": 0,
+      "sample_vol24": 17342,
+      "sample_liq": 980810
+    },
+    "Futebol (UCL)": {
+      "n_events": 12,
+      "n_match_events": 0,
+      "sample_vol24": 25180,
+      "sample_liq": 11482881
+    },
+    "NHL": {
+      "n_events": 12,
+      "n_match_events": 9,
+      "sample_vol24": 70113,
+      "sample_liq": 2832048
+    },
+    "UFC / MMA": {
+      "n_events": 12,
+      "n_match_events": 0,
+      "sample_vol24": 14455,
+      "sample_liq": 125515
+    },
+    "Esports (Geral)": {
+      "n_events": 12,
+      "n_match_events": 12,
+      "sample_vol24": 2188781,
+      "sample_liq": 917168
+    },
+    "CS2": {
+      "n_events": 1,
+      "n_match_events": 0,
+      "sample_vol24": 0,
+      "sample_liq": 780
+    },
+    "Valorant": {
+      "n_events": 12,
+      "n_match_events": 8,
+      "sample_vol24": 211743,
+      "sample_liq": 273807
+    },
+    "Dota 2": {
+      "n_events": 12,
+      "n_match_events": 12,
+      "sample_vol24": 389507,
+      "sample_liq": 532743
+    },
+    "LoL": {
+      "n_events": 12,
+      "n_match_events": 0,
+      "sample_vol24": 4475,
+      "sample_liq": 10927
+    }
+  },
+  "by_tag": {
+    "NBA": [
+      {
+        "mtype": "Moneyline/Match",
+        "n": 3,
+        "med_spread": 0.01,
+        "med_depth_2c": 10650.1,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Player Prop",
+        "n": 4,
+        "med_spread": 0.48,
+        "med_depth_2c": 158.5,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Totals/O-U",
+        "n": 4,
+        "med_spread": 0.01,
+        "med_depth_2c": 5071.0,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 5,
+        "med_spread": 0.01,
+        "med_depth_2c": 5729.9,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      }
+    ],
+    "NFL": [
+      {
+        "mtype": "Moneyline/Match",
+        "n": 4,
+        "med_spread": 0.245,
+        "med_depth_2c": 11476.7,
+        "liquid_4c_25usd_pct": 50.0,
+        "tight_2c_100usd_pct": 50.0
+      },
+      {
+        "mtype": "Other",
+        "n": 4,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 4,
+        "med_spread": 0.02,
+        "med_depth_2c": 63686.2,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 75.0
+      },
+      {
+        "mtype": "Totals/O-U",
+        "n": 2,
+        "med_spread": 0.079,
+        "med_depth_2c": 18.9,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Player Prop",
+        "n": 2,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "Futebol (EPL)": [
+      {
+        "mtype": "Moneyline/Match",
+        "n": 6,
+        "med_spread": 0.01,
+        "med_depth_2c": 80228.7,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 2,
+        "med_spread": 0.006,
+        "med_depth_2c": 59524.3,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Totals/O-U",
+        "n": 2,
+        "med_spread": 0.005,
+        "med_depth_2c": 54158.3,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Other",
+        "n": 4,
+        "med_spread": 0.04,
+        "med_depth_2c": 36.9,
+        "liquid_4c_25usd_pct": 50.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "Futebol (La Liga)": [
+      {
+        "mtype": "Totals/O-U",
+        "n": 6,
+        "med_spread": 0.01,
+        "med_depth_2c": 40187.4,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 6,
+        "med_spread": 0.01,
+        "med_depth_2c": 6898.7,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Moneyline/Match",
+        "n": 4,
+        "med_spread": 0.01,
+        "med_depth_2c": 9776.8,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      }
+    ],
+    "Futebol (Serie A)": [
+      {
+        "mtype": "Futures",
+        "n": 8,
+        "med_spread": 0.051,
+        "med_depth_2c": 20.9,
+        "liquid_4c_25usd_pct": 12.5,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "Futebol (UCL)": [
+      {
+        "mtype": "Futures",
+        "n": 7,
+        "med_spread": 0.011,
+        "med_depth_2c": 40.3,
+        "liquid_4c_25usd_pct": 28.6,
+        "tight_2c_100usd_pct": 28.6
+      }
+    ],
+    "NHL": [
+      {
+        "mtype": "Totals/O-U",
+        "n": 6,
+        "med_spread": 0.01,
+        "med_depth_2c": 11557.6,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 6,
+        "med_spread": 0.015,
+        "med_depth_2c": 1593.9,
+        "liquid_4c_25usd_pct": 83.3,
+        "tight_2c_100usd_pct": 50.0
+      },
+      {
+        "mtype": "Moneyline/Match",
+        "n": 4,
+        "med_spread": 0.01,
+        "med_depth_2c": 18405.7,
+        "liquid_4c_25usd_pct": 100.0,
+        "tight_2c_100usd_pct": 100.0
+      }
+    ],
+    "UFC / MMA": [
+      {
+        "mtype": "Futures",
+        "n": 4,
+        "med_spread": 0.009,
+        "med_depth_2c": 4.1,
+        "liquid_4c_25usd_pct": 25.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Other",
+        "n": 4,
+        "med_spread": 0.026,
+        "med_depth_2c": 89.6,
+        "liquid_4c_25usd_pct": 75.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "Esports (Geral)": [
+      {
+        "mtype": "Moneyline/Match",
+        "n": 6,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 16.7,
+        "tight_2c_100usd_pct": 16.7
+      },
+      {
+        "mtype": "Totals/O-U",
+        "n": 3,
+        "med_spread": 0.11,
+        "med_depth_2c": 30.5,
+        "liquid_4c_25usd_pct": 33.3,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 3,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "CS2": [
+      {
+        "mtype": "Other",
+        "n": 1,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "Valorant": [
+      {
+        "mtype": "Moneyline/Match",
+        "n": 3,
+        "med_spread": 0.02,
+        "med_depth_2c": 242.0,
+        "liquid_4c_25usd_pct": 66.7,
+        "tight_2c_100usd_pct": 66.7
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 3,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Totals/O-U",
+        "n": 5,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 40.0,
+        "tight_2c_100usd_pct": 20.0
+      }
+    ],
+    "Dota 2": [
+      {
+        "mtype": "Moneyline/Match",
+        "n": 5,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Spread/Handicap",
+        "n": 4,
+        "med_spread": 1.0,
+        "med_depth_2c": 0.0,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      },
+      {
+        "mtype": "Totals/O-U",
+        "n": 4,
+        "med_spread": 0.675,
+        "med_depth_2c": 5.9,
+        "liquid_4c_25usd_pct": 0.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ],
+    "LoL": [
+      {
+        "mtype": "Other",
+        "n": 5,
+        "med_spread": 0.018,
+        "med_depth_2c": 5.5,
+        "liquid_4c_25usd_pct": 20.0,
+        "tight_2c_100usd_pct": 0.0
+      }
+    ]
+  },
+  "top_liquid": [
+    {
+      "tag": "Futebol (EPL)",
+      "event": "Arsenal FC vs. Manchester United FC - More Markets",
+      "question": "Arsenal FC vs. Manchester United FC: O/U 0.5",
+      "mtype": "Totals/O-U",
+      "vol24": 10944.891708,
+      "token": "811694068529330459248652269313858807576660407140105212597959981079426236416",
+      "spread": 0.001,
+      "best_bid": 0.968,
+      "best_ask": 0.969,
+      "depth_2c": 65408.0,
+      "depth_total": 104527.45
+    },
+    {
+      "tag": "Futebol (UCL)",
+      "event": "UEFA Champions League: 2027 Champion",
+      "question": "Will Aston Villa win the 2026-27 UEFA Champions League Championship?",
+      "mtype": "Futures",
+      "vol24": 7062.808182,
+      "token": "105101529642262379899123504787232852588886281907211376994534705472966938868733",
+      "spread": 0.001,
+      "best_bid": 0.01,
+      "best_ask": 0.011,
+      "depth_2c": 1057.66,
+      "depth_total": 21427469.95
+    },
+    {
+      "tag": "Futebol (Serie A)",
+      "event": "Serie A: 2027 Champion",
+      "question": "Will Bologna win the 2026-27 Serie A Championship?",
+      "mtype": "Futures",
+      "vol24": 0.0,
+      "token": "32917723775345686995606810124941792547936473369487827761118930967848216317744",
+      "spread": 0.001,
+      "best_bid": 0.001,
+      "best_ask": 0.002,
+      "depth_2c": 88.88,
+      "depth_total": 102132.32
+    },
+    {
+      "tag": "Futebol (La Liga)",
+      "event": "RC Deportivo A Coruña vs. Real Madrid CF - More Markets",
+      "question": "RC Deportivo A Coruña vs. Real Madrid CF: O/U 0.5",
+      "mtype": "Totals/O-U",
+      "vol24": 151.522454,
+      "token": "624870925580263289286015343960976372520659065481676366627174850332429647872",
+      "spread": 0.002,
+      "best_bid": 0.978,
+      "best_ask": 0.98,
+      "depth_2c": 45913.11,
+      "depth_total": 45913.11
+    },
+    {
+      "tag": "Futebol (EPL)",
+      "event": "Arsenal FC vs. Manchester United FC - More Markets",
+      "question": "Spread: Manchester United FC (-1.5)",
+      "mtype": "Spread/Handicap",
+      "vol24": 18550.772525,
+      "token": "535125313802513271787808438660341969074339206682069421972045615771194228736",
+      "spread": 0.002,
+      "best_bid": 0.036,
+      "best_ask": 0.038,
+      "depth_2c": 2838.42,
+      "depth_total": 593226.35
+    },
+    {
+      "tag": "Futebol (La Liga)",
+      "event": "RC Deportivo A Coruña vs. Real Madrid CF - More Markets",
+      "question": "Spread: RC Deportivo A Coruña (-1.5)",
+      "mtype": "Spread/Handicap",
+      "vol24": 4308.768715,
+      "token": "795908348532854419443401373166122638610736211888792790162449088177705582592",
+      "spread": 0.003,
+      "best_bid": 0.014,
+      "best_ask": 0.017,
+      "depth_2c": 723.45,
+      "depth_total": 505015.33
+    },
+    {
+      "tag": "UFC / MMA",
+      "event": "Who will be UFC Lightweight champion at the end of 2026?",
+      "question": "Will Arman Tsarukyan be the UFC Lightweight Champion on December 31, 2026?",
+      "mtype": "Futures",
+      "vol24": 1360.791399,
+      "token": "109653694401587996238634579753195888081567274889934639277234443069656570216996",
+      "spread": 0.008,
+      "best_bid": 0.002,
+      "best_ask": 0.01,
+      "depth_2c": 79.23,
+      "depth_total": 299291.27
+    },
+    {
+      "tag": "Futebol (EPL)",
+      "event": "Arsenal FC vs. Manchester United FC",
+      "question": "Will Arsenal FC win on 2026-12-20?",
+      "mtype": "Moneyline/Match",
+      "vol24": 25485.377668,
+      "token": "1278685767996035909267155121657126208052433482612169254470823295784339898368",
+      "spread": 0.01,
+      "best_bid": 0.7,
+      "best_ask": 0.71,
+      "depth_2c": 291012.86,
+      "depth_total": 632391.23
+    },
+    {
+      "tag": "NFL",
+      "event": "Bengals vs. Panthers",
+      "question": "Bengals vs. Panthers",
+      "mtype": "Moneyline/Match",
+      "vol24": 9117.882191,
+      "token": "782331168727277339193541822159170950230255740610828982165058318116447059968",
+      "spread": 0.01,
+      "best_bid": 0.62,
+      "best_ask": 0.63,
+      "depth_2c": 214171.22,
+      "depth_total": 333219.54
+    },
+    {
+      "tag": "NFL",
+      "event": "Bengals vs. Panthers",
+      "question": "Spread: Bengals (-2.5)",
+      "mtype": "Spread/Handicap",
+      "vol24": 3905.0,
+      "token": "514140569718956834819468526280151726181678504801724690257404379192530829312",
+      "spread": 0.01,
+      "best_bid": 0.56,
+      "best_ask": 0.57,
+      "depth_2c": 129163.79,
+      "depth_total": 238373.48
+    },
+    {
+      "tag": "Futebol (EPL)",
+      "event": "Arsenal FC vs. Manchester United FC - More Markets",
+      "question": "Spread: Arsenal FC (-1.5)",
+      "mtype": "Spread/Handicap",
+      "vol24": 22429.630313,
+      "token": "476068455057108218198931620858775946077052685367110473894012083581604593664",
+      "spread": 0.01,
+      "best_bid": 0.48,
+      "best_ask": 0.49,
+      "depth_2c": 116210.12,
+      "depth_total": 226975.99
+    },
+    {
+      "tag": "Futebol (EPL)",
+      "event": "Sunderland AFC vs. Crystal Palace FC",
+      "question": "Will Sunderland AFC win on 2026-12-20?",
+      "mtype": "Moneyline/Match",
+      "vol24": 31076.766902,
+      "token": "1035611234148738607904148271337742199048523186128035680120392447726133968896",
+      "spread": 0.01,
+      "best_bid": 0.38,
+      "best_ask": 0.39,
+      "depth_2c": 110321.21,
+      "depth_total": 589103.25
+    }
+  ]
+}
