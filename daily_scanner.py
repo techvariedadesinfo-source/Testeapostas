@@ -58,10 +58,12 @@ LEDGER_PATH = DATA_DIR / "paper_trades_v3.csv"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SportsEVLab/3.5)"}
 
 # === REAL-WORLD RISK PARAMETERS ===
-START_BANKROLL = 100.0
-STOP_DD_PCT = 20.0            # Pause new entries if bankroll drops >= 20% from peak
-MAX_BET_PCT = 0.025           # Max 2.5% ($2.50 on $100) per bet
-MAX_DAILY_PCT = 0.075         # Max 7.5% ($7.50 on $100) total exposure per day
+GROSS_DEPOSIT_USD = 100.0
+FX_ONRAMP_DRAG_PCT = 4.0      # Realistic BRL -> USDC + network/swap drag (4% on $100)
+START_BANKROLL = round(GROSS_DEPOSIT_USD * (1.0 - FX_ONRAMP_DRAG_PCT / 100.0), 2)  # $96.00 net
+STOP_DD_PCT = 20.0            # Pause new entries if net bankroll drops >= 20% from peak
+MAX_BET_PCT = 0.025           # Max 2.5% per order
+MAX_DAILY_PCT = 0.075         # Max 7.5% total exposure per day (open + filled)
 MAX_DAILY_ORDERS = 3
 KELLY_FRACTION = 0.25
 SPORTS_TAKER_COEFF = 0.05
@@ -75,6 +77,7 @@ PROB_HAIRCUT = 0.010          # Subtract 1.0 pp from model fair prob before EV c
 MIN_EV_MAKER_ADJ = 0.03       # >= +3% AFTER 1.0 pp haircut
 MIN_EV_TAKER_ADJ = 0.02       # >= +2% AFTER 1.0 pp haircut + exact fee
 MAX_SANITY_EV = 0.25          # > +25% flagged as FLAG_NEWS_CHECK
+ADVERSE_DROP_THRESHOLD = 0.05 # Ask dropping >= 5c past limit signals likely adverse selection
 
 DIXON_COLES_RHO = -0.08
 MAX_GOALS = 9
@@ -82,7 +85,8 @@ MAX_GOALS = 9
 LEDGER_COLS = [
     "date_utc", "venue", "sport", "event", "pick", "mode",
     "exec_price", "eff_odd", "fair_p_pct", "adj_p_pct", "ev_adj_pct",
-    "stake_usd", "shares", "depth_2c_usd", "spread", "market_id", "status", "pnl_usd",
+    "stake_usd", "shares", "depth_2c_usd", "spread", "market_id", "token_id",
+    "adverse_flag", "status", "pnl_usd",
 ]
 
 
@@ -109,8 +113,67 @@ def send_telegram(msg: str):
         pass
 
 
+def check_open_maker_orders() -> tuple[int, int, int]:
+    """Conservatively simulate Maker fill probability on OPEN_ORDER rows using live CLOB books.
+
+    Rules:
+      - Promote OPEN_ORDER -> PENDING (filled) ONLY if live best_ask <= exec_price
+        (market crossed through our order) OR best_bid < exec_price (level was hit through).
+      - If filled while best_ask <= exec_price - 0.05, mark adverse_flag = 1 (news/adverse selection).
+      - If market closed without filling, mark EXPIRED_UNFILLED (PnL = $0.00).
+    """
+    ensure_ledger()
+    df = pd.read_csv(LEDGER_PATH)
+    if df.empty or "status" not in df.columns:
+        return 0, 0, 0
+    if "token_id" not in df.columns:
+        df["token_id"] = ""
+    if "adverse_flag" not in df.columns:
+        df["adverse_flag"] = 0
+
+    filled = 0
+    expired = 0
+    adverse = 0
+    for idx, row in df.iterrows():
+        if str(row.get("status", "")) != "OPEN_ORDER":
+            continue
+        mid = str(row.get("market_id", "")).strip()
+        tid = str(row.get("token_id", "")).strip()
+        exec_px = float(row["exec_price"])
+        # Check if market already closed without filling
+        if mid and mid.lower() != "nan":
+            try:
+                rm = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
+                if rm.status_code == 200 and rm.json().get("closed"):
+                    df.at[idx, "status"] = "EXPIRED_UNFILLED"
+                    df.at[idx, "pnl_usd"] = 0.0
+                    expired += 1
+                    continue
+            except Exception:
+                pass
+        if not tid or tid.lower() == "nan":
+            continue
+        bk = fetch_book(tid)
+        if not bk:
+            continue
+        # Strict fill condition: crossed through or bid pushed strictly below our resting limit
+        if bk["ask"] <= exec_px + 1e-9 or bk["bid"] < exec_px - 1e-9:
+            df.at[idx, "status"] = "PENDING"
+            filled += 1
+            if bk["ask"] <= exec_px - ADVERSE_DROP_THRESHOLD:
+                df.at[idx, "adverse_flag"] = 1
+                adverse += 1
+                send_telegram(f"FILLED (ADVERSE ⚠️) {row['event']} | {row['pick']} @ {exec_px:.2f} (ask caiu p/ {bk['ask']:.2f})")
+            else:
+                send_telegram(f"FILLED ✅ {row['event']} | {row['pick']} @ {exec_px:.2f}")
+
+    if filled > 0 or expired > 0:
+        df.to_csv(LEDGER_PATH, index=False)
+    return filled, expired, adverse
+
+
 def auto_settle_pending() -> int:
-    """Query Polymarket Gamma API to automatically settle closed PENDING markets."""
+    """Query Polymarket Gamma API to automatically settle closed PENDING (filled) markets."""
     ensure_ledger()
     df = pd.read_csv(LEDGER_PATH)
     if df.empty or "market_id" not in df.columns:
@@ -162,8 +225,9 @@ def read_bankroll_state():
     df = pd.read_csv(LEDGER_PATH)
     if df.empty:
         return {
-            "bankroll": START_BANKROLL, "peak": START_BANKROLL, "dd_pct": 0.0,
-            "n_settled": 0, "n_pending": 0, "roi_pct": 0.0, "paused": False,
+            "bankroll": START_BANKROLL, "peak": START_BANKROLL, "dd_pct": 0.0, "max_dd_pct": 0.0,
+            "n_settled": 0, "n_pending": 0, "n_open": 0, "n_expired": 0, "n_adverse": 0,
+            "fill_rate_pct": 0.0, "roi_pct": 0.0, "paused": False,
             "existing_keys": set(), "today_exposure": 0.0, "today_orders": 0,
         }
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -186,8 +250,16 @@ def read_bankroll_state():
     total_staked = float(settled["stake_usd"].sum())
     roi = ((bank - START_BANKROLL) / total_staked * 100.0) if total_staked > 0 else 0.0
 
+    n_pending = int((df["status"] == "PENDING").sum())
+    n_open = int((df["status"] == "OPEN_ORDER").sum())
+    n_expired = int((df["status"] == "EXPIRED_UNFILLED").sum())
+    n_filled_total = int(len(settled)) + n_pending
+    denom = n_filled_total + n_expired
+    fill_rate = round((n_filled_total / denom) * 100.0, 1) if denom > 0 else 0.0
+    n_adverse = int(pd.to_numeric(df.get("adverse_flag", 0), errors="coerce").fillna(0).sum()) if "adverse_flag" in df.columns else 0
+
     keys = set((df["date_utc"].astype(str) + "|" + df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
-    today_df = df[df["date_utc"].astype(str) == today_str]
+    today_df = df[(df["date_utc"].astype(str) == today_str) & (df["status"].isin(["OPEN_ORDER", "PENDING", "WIN", "LOSS"]))]
     today_exp = float(pd.to_numeric(today_df["stake_usd"], errors="coerce").fillna(0.0).sum())
 
     return {
@@ -196,7 +268,11 @@ def read_bankroll_state():
         "dd_pct": round(cur_dd, 2),
         "max_dd_pct": round(max_dd, 2),
         "n_settled": int(len(settled)),
-        "n_pending": int((df["status"] == "PENDING").sum()),
+        "n_pending": n_pending,
+        "n_open": n_open,
+        "n_expired": n_expired,
+        "n_adverse": n_adverse,
+        "fill_rate_pct": fill_rate,
         "roi_pct": round(roi, 2),
         "paused": bool(cur_dd >= STOP_DD_PCT or bank <= START_BANKROLL * (1.0 - STOP_DD_PCT / 100.0)),
         "existing_keys": keys,
@@ -388,6 +464,8 @@ def scan_football_polymarket(state):
                         "depth_2c_usd": x["depth_2c"],
                         "spread": x["spread"],
                         "market_id": x.get("market_id", ""),
+                        "token_id": x.get("token", ""),
+                        "adverse_flag": 0,
                     }
                     if ev_m > MAX_SANITY_EV:
                         flagged.append(rec)
@@ -632,9 +710,10 @@ def print_status():
     st = read_bankroll_state()
     print("=== Sports EV Lab — Real-World Ledger Status ===")
     print(f"Ledger:         {LEDGER_PATH}")
-    print(f"Bankroll:       ${st['bankroll']:.2f} (Start: ${START_BANKROLL:.2f} | Peak: ${st['peak']:.2f})")
+    print(f"Bankroll (net): ${st['bankroll']:.2f} (Depósito ${GROSS_DEPOSIT_USD:.2f} − {FX_ONRAMP_DRAG_PCT:.0f}% FX/rede = ${START_BANKROLL:.2f} | Peak: ${st['peak']:.2f})")
     print(f"Current DD:     {st['dd_pct']:.2f}% (Stop-DD limit: {STOP_DD_PCT:.0f}%)")
-    print(f"Settled / Pend: {st['n_settled']} / {st['n_pending']} | Realized ROI: {st['roi_pct']:+.2f}%")
+    print(f"Open/Fill/Setl: {st['n_open']} open | {st['n_pending']} filled | {st['n_settled']} settled | {st['n_expired']} expired")
+    print(f"Fill Rate:      {st['fill_rate_pct']:.1f}% | Adverse Fills: {st['n_adverse']} | Realized ROI: {st['roi_pct']:+.2f}%")
     print(f"Today exposure: ${st['today_exposure']:.2f} / ${st['bankroll']*MAX_DAILY_PCT:.2f} ({st['today_orders']}/{MAX_DAILY_ORDERS} orders)")
     print(f"Status:         {'PAUSED (STOP-DD HIT)' if st['paused'] else 'ACTIVE'}")
 
@@ -647,12 +726,13 @@ def main():
         print_status()
         return
 
+    n_filled, n_expired, n_adverse = check_open_maker_orders()
     n_settled_now = auto_settle_pending()
     st = read_bankroll_state()
     print(f"=== Sports EV Lab — Daily Real-World Scanner ({datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}) ===")
-    if n_settled_now:
-        print(f"Auto-baixa executada: {n_settled_now} mercado(s) liquidado(s) automaticamente.")
-    print(f"Bankroll: ${st['bankroll']:.2f} | DD: {st['dd_pct']:.2f}% | Stop-DD: {STOP_DD_PCT:.0f}% | Status: {'PAUSED' if st['paused'] else 'ACTIVE'}\n")
+    if n_filled or n_expired or n_settled_now:
+        print(f"Ciclo CLOB: {n_filled} filled ({n_adverse} adverse) | {n_expired} expired | {n_settled_now} liquidados")
+    print(f"Bankroll (net -4% FX): ${st['bankroll']:.2f} | DD: {st['dd_pct']:.2f}% | Stop-DD: {STOP_DD_PCT:.0f}% | FillRate: {st['fill_rate_pct']:.1f}% | Status: {'PAUSED' if st['paused'] else 'ACTIVE'}\n")
 
     if st["paused"]:
         print("STOP-DRAWDOWN TRIGGERED — No new entries allowed until manual model review.")
@@ -674,7 +754,7 @@ def main():
 
     all_flagged = flagged + nhl_flagged
 
-    # Log ONLY calibrated Global Football signals respecting daily exposure & order caps
+    # Log ONLY calibrated Global Football signals as OPEN_ORDER (must cross/fill on CLOB later!)
     rem_exp = max(0.0, st["bankroll"] * MAX_DAILY_PCT - st["today_exposure"])
     rem_orders = max(0, MAX_DAILY_ORDERS - st["today_orders"])
     logged = []
@@ -683,17 +763,17 @@ def main():
         if key in st["existing_keys"] or rem_orders <= 0 or rec["stake_usd"] > rem_exp:
             continue
         with open(LEDGER_PATH, "a", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerow([rec[c] for c in LEDGER_COLS[:-2]] + ["PENDING", "0.00"])
+            csv.writer(f).writerow([rec[c] for c in LEDGER_COLS[:-2]] + ["OPEN_ORDER", "0.00"])
         st["existing_keys"].add(key)
         rem_exp -= rec["stake_usd"]
         rem_orders -= 1
         logged.append(rec)
         send_telegram(
-            f"SINAL MAKER 0% [{rec['sport']}]\n"
+            f"ORDEM ABERTA (MAKER 0%) [{rec['sport']}]\n"
             f"{rec['event']}\n"
             f"{rec['pick']} @ {rec['exec_price']:.2f} (odd {rec['eff_odd']:.2f})\n"
             f"Fair {rec['fair_p_pct']:.1f}% -> Adj {rec['adj_p_pct']:.1f}% | EV {rec['ev_adj_pct']:+.2f}%\n"
-            f"Stake: ${rec['stake_usd']:.2f} ({rec['shares']:.1f} sh)"
+            f"Stake: ${rec['stake_usd']:.2f} ({rec['shares']:.1f} sh) — aguardando fill real no book"
         )
 
     print(f"\n    SINAIS FUTEBOL APROVADOS (EV_Maker ajustado >= +{MIN_EV_MAKER_ADJ*100:.0f}%): {len(approved)} | Novos registrados: {len(logged)}")

@@ -1,1 +1,1 @@
-date_utc,venue,sport,event,pick,mode,exec_price,eff_odd,fair_p_pct,adj_p_pct,ev_adj_pct,stake_usd,shares,depth_2c_usd,spread,market_id,status,pnl_usd
+date_utc,venue,sport,event,pick,mode,exec_price,eff_odd,fair_p_pct,adj_p_pct,ev_adj_pct,stake_usd,shares,depth_2c_usd,spread,market_id,token_id,adverse_flag,status,pnl_usd
