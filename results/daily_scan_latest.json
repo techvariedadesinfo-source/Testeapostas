@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20 23:10 UTC",
+  "generated_at_utc": "2026-12-20 23:36 UTC",
   "bankroll_state": {
     "bankroll": 100.0,
     "peak": 100.0,
@@ -23,7 +23,7 @@
       "event": "Athletic Club vs. Real Betis Balompié",
       "tag": "la-liga",
       "lh": 1.79,
-      "la": 1.2,
+      "la": 1.21,
       "n_anchors": 12
     }
   ],
