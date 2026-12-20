@@ -82,7 +82,7 @@ MAX_GOALS = 9
 LEDGER_COLS = [
     "date_utc", "venue", "sport", "event", "pick", "mode",
     "exec_price", "eff_odd", "fair_p_pct", "adj_p_pct", "ev_adj_pct",
-    "stake_usd", "shares", "depth_2c_usd", "spread", "status", "pnl_usd",
+    "stake_usd", "shares", "depth_2c_usd", "spread", "market_id", "status", "pnl_usd",
 ]
 
 
@@ -90,6 +90,71 @@ def ensure_ledger():
     if not LEDGER_PATH.exists():
         with open(LEDGER_PATH, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(LEDGER_COLS)
+
+
+def send_telegram(msg: str):
+    """Optional Telegram notification (enabled automatically if GitHub Secrets are set)."""
+    import os
+    tok = os.environ.get("TELEGRAM_TOKEN", "").strip()
+    cid = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not tok or not cid:
+        return
+    try:
+        requests.post(
+            f"https://api.telegram.org/bot{tok}/sendMessage",
+            json={"chat_id": cid, "text": msg, "disable_web_page_preview": True},
+            timeout=8,
+        )
+    except Exception:
+        pass
+
+
+def auto_settle_pending() -> int:
+    """Query Polymarket Gamma API to automatically settle closed PENDING markets."""
+    ensure_ledger()
+    df = pd.read_csv(LEDGER_PATH)
+    if df.empty or "market_id" not in df.columns:
+        return 0
+    changed = 0
+    for idx, row in df.iterrows():
+        if str(row.get("status", "")) != "PENDING":
+            continue
+        mid = str(row.get("market_id", "")).strip()
+        if not mid or mid.lower() == "nan":
+            continue
+        try:
+            r = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
+            if r.status_code != 200:
+                continue
+            m = r.json()
+            if not m.get("closed"):
+                continue
+            prices_raw = m.get("outcomePrices")
+            prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
+            if len(prices) < 2:
+                continue
+            p_yes = float(prices[0])
+            p_no = float(prices[1])
+            exec_px = float(row["exec_price"])
+            shares = float(row["shares"])
+            stake = float(row["stake_usd"])
+            if p_yes >= 0.99 and p_no <= 0.01:
+                df.at[idx, "status"] = "WIN"
+                pnl = round(shares * (1.0 - exec_px), 2)
+                df.at[idx, "pnl_usd"] = pnl
+                changed += 1
+                send_telegram(f"WIN ✅ {row['event']} | {row['pick']} | PnL: +${pnl:.2f}")
+            elif p_yes <= 0.01 and p_no >= 0.99:
+                df.at[idx, "status"] = "LOSS"
+                pnl = round(-stake, 2)
+                df.at[idx, "pnl_usd"] = pnl
+                changed += 1
+                send_telegram(f"LOSS ❌ {row['event']} | {row['pick']} | PnL: -${abs(pnl):.2f}")
+        except Exception:
+            continue
+    if changed > 0:
+        df.to_csv(LEDGER_PATH, index=False)
+    return changed
 
 
 def read_bankroll_state():
@@ -254,7 +319,7 @@ def scan_football_polymarket(state):
                 except Exception:
                     continue
                 if toks:
-                    raw_matches[base]["markets"].append({"question": m.get("question", ""), "kind": parsed[0], "param": parsed[1], "token": toks[0]})
+                    raw_matches[base]["markets"].append({"question": m.get("question", ""), "kind": parsed[0], "param": parsed[1], "token": toks[0], "market_id": str(m.get("id", ""))})
 
     matches = sorted(raw_matches.values(), key=lambda x: len(x["markets"]), reverse=True)[:20]
     all_toks = list({m["token"] for mt in matches for m in mt["markets"]})
@@ -322,6 +387,7 @@ def scan_football_polymarket(state):
                         "shares": shares,
                         "depth_2c_usd": x["depth_2c"],
                         "spread": x["spread"],
+                        "market_id": x.get("market_id", ""),
                     }
                     if ev_m > MAX_SANITY_EV:
                         flagged.append(rec)
@@ -581,8 +647,11 @@ def main():
         print_status()
         return
 
+    n_settled_now = auto_settle_pending()
     st = read_bankroll_state()
     print(f"=== Sports EV Lab — Daily Real-World Scanner ({datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}) ===")
+    if n_settled_now:
+        print(f"Auto-baixa executada: {n_settled_now} mercado(s) liquidado(s) automaticamente.")
     print(f"Bankroll: ${st['bankroll']:.2f} | DD: {st['dd_pct']:.2f}% | Stop-DD: {STOP_DD_PCT:.0f}% | Status: {'PAUSED' if st['paused'] else 'ACTIVE'}\n")
 
     if st["paused"]:
@@ -619,6 +688,13 @@ def main():
         rem_exp -= rec["stake_usd"]
         rem_orders -= 1
         logged.append(rec)
+        send_telegram(
+            f"SINAL MAKER 0% [{rec['sport']}]\n"
+            f"{rec['event']}\n"
+            f"{rec['pick']} @ {rec['exec_price']:.2f} (odd {rec['eff_odd']:.2f})\n"
+            f"Fair {rec['fair_p_pct']:.1f}% -> Adj {rec['adj_p_pct']:.1f}% | EV {rec['ev_adj_pct']:+.2f}%\n"
+            f"Stake: ${rec['stake_usd']:.2f} ({rec['shares']:.1f} sh)"
+        )
 
     print(f"\n    SINAIS FUTEBOL APROVADOS (EV_Maker ajustado >= +{MIN_EV_MAKER_ADJ*100:.0f}%): {len(approved)} | Novos registrados: {len(logged)}")
     for r in approved:
