@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22 20:28 UTC",
+  "generated_at_utc": "2026-12-22 20:45 UTC",
   "bankroll_state": {
     "bankroll": 96.0,
     "peak": 96.0,
@@ -17,13 +17,6 @@
     "today_orders": 3
   },
   "football_modeled": [
-    {
-      "event": "Sporting CP vs. Estoril Praia",
-      "tag": "soccer",
-      "lh": 2.82,
-      "la": 0.7,
-      "n_anchors": 22
-    },
     {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
@@ -77,18 +70,18 @@
       "n_anchors": 12
     },
     {
+      "event": "St. Louis Blues vs. Tampa Bay Lightning",
+      "tag": "nhl",
+      "lh": 3.66,
+      "la": 2.44,
+      "n_anchors": 11
+    },
+    {
       "event": "Calgary Flames vs. Dallas Stars",
       "tag": "nhl",
       "lh": 3.57,
       "la": 2.41,
-      "n_anchors": 11
-    },
-    {
-      "event": "St. Louis Blues vs. Tampa Bay Lightning",
-      "tag": "nhl",
-      "lh": 3.66,
-      "la": 2.45,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Montreal Canadiens vs. Columbus Blue Jackets",
@@ -100,15 +93,15 @@
     {
       "event": "Buffalo Sabres vs. Pittsburgh Penguins",
       "tag": "nhl",
-      "lh": 3.28,
-      "la": 3.45,
+      "lh": 3.27,
+      "la": 3.44,
       "n_anchors": 11
     },
     {
       "event": "Winnipeg Jets vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.43,
-      "la": 2.83,
+      "lh": 3.42,
+      "la": 2.82,
       "n_anchors": 12
     }
   ],
@@ -124,10 +117,10 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.8,
       "adj_p_pct": 27.8,
-      "ev_adj_pct": 15.77,
+      "ev_adj_pct": 15.74,
       "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 749.6,
+      "depth_2c_usd": 768.3,
       "spread": 0.01
     },
     {
@@ -141,10 +134,10 @@
       "eff_odd": 4.545,
       "fair_p_pct": 26.4,
       "adj_p_pct": 25.4,
-      "ev_adj_pct": 15.34,
+      "ev_adj_pct": 15.3,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 1616.9,
+      "depth_2c_usd": 1744.9,
       "spread": 0.01
     },
     {
@@ -158,10 +151,10 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.5,
       "adj_p_pct": 27.5,
-      "ev_adj_pct": 14.58,
+      "ev_adj_pct": 14.62,
       "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 1575.8,
+      "depth_2c_usd": 1624.7,
       "spread": 0.02
     },
     {
@@ -175,28 +168,11 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.1,
       "adj_p_pct": 26.1,
-      "ev_adj_pct": 13.29,
+      "ev_adj_pct": 13.28,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 1706.8,
+      "depth_2c_usd": 1585.0,
       "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Nashville Predators",
-      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.25,
-      "eff_odd": 4.0,
-      "fair_p_pct": 29.2,
-      "adj_p_pct": 28.2,
-      "ev_adj_pct": 12.84,
-      "stake_usd": 1.25,
-      "shares": 5.0,
-      "depth_2c_usd": 1245.8,
-      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -226,7 +202,7 @@
       "eff_odd": 3.571,
       "fair_p_pct": 32.6,
       "adj_p_pct": 31.6,
-      "ev_adj_pct": 12.73,
+      "ev_adj_pct": 12.77,
       "stake_usd": 1.4,
       "shares": 5.0,
       "depth_2c_usd": 12378.0,
@@ -236,18 +212,18 @@
       "date_utc": "2026-12-22",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Buffalo Sabres vs. Pittsburgh Penguins",
-      "pick": "Buffalo Sabres vs. Pittsburgh Penguins: O/U 7.5",
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.32,
-      "eff_odd": 3.125,
-      "fair_p_pct": 36.2,
-      "adj_p_pct": 35.2,
-      "ev_adj_pct": 9.97,
-      "stake_usd": 1.6,
+      "exec_price": 0.25,
+      "eff_odd": 4.0,
+      "fair_p_pct": 29.0,
+      "adj_p_pct": 28.0,
+      "ev_adj_pct": 11.81,
+      "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 6360.6,
-      "spread": 0.02
+      "depth_2c_usd": 1251.3,
+      "spread": 0.01
     },
     {
       "date_utc": "2026-12-22",
@@ -260,10 +236,27 @@
       "eff_odd": 3.03,
       "fair_p_pct": 37.1,
       "adj_p_pct": 36.1,
-      "ev_adj_pct": 9.54,
+      "ev_adj_pct": 9.51,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 6745.6,
+      "depth_2c_usd": 7486.2,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Buffalo Sabres vs. Pittsburgh Penguins",
+      "pick": "Buffalo Sabres vs. Pittsburgh Penguins: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.32,
+      "eff_odd": 3.125,
+      "fair_p_pct": 35.9,
+      "adj_p_pct": 34.9,
+      "ev_adj_pct": 8.99,
+      "stake_usd": 1.6,
+      "shares": 5.0,
+      "depth_2c_usd": 6288.9,
       "spread": 0.01
     },
     {
@@ -277,10 +270,10 @@
       "eff_odd": 2.941,
       "fair_p_pct": 38.0,
       "adj_p_pct": 37.0,
-      "ev_adj_pct": 8.86,
+      "ev_adj_pct": 8.85,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 14411.4,
+      "depth_2c_usd": 17072.8,
       "spread": 0.01
     },
     {
@@ -294,10 +287,10 @@
       "eff_odd": 1.818,
       "fair_p_pct": 59.0,
       "adj_p_pct": 58.0,
-      "ev_adj_pct": 5.47,
+      "ev_adj_pct": 5.46,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 12204.6,
+      "depth_2c_usd": 11285.8,
       "spread": 0.01
     },
     {
@@ -311,10 +304,10 @@
       "eff_odd": 1.818,
       "fair_p_pct": 58.7,
       "adj_p_pct": 57.7,
-      "ev_adj_pct": 4.91,
+      "ev_adj_pct": 4.93,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 40586.1,
+      "depth_2c_usd": 46681.2,
       "spread": 0.01
     },
     {
@@ -331,24 +324,7 @@
       "ev_adj_pct": 4.64,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 17897.8,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Nashville Predators",
-      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.56,
-      "eff_odd": 1.786,
-      "fair_p_pct": 59.5,
-      "adj_p_pct": 58.5,
-      "ev_adj_pct": 4.41,
-      "stake_usd": 2.8,
-      "shares": 5.0,
-      "depth_2c_usd": 9923.8,
+      "depth_2c_usd": 18865.0,
       "spread": 0.01
     },
     {
@@ -362,10 +338,10 @@
       "eff_odd": 1.887,
       "fair_p_pct": 56.3,
       "adj_p_pct": 55.3,
-      "ev_adj_pct": 4.39,
+      "ev_adj_pct": 4.37,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 55915.9,
+      "depth_2c_usd": 61366.7,
       "spread": 0.01
     },
     {
@@ -377,12 +353,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.52,
       "eff_odd": 1.923,
-      "fair_p_pct": 55.0,
-      "adj_p_pct": 54.0,
-      "ev_adj_pct": 3.93,
+      "fair_p_pct": 55.1,
+      "adj_p_pct": 54.1,
+      "ev_adj_pct": 3.96,
       "stake_usd": 2.6,
       "shares": 5.0,
-      "depth_2c_usd": 52153.1,
+      "depth_2c_usd": 49264.2,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.56,
+      "eff_odd": 1.786,
+      "fair_p_pct": 59.2,
+      "adj_p_pct": 58.2,
+      "ev_adj_pct": 3.91,
+      "stake_usd": 2.8,
+      "shares": 5.0,
+      "depth_2c_usd": 5334.3,
       "spread": 0.01
     },
     {
@@ -399,7 +392,7 @@
       "ev_adj_pct": 3.89,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 45828.7,
+      "depth_2c_usd": 38858.4,
       "spread": 0.01
     },
     {
@@ -413,27 +406,10 @@
       "eff_odd": 1.667,
       "fair_p_pct": 62.9,
       "adj_p_pct": 61.9,
-      "ev_adj_pct": 3.23,
+      "ev_adj_pct": 3.25,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 40964.1,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Buffalo Sabres vs. Pittsburgh Penguins",
-      "pick": "Buffalo Sabres vs. Pittsburgh Penguins: O/U 8.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.22,
-      "eff_odd": 4.545,
-      "fair_p_pct": 23.7,
-      "adj_p_pct": 22.7,
-      "ev_adj_pct": 3.22,
-      "stake_usd": 1.1,
-      "shares": 5.0,
-      "depth_2c_usd": 870.1,
+      "depth_2c_usd": 33394.2,
       "spread": 0.01
     }
   ],
