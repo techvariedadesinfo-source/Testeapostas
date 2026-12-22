@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22 20:45 UTC",
+  "generated_at_utc": "2026-12-22 21:02 UTC",
   "bankroll_state": {
     "bankroll": 96.0,
     "peak": 96.0,
@@ -18,6 +18,13 @@
   },
   "football_modeled": [
     {
+      "event": "Manchester United FC vs. Nottingham Forest FC",
+      "tag": "premier-league",
+      "lh": 1.67,
+      "la": 1.29,
+      "n_anchors": 11
+    },
+    {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
       "lh": 1.52,
@@ -32,7 +39,7 @@
       "tag": "nhl",
       "lh": 3.62,
       "la": 2.59,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Boston Bruins vs. New York Islanders",
@@ -73,7 +80,7 @@
       "event": "St. Louis Blues vs. Tampa Bay Lightning",
       "tag": "nhl",
       "lh": 3.66,
-      "la": 2.44,
+      "la": 2.45,
       "n_anchors": 11
     },
     {
@@ -81,7 +88,14 @@
       "tag": "nhl",
       "lh": 3.57,
       "la": 2.41,
-      "n_anchors": 10
+      "n_anchors": 11
+    },
+    {
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "tag": "nhl",
+      "lh": 3.44,
+      "la": 2.83,
+      "n_anchors": 12
     },
     {
       "event": "Montreal Canadiens vs. Columbus Blue Jackets",
@@ -96,13 +110,6 @@
       "lh": 3.27,
       "la": 3.44,
       "n_anchors": 11
-    },
-    {
-      "event": "Winnipeg Jets vs. Nashville Predators",
-      "tag": "nhl",
-      "lh": 3.42,
-      "la": 2.82,
-      "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [
@@ -117,10 +124,10 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.8,
       "adj_p_pct": 27.8,
-      "ev_adj_pct": 15.74,
+      "ev_adj_pct": 15.82,
       "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 768.3,
+      "depth_2c_usd": 789.9,
       "spread": 0.01
     },
     {
@@ -134,7 +141,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 26.4,
       "adj_p_pct": 25.4,
-      "ev_adj_pct": 15.3,
+      "ev_adj_pct": 15.29,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 1744.9,
@@ -149,12 +156,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.24,
       "eff_odd": 4.167,
-      "fair_p_pct": 28.5,
-      "adj_p_pct": 27.5,
-      "ev_adj_pct": 14.62,
+      "fair_p_pct": 28.6,
+      "adj_p_pct": 27.6,
+      "ev_adj_pct": 14.9,
       "stake_usd": 1.2,
       "shares": 5.0,
       "depth_2c_usd": 1624.7,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.25,
+      "eff_odd": 4.0,
+      "fair_p_pct": 29.5,
+      "adj_p_pct": 28.5,
+      "ev_adj_pct": 13.85,
+      "stake_usd": 1.25,
+      "shares": 5.0,
+      "depth_2c_usd": 1169.8,
       "spread": 0.02
     },
     {
@@ -168,10 +192,27 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.1,
       "adj_p_pct": 26.1,
-      "ev_adj_pct": 13.28,
+      "ev_adj_pct": 13.39,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 1585.0,
+      "depth_2c_usd": 1579.9,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "New Jersey Devils vs. New York Rangers",
+      "pick": "New Jersey Devils vs. New York Rangers: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.28,
+      "eff_odd": 3.571,
+      "fair_p_pct": 32.6,
+      "adj_p_pct": 31.6,
+      "ev_adj_pct": 12.79,
+      "stake_usd": 1.4,
+      "shares": 5.0,
+      "depth_2c_usd": 12970.4,
       "spread": 0.01
     },
     {
@@ -195,51 +236,17 @@
       "date_utc": "2026-12-22",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "New Jersey Devils vs. New York Rangers",
-      "pick": "New Jersey Devils vs. New York Rangers: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.28,
-      "eff_odd": 3.571,
-      "fair_p_pct": 32.6,
-      "adj_p_pct": 31.6,
-      "ev_adj_pct": 12.77,
-      "stake_usd": 1.4,
-      "shares": 5.0,
-      "depth_2c_usd": 12378.0,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Nashville Predators",
-      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.25,
-      "eff_odd": 4.0,
-      "fair_p_pct": 29.0,
-      "adj_p_pct": 28.0,
-      "ev_adj_pct": 11.81,
-      "stake_usd": 1.25,
-      "shares": 5.0,
-      "depth_2c_usd": 1251.3,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
       "event": "Vegas Golden Knights vs. Anaheim Ducks",
       "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
       "mode": "MAKER_0%",
       "exec_price": 0.33,
       "eff_odd": 3.03,
-      "fair_p_pct": 37.1,
-      "adj_p_pct": 36.1,
-      "ev_adj_pct": 9.51,
+      "fair_p_pct": 37.2,
+      "adj_p_pct": 36.2,
+      "ev_adj_pct": 9.57,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 7486.2,
+      "depth_2c_usd": 8188.5,
       "spread": 0.01
     },
     {
@@ -251,12 +258,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.32,
       "eff_odd": 3.125,
-      "fair_p_pct": 35.9,
-      "adj_p_pct": 34.9,
-      "ev_adj_pct": 8.99,
+      "fair_p_pct": 35.8,
+      "adj_p_pct": 34.8,
+      "ev_adj_pct": 8.89,
       "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 6288.9,
+      "depth_2c_usd": 6997.9,
       "spread": 0.01
     },
     {
@@ -270,10 +277,10 @@
       "eff_odd": 2.941,
       "fair_p_pct": 38.0,
       "adj_p_pct": 37.0,
-      "ev_adj_pct": 8.85,
+      "ev_adj_pct": 8.82,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 17072.8,
+      "depth_2c_usd": 20261.0,
       "spread": 0.01
     },
     {
@@ -287,10 +294,10 @@
       "eff_odd": 1.818,
       "fair_p_pct": 59.0,
       "adj_p_pct": 58.0,
-      "ev_adj_pct": 5.46,
+      "ev_adj_pct": 5.49,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 11285.8,
+      "depth_2c_usd": 9880.3,
       "spread": 0.01
     },
     {
@@ -302,12 +309,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.55,
       "eff_odd": 1.818,
-      "fair_p_pct": 58.7,
-      "adj_p_pct": 57.7,
-      "ev_adj_pct": 4.93,
+      "fair_p_pct": 58.8,
+      "adj_p_pct": 57.8,
+      "ev_adj_pct": 5.06,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 46681.2,
+      "depth_2c_usd": 46634.3,
       "spread": 0.01
     },
     {
@@ -324,7 +331,7 @@
       "ev_adj_pct": 4.64,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 18865.0,
+      "depth_2c_usd": 23202.8,
       "spread": 0.01
     },
     {
@@ -341,7 +348,7 @@
       "ev_adj_pct": 4.37,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 61366.7,
+      "depth_2c_usd": 61367.2,
       "spread": 0.01
     },
     {
@@ -358,24 +365,7 @@
       "ev_adj_pct": 3.96,
       "stake_usd": 2.6,
       "shares": 5.0,
-      "depth_2c_usd": 49264.2,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Nashville Predators",
-      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.56,
-      "eff_odd": 1.786,
-      "fair_p_pct": 59.2,
-      "adj_p_pct": 58.2,
-      "ev_adj_pct": 3.91,
-      "stake_usd": 2.8,
-      "shares": 5.0,
-      "depth_2c_usd": 5334.3,
+      "depth_2c_usd": 57226.2,
       "spread": 0.01
     },
     {
@@ -389,10 +379,10 @@
       "eff_odd": 1.852,
       "fair_p_pct": 57.1,
       "adj_p_pct": 56.1,
-      "ev_adj_pct": 3.89,
+      "ev_adj_pct": 3.94,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 38858.4,
+      "depth_2c_usd": 47982.4,
       "spread": 0.01
     },
     {
@@ -404,12 +394,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.6,
       "eff_odd": 1.667,
-      "fair_p_pct": 62.9,
-      "adj_p_pct": 61.9,
-      "ev_adj_pct": 3.25,
+      "fair_p_pct": 63.0,
+      "adj_p_pct": 62.0,
+      "ev_adj_pct": 3.26,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 33394.2,
+      "depth_2c_usd": 24198.5,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.57,
+      "eff_odd": 1.754,
+      "fair_p_pct": 59.7,
+      "adj_p_pct": 58.7,
+      "ev_adj_pct": 3.05,
+      "stake_usd": 2.85,
+      "shares": 5.0,
+      "depth_2c_usd": 17140.9,
       "spread": 0.01
     }
   ],
