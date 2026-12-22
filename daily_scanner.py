@@ -734,6 +734,34 @@ def print_status():
     print(f"Today exposure: ${st['today_exposure']:.2f} / ${st['bankroll']*MAX_DAILY_PCT:.2f} ({st['today_orders']}/{MAX_DAILY_ORDERS} orders)")
     print(f"Status:         {'PAUSED (STOP-DD HIT)' if st['paused'] else 'ACTIVE'}")
 
+    ensure_ledger()
+    df = pd.read_csv(LEDGER_PATH)
+    if df.empty:
+        print("\nNenhuma ordem registrada ainda.")
+        return
+
+    sections = [
+        ("ABERTAS (aguardando fill no book)", ["OPEN_ORDER"]),
+        ("PREENCHIDAS (aguardando resultado)", ["PENDING"]),
+        ("LIQUIDADAS (WIN / LOSS)", ["WIN", "LOSS"]),
+        ("EXPIRADAS SEM FILL", ["EXPIRED_UNFILLED"]),
+    ]
+    for title, statuses in sections:
+        sub = df[df["status"].isin(statuses)]
+        if sub.empty:
+            continue
+        print(f"\n--- {title} ({len(sub)}) ---")
+        for _, r in sub.iterrows():
+            pnl = pd.to_numeric(r.get("pnl_usd", 0.0), errors="coerce")
+            pnl = 0.0 if pd.isna(pnl) else float(pnl)
+            ev = pd.to_numeric(r.get("ev_adj_pct", 0.0), errors="coerce")
+            ev = 0.0 if pd.isna(ev) else float(ev)
+            adv = " [ADVERSE]" if str(r.get("adverse_flag", "0")) in ("1", "1.0") else ""
+            print(
+                f"  [{r['date_utc']}] {r['status']}{adv} | {r['event']} | {r['pick']} "
+                f"@ {float(r['exec_price']):.2f} | EV {ev:+.1f}% | Stake ${float(r['stake_usd']):.2f} | PnL ${pnl:+.2f}"
+            )
+
 
 def main():
     parser = argparse.ArgumentParser()
