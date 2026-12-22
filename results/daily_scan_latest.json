@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22 19:38 UTC",
+  "generated_at_utc": "2026-12-22 19:54 UTC",
   "bankroll_state": {
     "bankroll": 96.0,
     "peak": 96.0,
@@ -20,16 +20,9 @@
     {
       "event": "Sporting CP vs. Estoril Praia",
       "tag": "soccer",
-      "lh": 2.98,
-      "la": 0.75,
-      "n_anchors": 13
-    },
-    {
-      "event": "Inter Milano vs. Lazio Rome",
-      "tag": "soccer",
-      "lh": 2.08,
-      "la": 1.31,
-      "n_anchors": 12
+      "lh": 2.85,
+      "la": 0.71,
+      "n_anchors": 22
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
@@ -52,7 +45,7 @@
       "event": "Boston Bruins vs. New York Islanders",
       "tag": "nhl",
       "lh": 3.17,
-      "la": 3.17,
+      "la": 3.16,
       "n_anchors": 11
     },
     {
@@ -93,8 +86,8 @@
     {
       "event": "Winnipeg Jets vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.42,
-      "la": 2.83,
+      "lh": 3.43,
+      "la": 2.82,
       "n_anchors": 12
     },
     {
@@ -114,8 +107,8 @@
     {
       "event": "Montreal Canadiens vs. Columbus Blue Jackets",
       "tag": "nhl",
-      "lh": 2.78,
-      "la": 3.45,
+      "lh": 2.77,
+      "la": 3.46,
       "n_anchors": 12
     }
   ],
@@ -131,7 +124,7 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.8,
       "adj_p_pct": 27.8,
-      "ev_adj_pct": 15.63,
+      "ev_adj_pct": 15.67,
       "stake_usd": 1.2,
       "shares": 5.0,
       "depth_2c_usd": 748.0,
@@ -148,7 +141,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 26.4,
       "adj_p_pct": 25.4,
-      "ev_adj_pct": 15.41,
+      "ev_adj_pct": 15.35,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 1551.8,
@@ -165,27 +158,10 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.5,
       "adj_p_pct": 27.5,
-      "ev_adj_pct": 14.59,
+      "ev_adj_pct": 14.57,
       "stake_usd": 1.2,
       "shares": 5.0,
       "depth_2c_usd": 1585.8,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Boston Bruins vs. New York Islanders",
-      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.26,
-      "eff_odd": 3.846,
-      "fair_p_pct": 30.4,
-      "adj_p_pct": 29.4,
-      "ev_adj_pct": 13.1,
-      "stake_usd": 1.3,
-      "shares": 5.0,
-      "depth_2c_usd": 3954.8,
       "spread": 0.02
     },
     {
@@ -199,11 +175,28 @@
       "eff_odd": 3.571,
       "fair_p_pct": 32.7,
       "adj_p_pct": 31.7,
-      "ev_adj_pct": 13.04,
+      "ev_adj_pct": 13.05,
       "stake_usd": 1.4,
       "shares": 5.0,
-      "depth_2c_usd": 5386.4,
+      "depth_2c_usd": 5241.6,
       "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Boston Bruins vs. New York Islanders",
+      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 30.4,
+      "adj_p_pct": 29.4,
+      "ev_adj_pct": 12.98,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 3954.8,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -214,12 +207,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.1,
-      "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.57,
+      "fair_p_pct": 29.2,
+      "adj_p_pct": 28.2,
+      "ev_adj_pct": 12.6,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 2600.1,
+      "depth_2c_usd": 1258.3,
       "spread": 0.02
     },
     {
@@ -233,7 +226,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 26.9,
       "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.54,
+      "ev_adj_pct": 12.53,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 1716.4,
@@ -248,12 +241,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.32,
       "eff_odd": 3.125,
-      "fair_p_pct": 36.3,
-      "adj_p_pct": 35.3,
-      "ev_adj_pct": 10.19,
+      "fair_p_pct": 36.2,
+      "adj_p_pct": 35.2,
+      "ev_adj_pct": 10.13,
       "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 13566.3,
+      "depth_2c_usd": 13552.3,
       "spread": 0.02
     },
     {
@@ -270,7 +263,7 @@
       "ev_adj_pct": 9.35,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 3311.8,
+      "depth_2c_usd": 3345.4,
       "spread": 0.01
     },
     {
@@ -284,10 +277,10 @@
       "eff_odd": 2.941,
       "fair_p_pct": 38.0,
       "adj_p_pct": 37.0,
-      "ev_adj_pct": 8.75,
+      "ev_adj_pct": 8.79,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 10223.8,
+      "depth_2c_usd": 10858.4,
       "spread": 0.01
     },
     {
@@ -318,10 +311,10 @@
       "eff_odd": 1.818,
       "fair_p_pct": 59.0,
       "adj_p_pct": 58.0,
-      "ev_adj_pct": 5.4,
+      "ev_adj_pct": 5.43,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 14146.0,
+      "depth_2c_usd": 14143.1,
       "spread": 0.01
     },
     {
@@ -338,7 +331,7 @@
       "ev_adj_pct": 4.91,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 40188.7,
+      "depth_2c_usd": 40523.2,
       "spread": 0.01
     },
     {
@@ -352,10 +345,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 60.7,
       "adj_p_pct": 59.7,
-      "ev_adj_pct": 4.8,
+      "ev_adj_pct": 4.74,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 11586.2,
+      "depth_2c_usd": 16589.1,
       "spread": 0.01
     },
     {
@@ -369,10 +362,10 @@
       "eff_odd": 1.887,
       "fair_p_pct": 56.3,
       "adj_p_pct": 55.3,
-      "ev_adj_pct": 4.42,
+      "ev_adj_pct": 4.39,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 46083.2,
+      "depth_2c_usd": 57193.1,
       "spread": 0.01
     },
     {
@@ -386,7 +379,7 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.4,
       "adj_p_pct": 58.4,
-      "ev_adj_pct": 4.28,
+      "ev_adj_pct": 4.29,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 9934.9,
@@ -403,10 +396,10 @@
       "eff_odd": 1.923,
       "fair_p_pct": 55.1,
       "adj_p_pct": 54.1,
-      "ev_adj_pct": 4.02,
+      "ev_adj_pct": 4.03,
       "stake_usd": 2.6,
       "shares": 5.0,
-      "depth_2c_usd": 52072.0,
+      "depth_2c_usd": 52099.3,
       "spread": 0.01
     },
     {
@@ -420,10 +413,10 @@
       "eff_odd": 1.667,
       "fair_p_pct": 63.0,
       "adj_p_pct": 62.0,
-      "ev_adj_pct": 3.37,
+      "ev_adj_pct": 3.38,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 29928.7,
+      "depth_2c_usd": 29963.0,
       "spread": 0.01
     }
   ],
