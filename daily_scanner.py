@@ -65,6 +65,7 @@ STOP_DD_PCT = 20.0            # Pause new entries if net bankroll drops >= 20% f
 MAX_BET_PCT = 0.025           # Max 2.5% per order
 MAX_DAILY_PCT = 0.075         # Max 7.5% total exposure per day (open + filled)
 MAX_DAILY_ORDERS = 3
+MAX_ORDERS_PER_EVENT = 1      # Never stack correlated spreads on the same match (protects DD)
 KELLY_FRACTION = 0.25
 SPORTS_TAKER_COEFF = 0.05
 
@@ -802,14 +803,18 @@ def main():
     # Log ONLY calibrated Global Football signals as OPEN_ORDER (must cross/fill on CLOB later!)
     rem_exp = max(0.0, st["bankroll"] * MAX_DAILY_PCT - st["today_exposure"])
     rem_orders = max(0, MAX_DAILY_ORDERS - st["today_orders"])
+    active_events = {k.split("|")[1] for k in st["existing_keys"] if "|" in k}
     logged = []
     for rec in approved:
         key = f"{rec['date_utc']}|{rec['event']}|{rec['pick']}"
         if key in st["existing_keys"] or rem_orders <= 0 or rec["stake_usd"] > rem_exp:
             continue
+        if rec["event"] in active_events:
+            continue
         with open(LEDGER_PATH, "a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow([rec[c] for c in LEDGER_COLS[:-2]] + ["OPEN_ORDER", "0.00"])
         st["existing_keys"].add(key)
+        active_events.add(rec["event"])
         rem_exp -= rec["stake_usd"]
         rem_orders -= 1
         logged.append(rec)
