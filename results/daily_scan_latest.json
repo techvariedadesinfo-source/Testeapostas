@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22 19:04 UTC",
+  "generated_at_utc": "2026-12-22 19:21 UTC",
   "bankroll_state": {
     "bankroll": 96.0,
     "peak": 96.0,
@@ -22,13 +22,13 @@
       "tag": "soccer",
       "lh": 2.98,
       "la": 0.75,
-      "n_anchors": 14
+      "n_anchors": 13
     },
     {
       "event": "Inter Milano vs. Lazio Rome",
       "tag": "soccer",
-      "lh": 2.03,
-      "la": 1.35,
+      "lh": 2.08,
+      "la": 1.32,
       "n_anchors": 12
     },
     {
@@ -66,14 +66,14 @@
       "event": "New Jersey Devils vs. New York Rangers",
       "tag": "nhl",
       "lh": 2.93,
-      "la": 3.57,
+      "la": 3.56,
       "n_anchors": 12
     },
     {
       "event": "Vegas Golden Knights vs. Anaheim Ducks",
       "tag": "nhl",
-      "lh": 3.36,
-      "la": 3.46,
+      "lh": 3.35,
+      "la": 3.44,
       "n_anchors": 11
     },
     {
@@ -114,12 +114,29 @@
     {
       "event": "Montreal Canadiens vs. Columbus Blue Jackets",
       "tag": "nhl",
-      "lh": 2.76,
-      "la": 3.43,
+      "lh": 2.78,
+      "la": 3.45,
       "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Montreal Canadiens vs. Columbus Blue Jackets",
+      "pick": "Montreal Canadiens vs. Columbus Blue Jackets: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 28.8,
+      "adj_p_pct": 27.8,
+      "ev_adj_pct": 15.63,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 748.0,
+      "spread": 0.01
+    },
     {
       "date_utc": "2026-12-22",
       "venue": "Polymarket",
@@ -131,27 +148,10 @@
       "eff_odd": 4.545,
       "fair_p_pct": 26.4,
       "adj_p_pct": 25.4,
-      "ev_adj_pct": 15.4,
+      "ev_adj_pct": 15.41,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 1551.8,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Montreal Canadiens vs. Columbus Blue Jackets",
-      "pick": "Montreal Canadiens vs. Columbus Blue Jackets: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 28.4,
-      "adj_p_pct": 27.4,
-      "ev_adj_pct": 13.96,
-      "stake_usd": 1.2,
-      "shares": 5.0,
-      "depth_2c_usd": 748.0,
+      "depth_2c_usd": 1549.0,
       "spread": 0.01
     },
     {
@@ -165,10 +165,27 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.2,
       "adj_p_pct": 27.2,
-      "ev_adj_pct": 13.42,
+      "ev_adj_pct": 13.41,
       "stake_usd": 1.2,
       "shares": 5.0,
       "depth_2c_usd": 1585.8,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Boston Bruins vs. New York Islanders",
+      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 30.4,
+      "adj_p_pct": 29.4,
+      "ev_adj_pct": 13.08,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 3954.8,
       "spread": 0.02
     },
     {
@@ -182,28 +199,11 @@
       "eff_odd": 3.571,
       "fair_p_pct": 32.7,
       "adj_p_pct": 31.7,
-      "ev_adj_pct": 13.13,
+      "ev_adj_pct": 13.08,
       "stake_usd": 1.4,
       "shares": 5.0,
-      "depth_2c_usd": 5231.4,
+      "depth_2c_usd": 5386.4,
       "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Boston Bruins vs. New York Islanders",
-      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.26,
-      "eff_odd": 3.846,
-      "fair_p_pct": 30.4,
-      "adj_p_pct": 29.4,
-      "ev_adj_pct": 13.09,
-      "stake_usd": 1.3,
-      "shares": 5.0,
-      "depth_2c_usd": 3851.0,
-      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -216,10 +216,10 @@
       "eff_odd": 4.348,
       "fair_p_pct": 26.9,
       "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.61,
+      "ev_adj_pct": 12.53,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 1326.4,
+      "depth_2c_usd": 1716.4,
       "spread": 0.01
     },
     {
@@ -233,10 +233,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.0,
       "adj_p_pct": 28.0,
-      "ev_adj_pct": 12.05,
+      "ev_adj_pct": 12.08,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 2335.5,
+      "depth_2c_usd": 2697.9,
       "spread": 0.01
     },
     {
@@ -250,11 +250,28 @@
       "eff_odd": 3.125,
       "fair_p_pct": 36.3,
       "adj_p_pct": 35.3,
-      "ev_adj_pct": 10.22,
+      "ev_adj_pct": 10.24,
       "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 13544.4,
+      "depth_2c_usd": 13547.2,
       "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Vegas Golden Knights vs. Anaheim Ducks",
+      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.33,
+      "eff_odd": 3.03,
+      "fair_p_pct": 37.1,
+      "adj_p_pct": 36.1,
+      "ev_adj_pct": 9.3,
+      "stake_usd": 1.65,
+      "shares": 5.0,
+      "depth_2c_usd": 3884.7,
+      "spread": 0.01
     },
     {
       "date_utc": "2026-12-22",
@@ -267,28 +284,11 @@
       "eff_odd": 2.941,
       "fair_p_pct": 38.0,
       "adj_p_pct": 37.0,
-      "ev_adj_pct": 8.71,
+      "ev_adj_pct": 8.75,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 11285.4,
+      "depth_2c_usd": 10550.0,
       "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Vegas Golden Knights vs. Anaheim Ducks",
-      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.34,
-      "eff_odd": 2.941,
-      "fair_p_pct": 37.5,
-      "adj_p_pct": 36.5,
-      "ev_adj_pct": 7.27,
-      "stake_usd": 1.7,
-      "shares": 5.0,
-      "depth_2c_usd": 9231.4,
-      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -301,10 +301,27 @@
       "eff_odd": 1.887,
       "fair_p_pct": 56.9,
       "adj_p_pct": 55.9,
-      "ev_adj_pct": 5.52,
+      "ev_adj_pct": 5.48,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 20711.6,
+      "depth_2c_usd": 20648.0,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Montreal Canadiens vs. Columbus Blue Jackets",
+      "pick": "Montreal Canadiens vs. Columbus Blue Jackets: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.55,
+      "eff_odd": 1.818,
+      "fair_p_pct": 59.0,
+      "adj_p_pct": 58.0,
+      "ev_adj_pct": 5.41,
+      "stake_usd": 2.75,
+      "shares": 5.0,
+      "depth_2c_usd": 14074.0,
       "spread": 0.01
     },
     {
@@ -321,24 +338,7 @@
       "ev_adj_pct": 4.79,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 11316.5,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Montreal Canadiens vs. Columbus Blue Jackets",
-      "pick": "Montreal Canadiens vs. Columbus Blue Jackets: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.55,
-      "eff_odd": 1.818,
-      "fair_p_pct": 58.5,
-      "adj_p_pct": 57.5,
-      "ev_adj_pct": 4.61,
-      "stake_usd": 2.75,
-      "shares": 5.0,
-      "depth_2c_usd": 14173.2,
+      "depth_2c_usd": 11331.4,
       "spread": 0.01
     },
     {
@@ -355,7 +355,7 @@
       "ev_adj_pct": 4.42,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 47348.2,
+      "depth_2c_usd": 47143.7,
       "spread": 0.01
     },
     {
@@ -372,24 +372,7 @@
       "ev_adj_pct": 4.35,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 31020.6,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Calgary Flames vs. Dallas Stars",
-      "pick": "Calgary Flames vs. Dallas Stars: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.52,
-      "eff_odd": 1.923,
-      "fair_p_pct": 55.1,
-      "adj_p_pct": 54.1,
-      "ev_adj_pct": 4.04,
-      "stake_usd": 2.6,
-      "shares": 5.0,
-      "depth_2c_usd": 48856.1,
+      "depth_2c_usd": 37804.6,
       "spread": 0.01
     },
     {
@@ -403,10 +386,27 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.3,
       "adj_p_pct": 58.3,
-      "ev_adj_pct": 4.03,
+      "ev_adj_pct": 4.04,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 8796.6,
+      "depth_2c_usd": 9898.0,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Calgary Flames vs. Dallas Stars",
+      "pick": "Calgary Flames vs. Dallas Stars: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.52,
+      "eff_odd": 1.923,
+      "fair_p_pct": 55.1,
+      "adj_p_pct": 54.1,
+      "ev_adj_pct": 4.02,
+      "stake_usd": 2.6,
+      "shares": 5.0,
+      "depth_2c_usd": 51869.0,
       "spread": 0.01
     },
     {
@@ -420,10 +420,10 @@
       "eff_odd": 1.667,
       "fair_p_pct": 63.0,
       "adj_p_pct": 62.0,
-      "ev_adj_pct": 3.41,
+      "ev_adj_pct": 3.39,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 26043.5,
+      "depth_2c_usd": 29928.7,
       "spread": 0.01
     }
   ],
