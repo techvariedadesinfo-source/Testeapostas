@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22 11:21 UTC",
+  "generated_at_utc": "2026-12-22 11:38 UTC",
   "bankroll_state": {
     "bankroll": 96.0,
     "peak": 96.0,
@@ -34,7 +34,7 @@
     {
       "event": "Inter Milano vs. Lazio Rome",
       "tag": "soccer",
-      "lh": 2.09,
+      "lh": 2.08,
       "la": 1.27,
       "n_anchors": 12
     },
@@ -58,7 +58,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.0,
       "adj_p_pct": 23.0,
-      "ev_adj_pct": 4.41,
+      "ev_adj_pct": 4.42,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 548.8,
@@ -77,11 +77,18 @@
       "n_anchors": 11
     },
     {
+      "event": "Calgary Flames vs. Dallas Stars",
+      "tag": "nhl",
+      "lh": 3.6,
+      "la": 2.4,
+      "n_anchors": 11
+    },
+    {
       "event": "St. Louis Blues vs. Tampa Bay Lightning",
       "tag": "nhl",
-      "lh": 3.75,
-      "la": 2.54,
-      "n_anchors": 11
+      "lh": 3.74,
+      "la": 2.55,
+      "n_anchors": 12
     },
     {
       "event": "New Jersey Devils vs. New York Rangers",
@@ -91,39 +98,32 @@
       "n_anchors": 11
     },
     {
-      "event": "Calgary Flames vs. Dallas Stars",
+      "event": "Toronto Maple Leafs vs. Detroit Red Wings",
       "tag": "nhl",
-      "lh": 3.59,
-      "la": 2.41,
-      "n_anchors": 10
+      "lh": 3.34,
+      "la": 2.74,
+      "n_anchors": 12
     },
     {
       "event": "Boston Bruins vs. New York Islanders",
       "tag": "nhl",
-      "lh": 3.16,
-      "la": 3.21,
+      "lh": 3.17,
+      "la": 3.2,
       "n_anchors": 11
     },
     {
       "event": "Buffalo Sabres vs. Pittsburgh Penguins",
       "tag": "nhl",
-      "lh": 3.29,
+      "lh": 3.3,
       "la": 3.42,
       "n_anchors": 11
     },
     {
-      "event": "Toronto Maple Leafs vs. Detroit Red Wings",
-      "tag": "nhl",
-      "lh": 3.33,
-      "la": 2.73,
-      "n_anchors": 12
-    },
-    {
       "event": "Los Angeles Kings vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.51,
-      "la": 2.64,
-      "n_anchors": 12
+      "lh": 3.54,
+      "la": 2.66,
+      "n_anchors": 11
     },
     {
       "event": "Montreal Canadiens vs. Columbus Blue Jackets",
@@ -133,9 +133,16 @@
       "n_anchors": 12
     },
     {
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "tag": "nhl",
+      "lh": 3.41,
+      "la": 2.85,
+      "n_anchors": 12
+    },
+    {
       "event": "San Jose Sharks vs. Seattle Kraken",
       "tag": "nhl",
-      "lh": 3.22,
+      "lh": 3.23,
       "la": 3.57,
       "n_anchors": 11
     }
@@ -152,10 +159,44 @@
       "eff_odd": 3.571,
       "fair_p_pct": 33.1,
       "adj_p_pct": 32.1,
-      "ev_adj_pct": 14.6,
+      "ev_adj_pct": 14.58,
       "stake_usd": 1.4,
       "shares": 5.0,
-      "depth_2c_usd": 1825.6,
+      "depth_2c_usd": 1852.2,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Los Angeles Kings vs. Minnesota Wild",
+      "pick": "Los Angeles Kings vs. Minnesota Wild: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 28.4,
+      "adj_p_pct": 27.4,
+      "ev_adj_pct": 14.1,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 1100.0,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.25,
+      "eff_odd": 4.0,
+      "fair_p_pct": 29.3,
+      "adj_p_pct": 28.3,
+      "ev_adj_pct": 13.36,
+      "stake_usd": 1.25,
+      "shares": 5.0,
+      "depth_2c_usd": 1093.0,
       "spread": 0.01
     },
     {
@@ -169,45 +210,11 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.3,
       "adj_p_pct": 28.3,
-      "ev_adj_pct": 13.27,
+      "ev_adj_pct": 13.3,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 1810.4,
+      "depth_2c_usd": 1799.4,
       "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Los Angeles Kings vs. Minnesota Wild",
-      "pick": "Los Angeles Kings vs. Minnesota Wild: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 27.7,
-      "adj_p_pct": 26.7,
-      "ev_adj_pct": 11.29,
-      "stake_usd": 1.2,
-      "shares": 5.0,
-      "depth_2c_usd": 936.5,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Boston Bruins vs. New York Islanders",
-      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.27,
-      "eff_odd": 3.704,
-      "fair_p_pct": 30.8,
-      "adj_p_pct": 29.8,
-      "ev_adj_pct": 10.52,
-      "stake_usd": 1.35,
-      "shares": 5.0,
-      "depth_2c_usd": 1654.7,
-      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -218,13 +225,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.3,
-      "adj_p_pct": 25.3,
-      "ev_adj_pct": 10.07,
+      "fair_p_pct": 26.7,
+      "adj_p_pct": 25.7,
+      "ev_adj_pct": 11.74,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 1352.1,
+      "depth_2c_usd": 1343.8,
       "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Boston Bruins vs. New York Islanders",
+      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.27,
+      "eff_odd": 3.704,
+      "fair_p_pct": 30.9,
+      "adj_p_pct": 29.9,
+      "ev_adj_pct": 10.82,
+      "stake_usd": 1.35,
+      "shares": 5.0,
+      "depth_2c_usd": 1492.4,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -235,12 +259,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.26,
       "eff_odd": 3.846,
-      "fair_p_pct": 29.6,
-      "adj_p_pct": 28.6,
-      "ev_adj_pct": 10.04,
+      "fair_p_pct": 29.7,
+      "adj_p_pct": 28.7,
+      "ev_adj_pct": 10.21,
       "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 2314.6,
+      "depth_2c_usd": 2305.9,
       "spread": 0.02
     },
     {
@@ -257,25 +281,8 @@
       "ev_adj_pct": 9.32,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 2117.0,
+      "depth_2c_usd": 2143.3,
       "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Vegas Golden Knights vs. Anaheim Ducks",
-      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.33,
-      "eff_odd": 3.03,
-      "fair_p_pct": 37.0,
-      "adj_p_pct": 36.0,
-      "ev_adj_pct": 8.95,
-      "stake_usd": 1.65,
-      "shares": 5.0,
-      "depth_2c_usd": 1358.3,
-      "spread": 0.01
     },
     {
       "date_utc": "2026-12-22",
@@ -286,12 +293,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.32,
       "eff_odd": 3.125,
-      "fair_p_pct": 35.8,
-      "adj_p_pct": 34.8,
-      "ev_adj_pct": 8.81,
+      "fair_p_pct": 35.9,
+      "adj_p_pct": 34.9,
+      "ev_adj_pct": 9.1,
       "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 2680.5,
+      "depth_2c_usd": 2694.4,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Vegas Golden Knights vs. Anaheim Ducks",
+      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.33,
+      "eff_odd": 3.03,
+      "fair_p_pct": 36.9,
+      "adj_p_pct": 35.9,
+      "ev_adj_pct": 8.94,
+      "stake_usd": 1.65,
+      "shares": 5.0,
+      "depth_2c_usd": 1377.5,
       "spread": 0.01
     },
     {
@@ -305,10 +329,10 @@
       "eff_odd": 1.961,
       "fair_p_pct": 55.4,
       "adj_p_pct": 54.4,
-      "ev_adj_pct": 6.59,
+      "ev_adj_pct": 6.66,
       "stake_usd": 2.55,
       "shares": 5.0,
-      "depth_2c_usd": 9076.0,
+      "depth_2c_usd": 9241.0,
       "spread": 0.02
     },
     {
@@ -320,29 +344,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.57,
       "eff_odd": 1.754,
-      "fair_p_pct": 61.2,
-      "adj_p_pct": 60.2,
-      "ev_adj_pct": 5.59,
+      "fair_p_pct": 61.3,
+      "adj_p_pct": 60.3,
+      "ev_adj_pct": 5.74,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 5454.7,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Los Angeles Kings vs. Minnesota Wild",
-      "pick": "Los Angeles Kings vs. Minnesota Wild: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.54,
-      "eff_odd": 1.852,
-      "fair_p_pct": 57.8,
-      "adj_p_pct": 56.8,
-      "ev_adj_pct": 5.24,
-      "stake_usd": 2.7,
-      "shares": 5.0,
-      "depth_2c_usd": 3526.4,
+      "depth_2c_usd": 6689.7,
       "spread": 0.01
     },
     {
@@ -356,10 +363,10 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.9,
       "adj_p_pct": 58.9,
-      "ev_adj_pct": 5.17,
+      "ev_adj_pct": 5.25,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 4988.9,
+      "depth_2c_usd": 5075.0,
       "spread": 0.01
     },
     {
@@ -371,13 +378,47 @@
       "mode": "MAKER_0%",
       "exec_price": 0.53,
       "eff_odd": 1.887,
-      "fair_p_pct": 56.3,
-      "adj_p_pct": 55.3,
-      "ev_adj_pct": 4.26,
+      "fair_p_pct": 56.7,
+      "adj_p_pct": 55.7,
+      "ev_adj_pct": 5.09,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 6192.5,
+      "depth_2c_usd": 6352.9,
       "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Los Angeles Kings vs. Minnesota Wild",
+      "pick": "Los Angeles Kings vs. Minnesota Wild: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.55,
+      "eff_odd": 1.818,
+      "fair_p_pct": 58.6,
+      "adj_p_pct": 57.6,
+      "ev_adj_pct": 4.68,
+      "stake_usd": 2.75,
+      "shares": 5.0,
+      "depth_2c_usd": 5821.7,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Nashville Predators",
+      "pick": "Winnipeg Jets vs. Nashville Predators: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.56,
+      "eff_odd": 1.786,
+      "fair_p_pct": 59.6,
+      "adj_p_pct": 58.6,
+      "ev_adj_pct": 4.66,
+      "stake_usd": 2.8,
+      "shares": 5.0,
+      "depth_2c_usd": 5710.2,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-22",
@@ -388,12 +429,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.6,
       "eff_odd": 1.667,
-      "fair_p_pct": 63.5,
-      "adj_p_pct": 62.5,
-      "ev_adj_pct": 4.09,
+      "fair_p_pct": 63.4,
+      "adj_p_pct": 62.4,
+      "ev_adj_pct": 4.08,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 1808.9,
+      "depth_2c_usd": 1903.4,
       "spread": 0.01
     },
     {
@@ -410,7 +451,7 @@
       "ev_adj_pct": 3.49,
       "stake_usd": 3.2,
       "shares": 5.0,
-      "depth_2c_usd": 2748.5,
+      "depth_2c_usd": 2742.0,
       "spread": 0.01
     }
   ],
