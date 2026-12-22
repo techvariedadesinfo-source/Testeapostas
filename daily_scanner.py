@@ -357,6 +357,19 @@ def fetch_book(token_id: str):
         return None
 
 
+def _is_future_game(m: dict, min_minutes_before: int = 10) -> bool:
+    """Return True only if the match has not kicked off yet (blocks live/abandoned/postponed 50-50 markets)."""
+    raw = m.get("gameStartTime") or m.get("endDate")
+    if not raw:
+        return True
+    try:
+        ts = pd.to_datetime(raw, utc=True)
+        now = pd.Timestamp.now(tz="UTC")
+        return bool(ts > now + pd.Timedelta(minutes=min_minutes_before))
+    except Exception:
+        return True
+
+
 def scan_football_polymarket(state):
     tags = [
         "soccer", "premier-league", "la-liga", "serie-a", "bundesliga",
@@ -387,6 +400,8 @@ def scan_football_polymarket(state):
             if base not in raw_matches:
                 raw_matches[base] = {"tag": tag, "home": home, "away": away, "markets": []}
             for m in (e.get("markets") or []):
+                if not _is_future_game(m):
+                    continue
                 parsed = parse_football_market(m.get("question", ""), home, away)
                 if not parsed:
                     continue
@@ -515,6 +530,8 @@ def scan_nhl_polymarket(state):
         t0, t1 = parts[0].strip(), parts[1].strip()
         mkts = []
         for m in (e.get("markets") or []):
+            if not _is_future_game(m):
+                continue
             q = m.get("question", "")
             ql = q.lower().strip()
             if any(k in ql for k in ["1p", "2p", "3p", "period", "goal scorer", "shot", "point"]):
