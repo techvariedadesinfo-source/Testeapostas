@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22 12:29 UTC",
+  "generated_at_utc": "2026-12-22 12:46 UTC",
   "bankroll_state": {
     "bankroll": 96.0,
     "peak": 96.0,
@@ -20,14 +20,14 @@
     {
       "event": "SC Braga vs. Académico de Viseu FC",
       "tag": "soccer",
-      "lh": 2.18,
-      "la": 0.91,
+      "lh": 2.2,
+      "la": 0.9,
       "n_anchors": 13
     },
     {
       "event": "Sporting CP vs. Estoril Praia",
       "tag": "soccer",
-      "lh": 2.92,
+      "lh": 2.9,
       "la": 0.71,
       "n_anchors": 13
     },
@@ -72,13 +72,33 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.0,
       "adj_p_pct": 23.0,
-      "ev_adj_pct": 4.54,
+      "ev_adj_pct": 4.53,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 548.8,
+      "depth_2c_usd": 563.2,
       "spread": 0.03,
       "market_id": "7926673",
       "token_id": "902635653404215541117995079618198539463752753890095183624525497161217998848",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "Football (soccer)",
+      "event": "SC Braga vs. Académico de Viseu FC",
+      "pick": "Spread: SC Braga (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.41,
+      "eff_odd": 2.439,
+      "fair_p_pct": 43.4,
+      "adj_p_pct": 42.4,
+      "ev_adj_pct": 3.46,
+      "stake_usd": 2.05,
+      "shares": 5.0,
+      "depth_2c_usd": 2498.0,
+      "spread": 0.01,
+      "market_id": "7832745",
+      "token_id": "530007231357067272043897119985533660884112826374584367644950640914623102976",
       "adverse_flag": 0
     }
   ],
@@ -86,8 +106,8 @@
     {
       "event": "Vegas Golden Knights vs. Anaheim Ducks",
       "tag": "nhl",
-      "lh": 3.36,
-      "la": 3.43,
+      "lh": 3.38,
+      "la": 3.45,
       "n_anchors": 11
     },
     {
@@ -95,14 +115,14 @@
       "tag": "nhl",
       "lh": 3.57,
       "la": 2.39,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "St. Louis Blues vs. Tampa Bay Lightning",
       "tag": "nhl",
       "lh": 3.76,
       "la": 2.55,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "New Jersey Devils vs. New York Rangers",
@@ -121,22 +141,22 @@
     {
       "event": "Boston Bruins vs. New York Islanders",
       "tag": "nhl",
-      "lh": 3.14,
-      "la": 3.19,
+      "lh": 3.12,
+      "la": 3.18,
       "n_anchors": 11
     },
     {
       "event": "Buffalo Sabres vs. Pittsburgh Penguins",
       "tag": "nhl",
-      "lh": 3.3,
+      "lh": 3.29,
       "la": 3.42,
       "n_anchors": 11
     },
     {
       "event": "Los Angeles Kings vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.53,
-      "la": 2.64,
+      "lh": 3.54,
+      "la": 2.63,
       "n_anchors": 12
     },
     {
@@ -158,7 +178,7 @@
       "tag": "nhl",
       "lh": 3.4,
       "la": 2.84,
-      "n_anchors": 11
+      "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [
@@ -190,10 +210,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.4,
       "adj_p_pct": 28.4,
-      "ev_adj_pct": 13.64,
+      "ev_adj_pct": 13.48,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 998.0,
+      "depth_2c_usd": 1624.9,
       "spread": 0.01
     },
     {
@@ -207,10 +227,10 @@
       "eff_odd": 4.167,
       "fair_p_pct": 28.0,
       "adj_p_pct": 27.0,
-      "ev_adj_pct": 12.52,
+      "ev_adj_pct": 12.49,
       "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 1013.1,
+      "depth_2c_usd": 1607.8,
       "spread": 0.02
     },
     {
@@ -224,10 +244,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.0,
       "adj_p_pct": 28.0,
-      "ev_adj_pct": 11.88,
+      "ev_adj_pct": 11.91,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 1137.0,
+      "depth_2c_usd": 2077.3,
       "spread": 0.01
     },
     {
@@ -239,12 +259,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.7,
-      "adj_p_pct": 25.7,
-      "ev_adj_pct": 11.54,
+      "fair_p_pct": 26.6,
+      "adj_p_pct": 25.6,
+      "ev_adj_pct": 11.46,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 983.1,
+      "depth_2c_usd": 2015.8,
       "spread": 0.01
     },
     {
@@ -258,11 +278,28 @@
       "eff_odd": 3.846,
       "fair_p_pct": 29.9,
       "adj_p_pct": 28.9,
-      "ev_adj_pct": 11.24,
+      "ev_adj_pct": 11.14,
       "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 1611.3,
+      "depth_2c_usd": 2721.6,
       "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Boston Bruins vs. New York Islanders",
+      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 29.9,
+      "adj_p_pct": 28.9,
+      "ev_adj_pct": 10.99,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 1927.0,
+      "spread": 0.01
     },
     {
       "date_utc": "2026-12-22",
@@ -275,28 +312,11 @@
       "eff_odd": 3.03,
       "fair_p_pct": 37.2,
       "adj_p_pct": 36.2,
-      "ev_adj_pct": 9.63,
+      "ev_adj_pct": 9.69,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 2537.1,
+      "depth_2c_usd": 2324.8,
       "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Vegas Golden Knights vs. Anaheim Ducks",
-      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.33,
-      "eff_odd": 3.03,
-      "fair_p_pct": 37.0,
-      "adj_p_pct": 36.0,
-      "ev_adj_pct": 9.08,
-      "stake_usd": 1.65,
-      "shares": 5.0,
-      "depth_2c_usd": 1359.7,
-      "spread": 0.01
     },
     {
       "date_utc": "2026-12-22",
@@ -309,27 +329,27 @@
       "eff_odd": 3.125,
       "fair_p_pct": 35.9,
       "adj_p_pct": 34.9,
-      "ev_adj_pct": 9.03,
+      "ev_adj_pct": 8.91,
       "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 3027.9,
+      "depth_2c_usd": 3371.9,
       "spread": 0.01
     },
     {
       "date_utc": "2026-12-22",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Boston Bruins vs. New York Islanders",
-      "pick": "Boston Bruins vs. New York Islanders: O/U 7.5",
+      "event": "Vegas Golden Knights vs. Anaheim Ducks",
+      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.27,
-      "eff_odd": 3.704,
-      "fair_p_pct": 30.3,
-      "adj_p_pct": 29.3,
-      "ev_adj_pct": 8.55,
-      "stake_usd": 1.35,
+      "exec_price": 0.34,
+      "eff_odd": 2.941,
+      "fair_p_pct": 37.7,
+      "adj_p_pct": 36.7,
+      "ev_adj_pct": 7.99,
+      "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 1536.9,
+      "depth_2c_usd": 3111.6,
       "spread": 0.02
     },
     {
@@ -343,7 +363,7 @@
       "eff_odd": 1.786,
       "fair_p_pct": 60.2,
       "adj_p_pct": 59.2,
-      "ev_adj_pct": 5.76,
+      "ev_adj_pct": 5.71,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 5089.1,
@@ -360,10 +380,10 @@
       "eff_odd": 1.961,
       "fair_p_pct": 54.8,
       "adj_p_pct": 53.8,
-      "ev_adj_pct": 5.53,
+      "ev_adj_pct": 5.46,
       "stake_usd": 2.55,
       "shares": 5.0,
-      "depth_2c_usd": 27874.9,
+      "depth_2c_usd": 27869.5,
       "spread": 0.01
     },
     {
@@ -377,27 +397,10 @@
       "eff_odd": 1.887,
       "fair_p_pct": 56.6,
       "adj_p_pct": 55.6,
-      "ev_adj_pct": 4.99,
+      "ev_adj_pct": 4.95,
       "stake_usd": 2.65,
       "shares": 5.0,
-      "depth_2c_usd": 14784.8,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-22",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Boston Bruins vs. New York Islanders",
-      "pick": "Boston Bruins vs. New York Islanders: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.57,
-      "eff_odd": 1.754,
-      "fair_p_pct": 60.6,
-      "adj_p_pct": 59.6,
-      "ev_adj_pct": 4.62,
-      "stake_usd": 2.85,
-      "shares": 5.0,
-      "depth_2c_usd": 7475.4,
+      "depth_2c_usd": 13501.4,
       "spread": 0.01
     },
     {
@@ -428,10 +431,10 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.2,
       "adj_p_pct": 58.2,
-      "ev_adj_pct": 3.95,
+      "ev_adj_pct": 3.96,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 5685.2,
+      "depth_2c_usd": 5698.0,
       "spread": 0.01
     },
     {
@@ -443,12 +446,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.55,
       "eff_odd": 1.818,
-      "fair_p_pct": 58.2,
-      "adj_p_pct": 57.2,
-      "ev_adj_pct": 3.92,
+      "fair_p_pct": 58.1,
+      "adj_p_pct": 57.1,
+      "ev_adj_pct": 3.91,
       "stake_usd": 2.75,
       "shares": 5.0,
       "depth_2c_usd": 16011.8,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-22",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Boston Bruins vs. New York Islanders",
+      "pick": "Boston Bruins vs. New York Islanders: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.57,
+      "eff_odd": 1.754,
+      "fair_p_pct": 60.2,
+      "adj_p_pct": 59.2,
+      "ev_adj_pct": 3.78,
+      "stake_usd": 2.85,
+      "shares": 5.0,
+      "depth_2c_usd": 8043.8,
       "spread": 0.01
     },
     {
@@ -462,10 +482,10 @@
       "eff_odd": 1.562,
       "fair_p_pct": 67.3,
       "adj_p_pct": 66.3,
-      "ev_adj_pct": 3.63,
+      "ev_adj_pct": 3.66,
       "stake_usd": 3.2,
       "shares": 5.0,
-      "depth_2c_usd": 2775.9,
+      "depth_2c_usd": 2432.9,
       "spread": 0.01
     }
   ],
