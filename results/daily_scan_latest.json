@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 10:07 UTC",
+  "generated_at_utc": "2026-12-23 10:24 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,8 +20,8 @@
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.07,
-      "la": 1.71,
+      "lh": 1.08,
+      "la": 1.7,
       "n_anchors": 11
     },
     {
@@ -34,16 +34,16 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.65,
-      "la": 1.74,
-      "n_anchors": 8
+      "lh": 2.11,
+      "la": 1.26,
+      "n_anchors": 7
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
-      "la": 1.39,
-      "n_anchors": 9
+      "la": 1.4,
+      "n_anchors": 8
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
