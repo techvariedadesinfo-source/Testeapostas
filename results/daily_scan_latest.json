@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 22:29 UTC",
+  "generated_at_utc": "2026-12-23 22:45 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -62,8 +62,8 @@
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.52,
-      "la": 1.39,
+      "lh": 1.53,
+      "la": 1.38,
       "n_anchors": 7
     },
     {
@@ -92,6 +92,13 @@
       "tag": "soccer",
       "lh": 1.3,
       "la": 1.98,
+      "n_anchors": 6
+    },
+    {
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "tag": "soccer",
+      "lh": 1.28,
+      "la": 2.71,
       "n_anchors": 6
     }
   ],
