@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 18:50 UTC",
+  "generated_at_utc": "2026-12-23 19:07 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -28,8 +28,8 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.41,
-      "la": 1.4,
-      "n_anchors": 9
+      "la": 1.39,
+      "n_anchors": 10
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -41,7 +41,7 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.85,
+      "lh": 0.84,
       "la": 2.63,
       "n_anchors": 12
     },
