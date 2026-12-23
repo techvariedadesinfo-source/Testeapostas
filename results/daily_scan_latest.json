@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 20:14 UTC",
+  "generated_at_utc": "2026-12-23 20:31 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -22,7 +22,7 @@
       "tag": "primeira-liga",
       "lh": 0.87,
       "la": 1.8,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -57,7 +57,14 @@
       "tag": "scottish-premiership",
       "lh": 1.58,
       "la": 1.61,
-      "n_anchors": 6
+      "n_anchors": 7
+    },
+    {
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.51,
+      "la": 1.39,
+      "n_anchors": 7
     }
   ],
   "football_approved_maker": [
@@ -72,7 +79,7 @@
       "eff_odd": 3.125,
       "fair_p_pct": 34.1,
       "adj_p_pct": 33.1,
-      "ev_adj_pct": 3.41,
+      "ev_adj_pct": 3.35,
       "stake_usd": 1.6,
       "shares": 5.0,
       "depth_2c_usd": 276.3,
