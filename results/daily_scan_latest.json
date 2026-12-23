@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 01:30 UTC",
+  "generated_at_utc": "2026-12-23 01:46 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -18,13 +18,6 @@
   },
   "football_modeled": [
     {
-      "event": "Casa Pia AC vs. FC Famalicão",
-      "tag": "primeira-liga",
-      "lh": 1.18,
-      "la": 1.34,
-      "n_anchors": 6
-    },
-    {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
       "lh": 0.88,
@@ -42,8 +35,8 @@
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.04,
-      "la": 0.79,
-      "n_anchors": 9
+      "la": 0.78,
+      "n_anchors": 8
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
@@ -79,13 +72,6 @@
       "lh": 1.72,
       "la": 1.31,
       "n_anchors": 6
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 1.28,
-      "la": 2.7,
-      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -100,7 +86,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 24.7,
       "adj_p_pct": 23.7,
-      "ev_adj_pct": 3.12,
+      "ev_adj_pct": 3.17,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 99.3,
@@ -115,7 +101,7 @@
       "event": "San Jose Sharks vs. Seattle Kraken",
       "tag": "nhl",
       "lh": 3.33,
-      "la": 3.56,
+      "la": 3.54,
       "n_anchors": 12
     },
     {
@@ -136,12 +122,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.34,
       "eff_odd": 2.941,
-      "fair_p_pct": 38.4,
-      "adj_p_pct": 37.4,
-      "ev_adj_pct": 9.89,
+      "fair_p_pct": 38.3,
+      "adj_p_pct": 37.3,
+      "ev_adj_pct": 9.62,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 25767.7,
+      "depth_2c_usd": 27972.8,
       "spread": 0.01
     },
     {
@@ -155,10 +141,10 @@
       "eff_odd": 3.03,
       "fair_p_pct": 36.7,
       "adj_p_pct": 35.7,
-      "ev_adj_pct": 8.28,
+      "ev_adj_pct": 8.29,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 21817.7,
+      "depth_2c_usd": 20460.4,
       "spread": 0.01
     }
   ],
