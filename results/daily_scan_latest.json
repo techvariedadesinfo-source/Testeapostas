@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 02:20 UTC",
+  "generated_at_utc": "2026-12-23 02:37 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -46,13 +46,6 @@
       "n_anchors": 10
     },
     {
-      "event": "Everton FC vs. Sunderland AFC",
-      "tag": "premier-league",
-      "lh": 1.52,
-      "la": 0.94,
-      "n_anchors": 8
-    },
-    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.1,
@@ -96,34 +89,8 @@
       "adverse_flag": 0
     }
   ],
-  "nhl_modeled": [
-    {
-      "event": "San Jose Sharks vs. Seattle Kraken",
-      "tag": "nhl",
-      "lh": 3.34,
-      "la": 3.54,
-      "n_anchors": 12
-    }
-  ],
-  "nhl_approved_maker": [
-    {
-      "date_utc": "2026-12-23",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "San Jose Sharks vs. Seattle Kraken",
-      "pick": "San Jose Sharks vs. Seattle Kraken: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.34,
-      "eff_odd": 2.941,
-      "fair_p_pct": 38.3,
-      "adj_p_pct": 37.3,
-      "ev_adj_pct": 9.58,
-      "stake_usd": 1.7,
-      "shares": 5.0,
-      "depth_2c_usd": 27963.3,
-      "spread": 0.01
-    }
-  ],
+  "nhl_modeled": [],
+  "nhl_approved_maker": [],
   "flagged_news": [],
   "nba_betbr_watchlist": [
     {
