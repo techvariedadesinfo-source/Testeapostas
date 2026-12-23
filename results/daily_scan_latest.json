@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-23 11:48 UTC",
+  "generated_at_utc": "2026-12-23 12:04 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
     "dd_pct": 6.56,
     "max_dd_pct": 6.56,
     "n_settled": 4,
-    "n_pending": 1,
+    "n_pending": 2,
     "n_open": 1,
     "n_expired": 2,
     "n_adverse": 0,
-    "fill_rate_pct": 71.4,
+    "fill_rate_pct": 75.0,
     "roi_pct": -100.0,
     "paused": false,
-    "today_exposure": 3.35,
-    "today_orders": 2
+    "today_exposure": 4.9,
+    "today_orders": 3
   },
   "football_modeled": [
     {
@@ -32,13 +32,6 @@
       "n_anchors": 9
     },
     {
-      "event": "FC Porto vs. CD Nacional",
-      "tag": "primeira-liga",
-      "lh": 3.11,
-      "la": 0.47,
-      "n_anchors": 10
-    },
-    {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
       "lh": 1.62,
@@ -46,17 +39,24 @@
       "n_anchors": 8
     },
     {
+      "event": "FC Porto vs. CD Nacional",
+      "tag": "primeira-liga",
+      "lh": 3.11,
+      "la": 0.47,
+      "n_anchors": 10
+    },
+    {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
-      "la": 1.39,
+      "la": 1.4,
       "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.01,
-      "la": 0.78,
+      "la": 0.79,
       "n_anchors": 9
     },
     {
@@ -65,13 +65,6 @@
       "lh": 0.85,
       "la": 2.61,
       "n_anchors": 11
-    },
-    {
-      "event": "Persib Bandung vs. Bhayangkara Presisi Lampung FC",
-      "tag": "soccer",
-      "lh": 2.01,
-      "la": 0.99,
-      "n_anchors": 8
     },
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
@@ -85,13 +78,6 @@
       "tag": "soccer",
       "lh": 1.72,
       "la": 1.31,
-      "n_anchors": 6
-    },
-    {
-      "event": "Coventry City FC vs. Chelsea FC",
-      "tag": "soccer",
-      "lh": 1.2,
-      "la": 2.17,
       "n_anchors": 6
     }
   ],
@@ -114,6 +100,26 @@
       "spread": 0.03,
       "market_id": "7961314",
       "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-2.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.39,
+      "eff_odd": 2.564,
+      "fair_p_pct": 41.8,
+      "adj_p_pct": 40.8,
+      "ev_adj_pct": 4.74,
+      "stake_usd": 1.95,
+      "shares": 5.0,
+      "depth_2c_usd": 243.7,
+      "spread": 0.03,
+      "market_id": "7995868",
+      "token_id": "741427579023161819489783391415719246367682525885372180841559057516164284416",
       "adverse_flag": 0
     }
   ],
