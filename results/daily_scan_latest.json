@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 03:10 UTC",
+  "generated_at_utc": "2026-12-23 03:27 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -21,8 +21,8 @@
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
       "lh": 0.88,
-      "la": 1.74,
-      "n_anchors": 6
+      "la": 1.75,
+      "n_anchors": 7
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -79,7 +79,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 24.7,
       "adj_p_pct": 23.7,
-      "ev_adj_pct": 3.17,
+      "ev_adj_pct": 3.16,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 99.3,
