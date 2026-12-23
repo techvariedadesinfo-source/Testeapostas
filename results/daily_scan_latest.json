@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 17:25 UTC",
+  "generated_at_utc": "2026-12-23 17:42 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -35,8 +35,8 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.41,
-      "la": 1.39,
-      "n_anchors": 10
+      "la": 1.4,
+      "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -50,7 +50,7 @@
       "tag": "scottish-premiership",
       "lh": 0.84,
       "la": 2.61,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
@@ -86,10 +86,10 @@
       "eff_odd": 3.226,
       "fair_p_pct": 34.2,
       "adj_p_pct": 33.2,
-      "ev_adj_pct": 7.18,
+      "ev_adj_pct": 7.13,
       "stake_usd": 1.55,
       "shares": 5.0,
-      "depth_2c_usd": 289.7,
+      "depth_2c_usd": 297.4,
       "spread": 0.03,
       "market_id": "7961314",
       "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
