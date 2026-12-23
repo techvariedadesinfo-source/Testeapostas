@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 00:56 UTC",
+  "generated_at_utc": "2026-12-23 01:13 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -7,14 +7,14 @@
     "max_dd_pct": 6.56,
     "n_settled": 4,
     "n_pending": 0,
-    "n_open": 1,
+    "n_open": 2,
     "n_expired": 2,
     "n_adverse": 0,
     "fill_rate_pct": 66.7,
     "roi_pct": -100.0,
     "paused": false,
-    "today_exposure": 2.0,
-    "today_orders": 1
+    "today_exposure": 3.35,
+    "today_orders": 2
   },
   "football_modeled": [
     {
@@ -27,8 +27,8 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.88,
-      "la": 1.75,
+      "lh": 0.89,
+      "la": 1.76,
       "n_anchors": 7
     },
     {
@@ -83,8 +83,8 @@
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
-      "lh": 1.27,
-      "la": 2.69,
+      "lh": 1.28,
+      "la": 2.7,
       "n_anchors": 6
     }
   ],
@@ -100,7 +100,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 24.7,
       "adj_p_pct": 23.7,
-      "ev_adj_pct": 3.1,
+      "ev_adj_pct": 3.08,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 99.3,
@@ -120,10 +120,10 @@
       "eff_odd": 3.704,
       "fair_p_pct": 28.8,
       "adj_p_pct": 27.8,
-      "ev_adj_pct": 3.0,
+      "ev_adj_pct": 3.02,
       "stake_usd": 1.35,
       "shares": 5.0,
-      "depth_2c_usd": 152.5,
+      "depth_2c_usd": 130.8,
       "spread": 0.01,
       "market_id": "7967878",
       "token_id": "1214967943300749792831077524768828410050217408117377331578253616449109098752",
@@ -134,8 +134,8 @@
     {
       "event": "San Jose Sharks vs. Seattle Kraken",
       "tag": "nhl",
-      "lh": 3.33,
-      "la": 3.53,
+      "lh": 3.32,
+      "la": 3.55,
       "n_anchors": 12
     },
     {
@@ -156,12 +156,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.34,
       "eff_odd": 2.941,
-      "fair_p_pct": 38.0,
-      "adj_p_pct": 37.0,
-      "ev_adj_pct": 8.81,
+      "fair_p_pct": 38.1,
+      "adj_p_pct": 37.1,
+      "ev_adj_pct": 9.02,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 21880.5,
+      "depth_2c_usd": 28420.9,
       "spread": 0.01
     },
     {
@@ -175,10 +175,10 @@
       "eff_odd": 3.03,
       "fair_p_pct": 36.3,
       "adj_p_pct": 35.3,
-      "ev_adj_pct": 6.97,
+      "ev_adj_pct": 6.94,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 17320.8,
+      "depth_2c_usd": 23012.4,
       "spread": 0.01
     }
   ],
