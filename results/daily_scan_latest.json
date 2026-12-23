@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 00:23 UTC",
+  "generated_at_utc": "2026-12-23 00:40 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -32,6 +32,20 @@
       "n_anchors": 7
     },
     {
+      "event": "Celtic FC vs. Motherwell FC",
+      "tag": "scottish-premiership",
+      "lh": 3.05,
+      "la": 0.78,
+      "n_anchors": 7
+    },
+    {
+      "event": "Kilmarnock FC vs. Rangers FC",
+      "tag": "scottish-premiership",
+      "lh": 0.85,
+      "la": 2.62,
+      "n_anchors": 7
+    },
+    {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
       "lh": 1.52,
@@ -60,13 +74,34 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-2.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.4,
+      "eff_odd": 2.5,
+      "fair_p_pct": 43.0,
+      "adj_p_pct": 42.0,
+      "ev_adj_pct": 4.91,
+      "stake_usd": 2.0,
+      "shares": 5.0,
+      "depth_2c_usd": 192.3,
+      "spread": 0.03,
+      "market_id": "7995868",
+      "token_id": "741427579023161819489783391415719246367682525885372180841559057516164284416",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [
     {
       "event": "Los Angeles Kings vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.62,
-      "la": 2.54,
+      "lh": 3.61,
+      "la": 2.55,
       "n_anchors": 11
     },
     {
@@ -80,7 +115,7 @@
       "event": "Calgary Flames vs. Dallas Stars",
       "tag": "nhl",
       "lh": 3.57,
-      "la": 2.41,
+      "la": 2.4,
       "n_anchors": 11
     },
     {
@@ -93,9 +128,9 @@
     {
       "event": "Winnipeg Jets vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.44,
-      "la": 2.85,
-      "n_anchors": 11
+      "lh": 3.45,
+      "la": 2.84,
+      "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [
@@ -110,7 +145,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.7,
       "adj_p_pct": 26.7,
-      "ev_adj_pct": 16.27,
+      "ev_adj_pct": 16.29,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 1078.1,
@@ -127,10 +162,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.6,
       "adj_p_pct": 28.6,
-      "ev_adj_pct": 14.43,
+      "ev_adj_pct": 14.42,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 3022.3,
+      "depth_2c_usd": 3067.6,
       "spread": 0.01
     },
     {
@@ -147,7 +182,7 @@
       "ev_adj_pct": 8.83,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 26241.8,
+      "depth_2c_usd": 26231.0,
       "spread": 0.01
     },
     {
@@ -159,12 +194,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.33,
       "eff_odd": 3.03,
-      "fair_p_pct": 36.3,
-      "adj_p_pct": 35.3,
-      "ev_adj_pct": 6.97,
+      "fair_p_pct": 36.4,
+      "adj_p_pct": 35.4,
+      "ev_adj_pct": 7.16,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 16207.0,
+      "depth_2c_usd": 18257.7,
       "spread": 0.01
     },
     {
@@ -178,10 +213,10 @@
       "eff_odd": 1.923,
       "fair_p_pct": 55.1,
       "adj_p_pct": 54.1,
-      "ev_adj_pct": 4.03,
+      "ev_adj_pct": 3.96,
       "stake_usd": 2.6,
       "shares": 5.0,
-      "depth_2c_usd": 73510.0,
+      "depth_2c_usd": 67332.4,
       "spread": 0.01
     },
     {
@@ -195,10 +230,10 @@
       "eff_odd": 1.818,
       "fair_p_pct": 57.9,
       "adj_p_pct": 56.9,
-      "ev_adj_pct": 3.4,
+      "ev_adj_pct": 3.41,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 44578.7,
+      "depth_2c_usd": 34962.9,
       "spread": 0.01
     },
     {
@@ -215,7 +250,7 @@
       "ev_adj_pct": 3.32,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 51000.3,
+      "depth_2c_usd": 48312.4,
       "spread": 0.01
     }
   ],
