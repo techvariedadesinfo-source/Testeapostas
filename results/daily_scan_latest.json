@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 09:00 UTC",
+  "generated_at_utc": "2026-12-23 09:16 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -36,7 +36,7 @@
       "tag": "primeira-liga",
       "lh": 2.11,
       "la": 1.26,
-      "n_anchors": 6
+      "n_anchors": 7
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -91,9 +91,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.39,
       "eff_odd": 2.564,
-      "fair_p_pct": 42.2,
-      "adj_p_pct": 41.2,
-      "ev_adj_pct": 5.57,
+      "fair_p_pct": 42.1,
+      "adj_p_pct": 41.1,
+      "ev_adj_pct": 5.51,
       "stake_usd": 1.95,
       "shares": 5.0,
       "depth_2c_usd": 285.7,
