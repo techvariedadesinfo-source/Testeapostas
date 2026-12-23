@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 22:12 UTC",
+  "generated_at_utc": "2026-12-23 22:29 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -28,7 +28,7 @@
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.0,
-      "la": 0.77,
+      "la": 0.78,
       "n_anchors": 11
     },
     {
