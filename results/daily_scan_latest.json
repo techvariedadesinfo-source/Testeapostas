@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-23 06:46 UTC",
+  "generated_at_utc": "2026-12-23 07:03 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
     "dd_pct": 6.56,
     "max_dd_pct": 6.56,
     "n_settled": 4,
-    "n_pending": 0,
-    "n_open": 2,
+    "n_pending": 1,
+    "n_open": 1,
     "n_expired": 2,
     "n_adverse": 0,
-    "fill_rate_pct": 66.7,
+    "fill_rate_pct": 71.4,
     "roi_pct": -100.0,
     "paused": false,
     "today_exposure": 3.35,
@@ -42,22 +42,22 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
-      "la": 1.4,
-      "n_anchors": 7
+      "la": 1.39,
+      "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.04,
+      "lh": 3.01,
       "la": 0.78,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.86,
+      "lh": 0.85,
       "la": 2.61,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "FC Porto vs. CD Nacional",
@@ -101,19 +101,19 @@
       "venue": "Polymarket",
       "sport": "Football (scottish-premiership)",
       "event": "Celtic FC vs. Motherwell FC",
-      "pick": "Spread: Celtic FC (-3.5)",
+      "pick": "Spread: Celtic FC (-2.5)",
       "mode": "MAKER_0%",
-      "exec_price": 0.23,
-      "eff_odd": 4.348,
-      "fair_p_pct": 24.7,
-      "adj_p_pct": 23.7,
-      "ev_adj_pct": 3.07,
-      "stake_usd": 1.15,
+      "exec_price": 0.39,
+      "eff_odd": 2.564,
+      "fair_p_pct": 42.0,
+      "adj_p_pct": 41.0,
+      "ev_adj_pct": 5.24,
+      "stake_usd": 1.95,
       "shares": 5.0,
-      "depth_2c_usd": 99.3,
+      "depth_2c_usd": 276.3,
       "spread": 0.03,
-      "market_id": "7995870",
-      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
+      "market_id": "7995868",
+      "token_id": "741427579023161819489783391415719246367682525885372180841559057516164284416",
       "adverse_flag": 0
     }
   ],
