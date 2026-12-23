@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 10:24 UTC",
+  "generated_at_utc": "2026-12-23 10:41 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,16 +34,16 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 2.11,
-      "la": 1.26,
-      "n_anchors": 7
+      "lh": 1.65,
+      "la": 1.74,
+      "n_anchors": 8
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
       "la": 1.4,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -60,6 +60,13 @@
       "n_anchors": 11
     },
     {
+      "event": "Rasisalai United vs. Prachuap FC",
+      "tag": "soccer",
+      "lh": 1.12,
+      "la": 2.07,
+      "n_anchors": 9
+    },
+    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.1,
@@ -71,13 +78,6 @@
       "tag": "soccer",
       "lh": 1.72,
       "la": 1.31,
-      "n_anchors": 6
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 1.29,
-      "la": 2.71,
       "n_anchors": 6
     }
   ],
