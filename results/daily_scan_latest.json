@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 16:18 UTC",
+  "generated_at_utc": "2026-12-23 16:35 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -35,8 +35,8 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.41,
-      "la": 1.39,
-      "n_anchors": 10
+      "la": 1.4,
+      "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -56,22 +56,22 @@
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
       "lh": 1.49,
-      "la": 0.94,
+      "la": 0.93,
       "n_anchors": 8
     },
     {
-      "event": "FC Porto vs. CD Nacional",
-      "tag": "primeira-liga",
-      "lh": 3.1,
-      "la": 0.5,
-      "n_anchors": 8
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 1.29,
-      "la": 2.72,
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.56,
+      "la": 1.35,
       "n_anchors": 6
+    },
+    {
+      "event": "Falkirk FC vs. Dundee United FC",
+      "tag": "scottish-premiership",
+      "lh": 1.59,
+      "la": 1.61,
+      "n_anchors": 7
     }
   ],
   "football_approved_maker": [
@@ -86,7 +86,7 @@
       "eff_odd": 3.226,
       "fair_p_pct": 33.6,
       "adj_p_pct": 32.6,
-      "ev_adj_pct": 5.21,
+      "ev_adj_pct": 5.2,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 297.4,
