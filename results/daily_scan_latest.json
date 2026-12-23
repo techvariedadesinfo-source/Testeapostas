@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 19:23 UTC",
+  "generated_at_utc": "2026-12-23 19:40 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -55,8 +55,8 @@
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.6,
-      "la": 1.6,
+      "lh": 1.55,
+      "la": 1.65,
       "n_anchors": 6
     }
   ],
@@ -68,15 +68,15 @@
       "event": "CS Marítimo vs. SC Braga",
       "pick": "Spread: SC Braga (-1.5)",
       "mode": "MAKER_0%",
-      "exec_price": 0.31,
-      "eff_odd": 3.226,
-      "fair_p_pct": 34.2,
-      "adj_p_pct": 33.2,
-      "ev_adj_pct": 6.99,
-      "stake_usd": 1.55,
+      "exec_price": 0.32,
+      "eff_odd": 3.125,
+      "fair_p_pct": 34.1,
+      "adj_p_pct": 33.1,
+      "ev_adj_pct": 3.41,
+      "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 297.4,
-      "spread": 0.03,
+      "depth_2c_usd": 276.3,
+      "spread": 0.02,
       "market_id": "7961314",
       "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
       "adverse_flag": 0
