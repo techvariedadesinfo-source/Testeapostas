@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 14:02 UTC",
+  "generated_at_utc": "2026-12-23 14:19 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,8 +20,8 @@
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.07,
-      "la": 1.7,
+      "lh": 1.08,
+      "la": 1.69,
       "n_anchors": 11
     },
     {
@@ -79,7 +79,7 @@
       "eff_odd": 2.564,
       "fair_p_pct": 42.2,
       "adj_p_pct": 41.2,
-      "ev_adj_pct": 5.69,
+      "ev_adj_pct": 5.7,
       "stake_usd": 1.95,
       "shares": 5.0,
       "depth_2c_usd": 192.2,
@@ -106,6 +106,26 @@
       "spread": 0.03,
       "market_id": "7961314",
       "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (premier-league)",
+      "event": "Fulham FC vs. Brighton & Hove Albion FC",
+      "pick": "Spread: Brighton & Hove Albion FC (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 28.0,
+      "adj_p_pct": 27.0,
+      "ev_adj_pct": 3.81,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 804.9,
+      "spread": 0.01,
+      "market_id": "7904512",
+      "token_id": "525850899577946975859981050594160908391188829314030761692540282722586722304",
       "adverse_flag": 0
     },
     {
