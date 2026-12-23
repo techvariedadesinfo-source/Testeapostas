@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 02:37 UTC",
+  "generated_at_utc": "2026-12-23 02:53 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -29,12 +29,12 @@
       "tag": "scottish-premiership",
       "lh": 1.43,
       "la": 1.39,
-      "n_anchors": 9
+      "n_anchors": 8
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.04,
+      "lh": 3.05,
       "la": 0.79,
       "n_anchors": 9
     },
@@ -51,13 +51,6 @@
       "lh": 3.1,
       "la": 0.49,
       "n_anchors": 8
-    },
-    {
-      "event": "St Johnstone FC vs. Aberdeen FC",
-      "tag": "scottish-premiership",
-      "lh": 1.5,
-      "la": 1.42,
-      "n_anchors": 6
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
@@ -77,9 +70,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 24.7,
-      "adj_p_pct": 23.7,
-      "ev_adj_pct": 3.1,
+      "fair_p_pct": 24.8,
+      "adj_p_pct": 23.8,
+      "ev_adj_pct": 3.28,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 99.3,
