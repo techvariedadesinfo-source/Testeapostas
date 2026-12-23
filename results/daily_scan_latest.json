@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 12:38 UTC",
+  "generated_at_utc": "2026-12-23 12:54 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,14 +27,14 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.88,
+      "lh": 0.87,
       "la": 1.78,
       "n_anchors": 9
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.63,
+      "lh": 1.62,
       "la": 1.77,
       "n_anchors": 9
     },
@@ -49,8 +49,8 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
-      "la": 1.39,
-      "n_anchors": 9
+      "la": 1.4,
+      "n_anchors": 8
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
@@ -91,9 +91,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.31,
       "eff_odd": 3.226,
-      "fair_p_pct": 33.5,
-      "adj_p_pct": 32.5,
-      "ev_adj_pct": 4.94,
+      "fair_p_pct": 33.6,
+      "adj_p_pct": 32.6,
+      "ev_adj_pct": 5.26,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 242.0,
