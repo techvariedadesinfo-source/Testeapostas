@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 12:54 UTC",
+  "generated_at_utc": "2026-12-23 13:11 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,9 +34,9 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.62,
-      "la": 1.77,
-      "n_anchors": 9
+      "lh": 2.11,
+      "la": 1.26,
+      "n_anchors": 7
     },
     {
       "event": "FC Porto vs. CD Nacional",
@@ -65,20 +65,6 @@
       "lh": 3.01,
       "la": 0.78,
       "n_anchors": 9
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 1.29,
-      "la": 2.71,
-      "n_anchors": 6
-    },
-    {
-      "event": "Manchester United FC vs. Nottingham Forest FC",
-      "tag": "soccer",
-      "lh": 1.72,
-      "la": 1.31,
-      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -93,7 +79,7 @@
       "eff_odd": 3.226,
       "fair_p_pct": 33.6,
       "adj_p_pct": 32.6,
-      "ev_adj_pct": 5.26,
+      "ev_adj_pct": 5.23,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 242.0,
