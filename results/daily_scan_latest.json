@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 04:33 UTC",
+  "generated_at_utc": "2026-12-23 04:49 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,9 +20,16 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.88,
+      "lh": 0.89,
       "la": 1.75,
       "n_anchors": 7
+    },
+    {
+      "event": "Sport Lisboa e Benfica vs. Sporting CP",
+      "tag": "primeira-liga",
+      "lh": 2.11,
+      "la": 1.26,
+      "n_anchors": 6
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
