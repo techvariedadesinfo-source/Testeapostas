@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 19:40 UTC",
+  "generated_at_utc": "2026-12-23 19:57 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -55,8 +55,8 @@
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.55,
-      "la": 1.65,
+      "lh": 1.59,
+      "la": 1.62,
       "n_anchors": 6
     }
   ],
