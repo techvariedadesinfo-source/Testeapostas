@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 04:16 UTC",
+  "generated_at_utc": "2026-12-23 04:33 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,7 +34,7 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.05,
+      "lh": 3.04,
       "la": 0.79,
       "n_anchors": 9
     },
@@ -67,28 +67,7 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [
-    {
-      "date_utc": "2026-12-23",
-      "venue": "Polymarket",
-      "sport": "Football (scottish-premiership)",
-      "event": "Celtic FC vs. Motherwell FC",
-      "pick": "Spread: Celtic FC (-3.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.23,
-      "eff_odd": 4.348,
-      "fair_p_pct": 24.7,
-      "adj_p_pct": 23.7,
-      "ev_adj_pct": 3.17,
-      "stake_usd": 1.15,
-      "shares": 5.0,
-      "depth_2c_usd": 99.3,
-      "spread": 0.03,
-      "market_id": "7995870",
-      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
-      "adverse_flag": 0
-    }
-  ],
+  "football_approved_maker": [],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
