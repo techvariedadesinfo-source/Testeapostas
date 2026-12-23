@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 06:13 UTC",
+  "generated_at_utc": "2026-12-23 06:29 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -41,8 +41,8 @@
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.43,
-      "la": 1.39,
+      "lh": 1.41,
+      "la": 1.4,
       "n_anchors": 9
     },
     {
@@ -79,6 +79,20 @@
       "lh": 1.72,
       "la": 1.31,
       "n_anchors": 6
+    },
+    {
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "tag": "soccer",
+      "lh": 1.29,
+      "la": 2.72,
+      "n_anchors": 6
+    },
+    {
+      "event": "Coventry City FC vs. Chelsea FC",
+      "tag": "soccer",
+      "lh": 1.21,
+      "la": 2.21,
+      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -100,6 +114,26 @@
       "spread": 0.01,
       "market_id": "7967878",
       "token_id": "1214967943300749792831077524768828410050217408117377331578253616449109098752",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-3.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 24.7,
+      "adj_p_pct": 23.7,
+      "ev_adj_pct": 3.0,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 99.3,
+      "spread": 0.03,
+      "market_id": "7995870",
+      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
       "adverse_flag": 0
     }
   ],
