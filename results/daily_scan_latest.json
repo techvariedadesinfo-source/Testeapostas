@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-23 13:45 UTC",
+  "generated_at_utc": "2026-12-23 14:02 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
     "dd_pct": 6.56,
     "max_dd_pct": 6.56,
     "n_settled": 4,
-    "n_pending": 2,
-    "n_open": 1,
+    "n_pending": 3,
+    "n_open": 0,
     "n_expired": 2,
     "n_adverse": 0,
-    "fill_rate_pct": 75.0,
+    "fill_rate_pct": 77.8,
     "roi_pct": -100.0,
     "paused": false,
     "today_exposure": 4.9,
@@ -20,7 +20,7 @@
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.08,
+      "lh": 1.07,
       "la": 1.7,
       "n_anchors": 11
     },
@@ -41,9 +41,9 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.63,
-      "la": 1.77,
-      "n_anchors": 9
+      "lh": 1.62,
+      "la": 1.79,
+      "n_anchors": 8
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -57,17 +57,37 @@
       "tag": "scottish-premiership",
       "lh": 0.85,
       "la": 2.61,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.01,
-      "la": 0.78,
-      "n_anchors": 9
+      "lh": 3.0,
+      "la": 0.76,
+      "n_anchors": 11
     }
   ],
   "football_approved_maker": [
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-2.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.39,
+      "eff_odd": 2.564,
+      "fair_p_pct": 42.2,
+      "adj_p_pct": 41.2,
+      "ev_adj_pct": 5.69,
+      "stake_usd": 1.95,
+      "shares": 5.0,
+      "depth_2c_usd": 192.2,
+      "spread": 0.03,
+      "market_id": "7995868",
+      "token_id": "741427579023161819489783391415719246367682525885372180841559057516164284416",
+      "adverse_flag": 0
+    },
     {
       "date_utc": "2026-12-23",
       "venue": "Polymarket",
@@ -79,13 +99,33 @@
       "eff_odd": 3.226,
       "fair_p_pct": 33.6,
       "adj_p_pct": 32.6,
-      "ev_adj_pct": 5.26,
+      "ev_adj_pct": 5.28,
       "stake_usd": 1.55,
       "shares": 5.0,
-      "depth_2c_usd": 242.0,
+      "depth_2c_usd": 297.7,
       "spread": 0.03,
       "market_id": "7961314",
       "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (primeira-liga)",
+      "event": "FC Porto vs. CD Nacional",
+      "pick": "Spread: FC Porto (-3.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.28,
+      "eff_odd": 3.571,
+      "fair_p_pct": 30.0,
+      "adj_p_pct": 29.0,
+      "ev_adj_pct": 3.39,
+      "stake_usd": 1.4,
+      "shares": 5.0,
+      "depth_2c_usd": 364.3,
+      "spread": 0.03,
+      "market_id": "7961194",
+      "token_id": "501325080720351045395352324443500813318303916215706461778574337404391391232",
       "adverse_flag": 0
     }
   ],
