@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 00:06 UTC",
+  "generated_at_utc": "2026-12-23 00:23 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,8 +27,8 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.87,
-      "la": 1.74,
+      "lh": 0.89,
+      "la": 1.75,
       "n_anchors": 7
     },
     {
@@ -65,15 +65,15 @@
     {
       "event": "Los Angeles Kings vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.63,
-      "la": 2.55,
+      "lh": 3.62,
+      "la": 2.54,
       "n_anchors": 11
     },
     {
       "event": "San Jose Sharks vs. Seattle Kraken",
       "tag": "nhl",
       "lh": 3.33,
-      "la": 3.56,
+      "la": 3.53,
       "n_anchors": 12
     },
     {
@@ -86,8 +86,8 @@
     {
       "event": "Vegas Golden Knights vs. Anaheim Ducks",
       "tag": "nhl",
-      "lh": 3.34,
-      "la": 3.42,
+      "lh": 3.33,
+      "la": 3.41,
       "n_anchors": 11
     },
     {
@@ -95,7 +95,7 @@
       "tag": "nhl",
       "lh": 3.44,
       "la": 2.85,
-      "n_anchors": 12
+      "n_anchors": 11
     }
   ],
   "nhl_approved_maker": [
@@ -108,12 +108,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 28.2,
-      "adj_p_pct": 27.2,
-      "ev_adj_pct": 18.4,
-      "stake_usd": 1.24,
-      "shares": 5.4,
-      "depth_2c_usd": 989.7,
+      "fair_p_pct": 27.7,
+      "adj_p_pct": 26.7,
+      "ev_adj_pct": 16.27,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 1078.1,
       "spread": 0.01
     },
     {
@@ -127,10 +127,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.6,
       "adj_p_pct": 28.6,
-      "ev_adj_pct": 14.51,
+      "ev_adj_pct": 14.43,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 2851.2,
+      "depth_2c_usd": 3022.3,
       "spread": 0.01
     },
     {
@@ -142,12 +142,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.34,
       "eff_odd": 2.941,
-      "fair_p_pct": 38.4,
-      "adj_p_pct": 37.4,
-      "ev_adj_pct": 9.87,
+      "fair_p_pct": 38.0,
+      "adj_p_pct": 37.0,
+      "ev_adj_pct": 8.83,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 26401.6,
+      "depth_2c_usd": 26241.8,
       "spread": 0.01
     },
     {
@@ -159,29 +159,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.33,
       "eff_odd": 3.03,
-      "fair_p_pct": 36.5,
-      "adj_p_pct": 35.5,
-      "ev_adj_pct": 7.73,
+      "fair_p_pct": 36.3,
+      "adj_p_pct": 35.3,
+      "ev_adj_pct": 6.97,
       "stake_usd": 1.65,
       "shares": 5.0,
-      "depth_2c_usd": 17014.6,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-23",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Los Angeles Kings vs. Minnesota Wild",
-      "pick": "Los Angeles Kings vs. Minnesota Wild: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.55,
-      "eff_odd": 1.818,
-      "fair_p_pct": 58.4,
-      "adj_p_pct": 57.4,
-      "ev_adj_pct": 4.38,
-      "stake_usd": 2.75,
-      "shares": 5.0,
-      "depth_2c_usd": 44035.8,
+      "depth_2c_usd": 16207.0,
       "spread": 0.01
     },
     {
@@ -195,10 +178,27 @@
       "eff_odd": 1.923,
       "fair_p_pct": 55.1,
       "adj_p_pct": 54.1,
-      "ev_adj_pct": 4.06,
+      "ev_adj_pct": 4.03,
       "stake_usd": 2.6,
       "shares": 5.0,
-      "depth_2c_usd": 59493.2,
+      "depth_2c_usd": 73510.0,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Los Angeles Kings vs. Minnesota Wild",
+      "pick": "Los Angeles Kings vs. Minnesota Wild: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.55,
+      "eff_odd": 1.818,
+      "fair_p_pct": 57.9,
+      "adj_p_pct": 56.9,
+      "ev_adj_pct": 3.4,
+      "stake_usd": 2.75,
+      "shares": 5.0,
+      "depth_2c_usd": 44578.7,
       "spread": 0.01
     },
     {
@@ -212,10 +212,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 59.9,
       "adj_p_pct": 58.9,
-      "ev_adj_pct": 3.36,
+      "ev_adj_pct": 3.32,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 41967.7,
+      "depth_2c_usd": 51000.3,
       "spread": 0.01
     }
   ],
