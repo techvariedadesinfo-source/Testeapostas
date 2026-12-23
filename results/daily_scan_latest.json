@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 08:10 UTC",
+  "generated_at_utc": "2026-12-23 08:26 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -17,6 +17,13 @@
     "today_orders": 2
   },
   "football_modeled": [
+    {
+      "event": "Hull City AFC vs. Liverpool FC",
+      "tag": "premier-league",
+      "lh": 0.99,
+      "la": 2.12,
+      "n_anchors": 12
+    },
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
@@ -53,13 +60,6 @@
       "n_anchors": 11
     },
     {
-      "event": "Madura United vs. Persita Tangerang",
-      "tag": "soccer",
-      "lh": 1.3,
-      "la": 1.47,
-      "n_anchors": 7
-    },
-    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.1,
@@ -85,13 +85,6 @@
       "tag": "soccer",
       "lh": 1.2,
       "la": 2.17,
-      "n_anchors": 6
-    },
-    {
-      "event": "Manchester United FC vs. Nottingham Forest FC",
-      "tag": "soccer",
-      "lh": 1.72,
-      "la": 1.31,
       "n_anchors": 6
     }
   ],
