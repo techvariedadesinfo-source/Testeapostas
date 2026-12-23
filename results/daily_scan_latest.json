@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 05:39 UTC",
+  "generated_at_utc": "2026-12-23 05:56 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -17,6 +17,13 @@
     "today_orders": 2
   },
   "football_modeled": [
+    {
+      "event": "Casa Pia AC vs. FC Famalicão",
+      "tag": "primeira-liga",
+      "lh": 1.18,
+      "la": 1.34,
+      "n_anchors": 6
+    },
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
@@ -74,7 +81,28 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-23",
+      "venue": "Polymarket",
+      "sport": "Football (primeira-liga)",
+      "event": "Casa Pia AC vs. FC Famalicão",
+      "pick": "Will Casa Pia AC vs. FC Famalicão end in a draw?",
+      "mode": "MAKER_0%",
+      "exec_price": 0.27,
+      "eff_odd": 3.704,
+      "fair_p_pct": 28.8,
+      "adj_p_pct": 27.8,
+      "ev_adj_pct": 3.0,
+      "stake_usd": 1.35,
+      "shares": 5.0,
+      "depth_2c_usd": 145.4,
+      "spread": 0.01,
+      "market_id": "7967878",
+      "token_id": "1214967943300749792831077524768828410050217408117377331578253616449109098752",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
