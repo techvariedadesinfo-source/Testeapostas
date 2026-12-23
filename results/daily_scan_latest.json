@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 17:42 UTC",
+  "generated_at_utc": "2026-12-23 17:59 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -48,9 +48,9 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.84,
-      "la": 2.61,
-      "n_anchors": 11
+      "lh": 0.85,
+      "la": 2.63,
+      "n_anchors": 12
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
@@ -86,7 +86,7 @@
       "eff_odd": 3.226,
       "fair_p_pct": 34.2,
       "adj_p_pct": 33.2,
-      "ev_adj_pct": 7.13,
+      "ev_adj_pct": 7.17,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 297.4,
