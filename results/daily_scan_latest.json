@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 11:14 UTC",
+  "generated_at_utc": "2026-12-23 11:31 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,8 +27,8 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.9,
-      "la": 1.75,
+      "lh": 0.89,
+      "la": 1.76,
       "n_anchors": 9
     },
     {
@@ -67,6 +67,13 @@
       "n_anchors": 8
     },
     {
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "tag": "soccer",
+      "lh": 1.29,
+      "la": 2.71,
+      "n_anchors": 6
+    },
+    {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "soccer",
       "lh": 1.72,
@@ -74,10 +81,10 @@
       "n_anchors": 6
     },
     {
-      "event": "Crystal Palace FC vs. Arsenal FC",
+      "event": "Coventry City FC vs. Chelsea FC",
       "tag": "soccer",
-      "lh": 1.29,
-      "la": 2.71,
+      "lh": 1.2,
+      "la": 2.17,
       "n_anchors": 6
     }
   ],
