@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 20:31 UTC",
+  "generated_at_utc": "2026-12-23 20:48 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,8 +20,8 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.87,
-      "la": 1.8,
+      "lh": 0.89,
+      "la": 1.77,
       "n_anchors": 9
     },
     {
@@ -35,7 +35,7 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.41,
-      "la": 1.39,
+      "la": 1.4,
       "n_anchors": 10
     },
     {
@@ -55,40 +55,47 @@
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.58,
-      "la": 1.61,
-      "n_anchors": 7
+      "lh": 1.55,
+      "la": 1.64,
+      "n_anchors": 6
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.51,
+      "lh": 1.52,
       "la": 1.39,
       "n_anchors": 7
-    }
-  ],
-  "football_approved_maker": [
+    },
     {
-      "date_utc": "2026-12-23",
-      "venue": "Polymarket",
-      "sport": "Football (primeira-liga)",
-      "event": "CS Marítimo vs. SC Braga",
-      "pick": "Spread: SC Braga (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.32,
-      "eff_odd": 3.125,
-      "fair_p_pct": 34.1,
-      "adj_p_pct": 33.1,
-      "ev_adj_pct": 3.35,
-      "stake_usd": 1.6,
-      "shares": 5.0,
-      "depth_2c_usd": 276.3,
-      "spread": 0.02,
-      "market_id": "7961314",
-      "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
-      "adverse_flag": 0
+      "event": "Manchester United FC vs. Nottingham Forest FC",
+      "tag": "soccer",
+      "lh": 1.72,
+      "la": 1.31,
+      "n_anchors": 6
+    },
+    {
+      "event": "Coventry City FC vs. Chelsea FC",
+      "tag": "soccer",
+      "lh": 1.2,
+      "la": 2.17,
+      "n_anchors": 6
+    },
+    {
+      "event": "Hull City AFC vs. Liverpool FC",
+      "tag": "soccer",
+      "lh": 0.97,
+      "la": 2.13,
+      "n_anchors": 6
+    },
+    {
+      "event": "Newcastle United FC vs. Manchester City FC",
+      "tag": "soccer",
+      "lh": 1.3,
+      "la": 1.98,
+      "n_anchors": 6
     }
   ],
+  "football_approved_maker": [],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
