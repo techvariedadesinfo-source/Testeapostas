@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 16:51 UTC",
+  "generated_at_utc": "2026-12-23 17:08 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,8 +27,8 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.87,
-      "la": 1.78,
+      "lh": 0.86,
+      "la": 1.79,
       "n_anchors": 9
     },
     {
@@ -84,9 +84,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.31,
       "eff_odd": 3.226,
-      "fair_p_pct": 33.6,
-      "adj_p_pct": 32.6,
-      "ev_adj_pct": 5.2,
+      "fair_p_pct": 34.2,
+      "adj_p_pct": 33.2,
+      "ev_adj_pct": 7.17,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 297.4,
