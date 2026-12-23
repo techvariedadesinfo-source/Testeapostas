@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 02:04 UTC",
+  "generated_at_utc": "2026-12-23 02:20 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -100,16 +100,9 @@
     {
       "event": "San Jose Sharks vs. Seattle Kraken",
       "tag": "nhl",
-      "lh": 3.33,
+      "lh": 3.34,
       "la": 3.54,
       "n_anchors": 12
-    },
-    {
-      "event": "Vegas Golden Knights vs. Anaheim Ducks",
-      "tag": "nhl",
-      "lh": 3.35,
-      "la": 3.42,
-      "n_anchors": 11
     }
   ],
   "nhl_approved_maker": [
@@ -124,27 +117,10 @@
       "eff_odd": 2.941,
       "fair_p_pct": 38.3,
       "adj_p_pct": 37.3,
-      "ev_adj_pct": 9.62,
+      "ev_adj_pct": 9.58,
       "stake_usd": 1.7,
       "shares": 5.0,
-      "depth_2c_usd": 29388.8,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-23",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Vegas Golden Knights vs. Anaheim Ducks",
-      "pick": "Vegas Golden Knights vs. Anaheim Ducks: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.33,
-      "eff_odd": 3.03,
-      "fair_p_pct": 36.7,
-      "adj_p_pct": 35.7,
-      "ev_adj_pct": 8.32,
-      "stake_usd": 1.65,
-      "shares": 5.0,
-      "depth_2c_usd": 15358.6,
+      "depth_2c_usd": 27963.3,
       "spread": 0.01
     }
   ],
