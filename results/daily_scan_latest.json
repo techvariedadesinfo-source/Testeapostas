@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 20:48 UTC",
+  "generated_at_utc": "2026-12-23 21:05 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -22,27 +22,27 @@
       "tag": "primeira-liga",
       "lh": 0.89,
       "la": 1.77,
-      "n_anchors": 9
+      "n_anchors": 8
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.0,
-      "la": 0.78,
+      "la": 0.77,
       "n_anchors": 11
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.41,
-      "la": 1.4,
+      "la": 1.39,
       "n_anchors": 10
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
       "lh": 0.84,
-      "la": 2.65,
+      "la": 2.63,
       "n_anchors": 12
     },
     {
@@ -51,13 +51,6 @@
       "lh": 1.49,
       "la": 0.93,
       "n_anchors": 8
-    },
-    {
-      "event": "Falkirk FC vs. Dundee United FC",
-      "tag": "scottish-premiership",
-      "lh": 1.55,
-      "la": 1.64,
-      "n_anchors": 6
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
