@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 09:33 UTC",
+  "generated_at_utc": "2026-12-23 09:50 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,9 +34,9 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 2.11,
-      "la": 1.26,
-      "n_anchors": 7
+      "lh": 1.62,
+      "la": 1.76,
+      "n_anchors": 8
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -77,7 +77,7 @@
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
       "lh": 1.29,
-      "la": 2.72,
+      "la": 2.71,
       "n_anchors": 6
     }
   ],
