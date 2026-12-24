@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 05:12 UTC",
+  "generated_at_utc": "2026-12-24 05:29 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -136,35 +136,11 @@
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
       "lh": 3.67,
-      "la": 2.59,
+      "la": 2.58,
       "n_anchors": 7
-    },
-    {
-      "event": "New Jersey Devils vs. Buffalo Sabres",
-      "tag": "nhl",
-      "lh": 3.07,
-      "la": 3.56,
-      "n_anchors": 6
     }
   ],
   "nhl_approved_maker": [
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "New Jersey Devils vs. Buffalo Sabres",
-      "pick": "New Jersey Devils vs. Buffalo Sabres: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.29,
-      "eff_odd": 3.448,
-      "fair_p_pct": 34.7,
-      "adj_p_pct": 33.7,
-      "ev_adj_pct": 16.04,
-      "stake_usd": 1.48,
-      "shares": 5.1,
-      "depth_2c_usd": 235.0,
-      "spread": 0.03
-    },
     {
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
@@ -174,9 +150,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.3,
-      "adj_p_pct": 28.3,
-      "ev_adj_pct": 13.14,
+      "fair_p_pct": 29.1,
+      "adj_p_pct": 28.1,
+      "ev_adj_pct": 12.45,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 608.6,
@@ -215,23 +191,6 @@
       "shares": 5.0,
       "depth_2c_usd": 914.2,
       "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Minnesota Wild",
-      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.56,
-      "eff_odd": 1.786,
-      "fair_p_pct": 59.5,
-      "adj_p_pct": 58.5,
-      "ev_adj_pct": 4.55,
-      "stake_usd": 2.8,
-      "shares": 5.0,
-      "depth_2c_usd": 1474.8,
-      "spread": 0.03
     }
   ],
   "flagged_news": [],
