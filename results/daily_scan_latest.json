@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 06:54 UTC",
+  "generated_at_utc": "2026-12-24 07:11 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -55,8 +55,8 @@
     {
       "event": "Borneo Samarinda vs. Arema FC",
       "tag": "soccer",
-      "lh": 2.08,
-      "la": 1.02,
+      "lh": 2.06,
+      "la": 1.05,
       "n_anchors": 9
     },
     {
@@ -149,11 +149,11 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.4,
       "adj_p_pct": 23.4,
-      "ev_adj_pct": 6.38,
+      "ev_adj_pct": 6.58,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 128.8,
-      "spread": 0.01,
+      "spread": 0.02,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
       "adverse_flag": 0
@@ -209,9 +209,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.0,
-      "adj_p_pct": 28.0,
-      "ev_adj_pct": 12.12,
+      "fair_p_pct": 28.9,
+      "adj_p_pct": 27.9,
+      "ev_adj_pct": 11.71,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 350.7,
@@ -281,7 +281,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 35.8,
       "adj_p_pct": 34.8,
-      "ev_adj_pct": 58.02,
+      "ev_adj_pct": 58.07,
       "stake_usd": 2.24,
       "shares": 10.2,
       "depth_2c_usd": 130.4,
