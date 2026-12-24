@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 08:53 UTC",
+  "generated_at_utc": "2026-12-24 09:10 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -44,6 +44,13 @@
       "lh": 1.79,
       "la": 1.52,
       "n_anchors": 7
+    },
+    {
+      "event": "Estoril Praia vs. FC Alverca",
+      "tag": "primeira-liga",
+      "lh": 1.37,
+      "la": 1.36,
+      "n_anchors": 6
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -128,7 +135,7 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.12,
+      "lh": 3.13,
       "la": 2.97,
       "n_anchors": 7
     },
@@ -137,7 +144,7 @@
       "tag": "nhl",
       "lh": 3.53,
       "la": 2.72,
-      "n_anchors": 7
+      "n_anchors": 6
     }
   ],
   "nhl_approved_maker": [
@@ -150,12 +157,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.9,
-      "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.49,
+      "fair_p_pct": 27.0,
+      "adj_p_pct": 26.0,
+      "ev_adj_pct": 13.06,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 411.5,
+      "depth_2c_usd": 309.1,
       "spread": 0.03
     },
     {
@@ -169,7 +176,7 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.1,
       "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.38,
+      "ev_adj_pct": 12.35,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 515.0,
@@ -186,7 +193,7 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.3,
       "adj_p_pct": 58.3,
-      "ev_adj_pct": 4.19,
+      "ev_adj_pct": 4.17,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1328.4,
@@ -201,9 +208,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 56.9,
-      "adj_p_pct": 55.9,
-      "ev_adj_pct": 3.5,
+      "fair_p_pct": 57.0,
+      "adj_p_pct": 56.0,
+      "ev_adj_pct": 3.78,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 1265.9,
