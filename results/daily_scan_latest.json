@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 13:09 UTC",
+  "generated_at_utc": "2026-12-24 13:26 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -18,10 +18,17 @@
   },
   "football_modeled": [
     {
+      "event": "Newcastle United FC vs. Manchester City FC",
+      "tag": "soccer",
+      "lh": 1.28,
+      "la": 1.94,
+      "n_anchors": 15
+    },
+    {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.52,
-      "la": 1.19,
+      "lh": 1.53,
+      "la": 1.2,
       "n_anchors": 11
     },
     {
@@ -41,8 +48,8 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.67,
-      "la": 1.66,
+      "lh": 1.66,
+      "la": 1.67,
       "n_anchors": 8
     },
     {
@@ -74,18 +81,11 @@
       "n_anchors": 9
     },
     {
-      "event": "Everton FC vs. Sunderland AFC",
-      "tag": "premier-league",
-      "lh": 1.5,
-      "la": 0.94,
-      "n_anchors": 8
-    },
-    {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.6,
-      "la": 1.6,
-      "n_anchors": 6
+      "lh": 1.55,
+      "la": 1.65,
+      "n_anchors": 7
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -98,22 +98,8 @@
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
       "lh": 1.52,
-      "la": 1.39,
-      "n_anchors": 7
-    },
-    {
-      "event": "Newcastle United FC vs. Manchester City FC",
-      "tag": "soccer",
-      "lh": 1.3,
-      "la": 1.98,
-      "n_anchors": 6
-    },
-    {
-      "event": "Coventry City FC vs. Chelsea FC",
-      "tag": "soccer",
-      "lh": 1.2,
-      "la": 2.17,
-      "n_anchors": 6
+      "la": 1.38,
+      "n_anchors": 8
     },
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
@@ -127,6 +113,13 @@
       "tag": "soccer",
       "lh": 0.97,
       "la": 2.1,
+      "n_anchors": 6
+    },
+    {
+      "event": "Coventry City FC vs. Chelsea FC",
+      "tag": "soccer",
+      "lh": 1.2,
+      "la": 2.17,
       "n_anchors": 6
     }
   ],
@@ -160,9 +153,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 24.9,
-      "adj_p_pct": 23.9,
-      "ev_adj_pct": 4.09,
+      "fair_p_pct": 25.0,
+      "adj_p_pct": 24.0,
+      "ev_adj_pct": 4.15,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 244.4,
@@ -190,8 +183,8 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.54,
-      "la": 2.71,
+      "lh": 3.53,
+      "la": 2.72,
       "n_anchors": 10
     }
   ],
@@ -205,9 +198,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.5,
-      "adj_p_pct": 26.5,
-      "ev_adj_pct": 15.34,
+      "fair_p_pct": 27.6,
+      "adj_p_pct": 26.6,
+      "ev_adj_pct": 15.6,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 914.2,
@@ -224,7 +217,7 @@
       "eff_odd": 3.846,
       "fair_p_pct": 30.4,
       "adj_p_pct": 29.4,
-      "ev_adj_pct": 13.25,
+      "ev_adj_pct": 13.04,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 588.4,
@@ -239,9 +232,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.2,
-      "adj_p_pct": 28.2,
-      "ev_adj_pct": 12.73,
+      "fair_p_pct": 29.1,
+      "adj_p_pct": 28.1,
+      "ev_adj_pct": 12.3,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 576.7,
@@ -256,9 +249,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.6,
-      "adj_p_pct": 56.6,
-      "ev_adj_pct": 4.87,
+      "fair_p_pct": 57.7,
+      "adj_p_pct": 56.7,
+      "ev_adj_pct": 4.99,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 1280.1,
@@ -273,29 +266,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.4,
-      "adj_p_pct": 58.4,
-      "ev_adj_pct": 4.35,
+      "fair_p_pct": 59.3,
+      "adj_p_pct": 58.3,
+      "ev_adj_pct": 4.15,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1248.8,
-      "spread": 0.03
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Utah vs. Los Angeles Kings",
-      "pick": "Utah vs. Los Angeles Kings: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.58,
-      "eff_odd": 1.724,
-      "fair_p_pct": 60.8,
-      "adj_p_pct": 59.8,
-      "ev_adj_pct": 3.06,
-      "stake_usd": 2.9,
-      "shares": 5.0,
-      "depth_2c_usd": 1226.3,
       "spread": 0.03
     }
   ],
@@ -309,9 +285,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 37.9,
-      "adj_p_pct": 36.9,
-      "ev_adj_pct": 67.72,
+      "fair_p_pct": 37.7,
+      "adj_p_pct": 36.7,
+      "ev_adj_pct": 66.93,
       "stake_usd": 2.24,
       "shares": 10.2,
       "depth_2c_usd": 133.1,
