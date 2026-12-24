@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 00:09 UTC",
+  "generated_at_utc": "2026-12-24 00:26 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -44,13 +44,6 @@
       "lh": 0.84,
       "la": 2.63,
       "n_anchors": 12
-    },
-    {
-      "event": "Everton FC vs. Sunderland AFC",
-      "tag": "premier-league",
-      "lh": 1.49,
-      "la": 0.93,
-      "n_anchors": 8
     },
     {
       "event": "Falkirk FC vs. Dundee United FC",
@@ -103,8 +96,51 @@
     }
   ],
   "football_approved_maker": [],
-  "nhl_modeled": [],
-  "nhl_approved_maker": [],
+  "nhl_modeled": [
+    {
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "tag": "nhl",
+      "lh": 3.12,
+      "la": 2.96,
+      "n_anchors": 5
+    }
+  ],
+  "nhl_approved_maker": [
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 26.8,
+      "adj_p_pct": 25.8,
+      "ev_adj_pct": 12.16,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 854.0,
+      "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.54,
+      "eff_odd": 1.852,
+      "fair_p_pct": 56.8,
+      "adj_p_pct": 55.8,
+      "ev_adj_pct": 3.34,
+      "stake_usd": 2.7,
+      "shares": 5.0,
+      "depth_2c_usd": 725.7,
+      "spread": 0.03
+    }
+  ],
   "flagged_news": [],
   "nba_betbr_watchlist": []
 }
