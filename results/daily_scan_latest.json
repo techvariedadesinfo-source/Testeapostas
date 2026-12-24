@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 23:18 UTC",
+  "generated_at_utc": "2026-12-24 23:35 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -18,10 +18,17 @@
   },
   "football_modeled": [
     {
+      "event": "Aston Villa FC vs. Leeds United FC",
+      "tag": "premier-league",
+      "lh": 1.55,
+      "la": 1.18,
+      "n_anchors": 11
+    },
+    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.2,
-      "la": 0.5,
+      "la": 0.49,
       "n_anchors": 10
     },
     {
@@ -34,8 +41,8 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.6,
-      "la": 1.7,
+      "lh": 1.61,
+      "la": 1.69,
       "n_anchors": 9
     },
     {
@@ -64,14 +71,14 @@
       "tag": "scottish-premiership",
       "lh": 0.85,
       "la": 2.61,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
-      "event": "Heart of Midlothian FC vs. Hibernian FC",
+      "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 2.08,
-      "la": 1.02,
-      "n_anchors": 9
+      "lh": 1.41,
+      "la": 1.4,
+      "n_anchors": 10
     },
     {
       "event": "Falkirk FC vs. Dundee United FC",
@@ -83,16 +90,16 @@
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.54,
-      "la": 1.36,
-      "n_anchors": 7
+      "lh": 1.51,
+      "la": 1.4,
+      "n_anchors": 6
     },
     {
-      "event": "Dundee FC vs. St Mirren FC",
+      "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
-      "lh": 1.42,
-      "la": 1.39,
-      "n_anchors": 7
+      "lh": 2.06,
+      "la": 1.05,
+      "n_anchors": 6
     },
     {
       "event": "Coventry City FC vs. Chelsea FC",
@@ -114,13 +121,6 @@
       "lh": 0.97,
       "la": 2.1,
       "n_anchors": 6
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 0.89,
-      "la": 2.33,
-      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -135,7 +135,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.6,
       "adj_p_pct": 23.6,
-      "ev_adj_pct": 7.26,
+      "ev_adj_pct": 7.28,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 169.2,
@@ -155,7 +155,7 @@
       "eff_odd": 1.613,
       "fair_p_pct": 66.1,
       "adj_p_pct": 65.1,
-      "ev_adj_pct": 4.95,
+      "ev_adj_pct": 4.96,
       "stake_usd": 3.1,
       "shares": 5.0,
       "depth_2c_usd": 272.4,
@@ -175,7 +175,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 25.0,
       "adj_p_pct": 24.0,
-      "ev_adj_pct": 4.51,
+      "ev_adj_pct": 4.52,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 438.3,
@@ -196,15 +196,8 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.34,
-      "la": 2.83,
-      "n_anchors": 10
-    },
-    {
-      "event": "Utah vs. Los Angeles Kings",
-      "tag": "nhl",
-      "lh": 3.1,
-      "la": 3.24,
+      "lh": 3.33,
+      "la": 2.81,
       "n_anchors": 11
     },
     {
@@ -212,6 +205,13 @@
       "tag": "nhl",
       "lh": 3.57,
       "la": 2.7,
+      "n_anchors": 11
+    },
+    {
+      "event": "Utah vs. Los Angeles Kings",
+      "tag": "nhl",
+      "lh": 3.09,
+      "la": 3.23,
       "n_anchors": 11
     },
     {
@@ -231,7 +231,7 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.13,
+      "lh": 3.14,
       "la": 2.97,
       "n_anchors": 11
     }
@@ -246,12 +246,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.26,
       "eff_odd": 3.846,
-      "fair_p_pct": 30.9,
-      "adj_p_pct": 29.9,
-      "ev_adj_pct": 15.1,
+      "fair_p_pct": 31.0,
+      "adj_p_pct": 30.0,
+      "ev_adj_pct": 15.25,
       "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 756.1,
+      "depth_2c_usd": 451.9,
       "spread": 0.03
     },
     {
@@ -282,11 +282,28 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.5,
       "adj_p_pct": 28.5,
-      "ev_adj_pct": 13.92,
+      "ev_adj_pct": 13.89,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 534.7,
       "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 27.1,
+      "adj_p_pct": 26.1,
+      "ev_adj_pct": 13.55,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 1213.9,
+      "spread": 0.03
     },
     {
       "date_utc": "2026-12-24",
@@ -297,13 +314,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.26,
       "eff_odd": 3.846,
-      "fair_p_pct": 30.4,
-      "adj_p_pct": 29.4,
-      "ev_adj_pct": 13.17,
+      "fair_p_pct": 30.1,
+      "adj_p_pct": 29.1,
+      "ev_adj_pct": 12.04,
       "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 291.5,
-      "spread": 0.03
+      "depth_2c_usd": 114.6,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 27.5,
+      "adj_p_pct": 26.5,
+      "ev_adj_pct": 10.61,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 252.1,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
@@ -316,27 +350,10 @@
       "eff_odd": 3.333,
       "fair_p_pct": 33.6,
       "adj_p_pct": 32.6,
-      "ev_adj_pct": 8.69,
+      "ev_adj_pct": 8.74,
       "stake_usd": 1.5,
       "shares": 5.0,
       "depth_2c_usd": 463.5,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 27.1,
-      "adj_p_pct": 26.1,
-      "ev_adj_pct": 8.57,
-      "stake_usd": 1.2,
-      "shares": 5.0,
-      "depth_2c_usd": 1213.9,
       "spread": 0.02
     },
     {
@@ -350,7 +367,7 @@
       "eff_odd": 1.754,
       "fair_p_pct": 61.3,
       "adj_p_pct": 60.3,
-      "ev_adj_pct": 5.75,
+      "ev_adj_pct": 5.82,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 3493.4,
@@ -365,12 +382,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 58.1,
-      "adj_p_pct": 57.1,
-      "ev_adj_pct": 5.71,
+      "fair_p_pct": 57.6,
+      "adj_p_pct": 56.6,
+      "ev_adj_pct": 4.91,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 2722.0,
+      "depth_2c_usd": 2721.6,
       "spread": 0.01
     },
     {
@@ -382,9 +399,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.57,
       "eff_odd": 1.754,
-      "fair_p_pct": 60.8,
-      "adj_p_pct": 59.8,
-      "ev_adj_pct": 4.83,
+      "fair_p_pct": 60.4,
+      "adj_p_pct": 59.4,
+      "ev_adj_pct": 4.29,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 3671.2,
@@ -399,9 +416,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.1,
-      "adj_p_pct": 56.1,
-      "ev_adj_pct": 3.89,
+      "fair_p_pct": 57.2,
+      "adj_p_pct": 56.2,
+      "ev_adj_pct": 4.01,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 5250.3,
@@ -435,10 +452,10 @@
       "eff_odd": 1.639,
       "fair_p_pct": 64.0,
       "adj_p_pct": 63.0,
-      "ev_adj_pct": 3.22,
+      "ev_adj_pct": 3.25,
       "stake_usd": 3.05,
       "shares": 5.0,
-      "depth_2c_usd": 1287.2,
+      "depth_2c_usd": 1225.4,
       "spread": 0.03
     },
     {
@@ -450,9 +467,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.57,
       "eff_odd": 1.754,
-      "fair_p_pct": 59.8,
-      "adj_p_pct": 58.8,
-      "ev_adj_pct": 3.08,
+      "fair_p_pct": 59.7,
+      "adj_p_pct": 58.7,
+      "ev_adj_pct": 3.07,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 3674.5,
@@ -469,9 +486,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 35.7,
-      "adj_p_pct": 34.7,
-      "ev_adj_pct": 57.93,
+      "fair_p_pct": 35.9,
+      "adj_p_pct": 34.9,
+      "ev_adj_pct": 58.68,
       "stake_usd": 2.24,
       "shares": 10.2,
       "depth_2c_usd": 823.1,
