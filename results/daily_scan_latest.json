@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 07:11 UTC",
+  "generated_at_utc": "2026-12-24 07:28 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -55,7 +55,7 @@
     {
       "event": "Borneo Samarinda vs. Arema FC",
       "tag": "soccer",
-      "lh": 2.06,
+      "lh": 2.07,
       "la": 1.05,
       "n_anchors": 9
     },
@@ -91,13 +91,6 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
-      "la": 1.39,
-      "n_anchors": 7
-    },
-    {
-      "event": "St Johnstone FC vs. Aberdeen FC",
-      "tag": "scottish-premiership",
-      "lh": 1.51,
       "la": 1.39,
       "n_anchors": 7
     },
@@ -163,7 +156,7 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.12,
+      "lh": 3.13,
       "la": 2.97,
       "n_anchors": 7
     },
@@ -187,6 +180,23 @@
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 26.9,
+      "adj_p_pct": 25.9,
+      "ev_adj_pct": 12.58,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 374.2,
+      "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
       "mode": "MAKER_0%",
@@ -194,7 +204,7 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.1,
       "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.47,
+      "ev_adj_pct": 12.3,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 576.7,
@@ -214,24 +224,7 @@
       "ev_adj_pct": 11.71,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 350.7,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 26.8,
-      "adj_p_pct": 25.8,
-      "ev_adj_pct": 7.66,
-      "stake_usd": 1.2,
-      "shares": 5.0,
-      "depth_2c_usd": 374.2,
+      "depth_2c_usd": 350.8,
       "spread": 0.02
     },
     {
@@ -243,9 +236,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.4,
-      "adj_p_pct": 58.4,
-      "ev_adj_pct": 4.23,
+      "fair_p_pct": 59.3,
+      "adj_p_pct": 58.3,
+      "ev_adj_pct": 4.15,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1278.5,
@@ -262,7 +255,7 @@
       "eff_odd": 1.852,
       "fair_p_pct": 56.9,
       "adj_p_pct": 55.9,
-      "ev_adj_pct": 3.43,
+      "ev_adj_pct": 3.55,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 1280.4,
