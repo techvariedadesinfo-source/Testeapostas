@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 08:36 UTC",
+  "generated_at_utc": "2026-12-24 08:53 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -25,25 +25,25 @@
       "n_anchors": 15
     },
     {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 0.89,
-      "la": 2.25,
-      "n_anchors": 15
+      "event": "Aston Villa FC vs. Leeds United FC",
+      "tag": "premier-league",
+      "lh": 1.51,
+      "la": 1.2,
+      "n_anchors": 11
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.19,
-      "la": 0.51,
+      "lh": 3.22,
+      "la": 0.52,
       "n_anchors": 11
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.8,
-      "la": 1.53,
-      "n_anchors": 6
+      "lh": 1.79,
+      "la": 1.52,
+      "n_anchors": 7
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -64,7 +64,7 @@
       "tag": "scottish-premiership",
       "lh": 2.07,
       "la": 1.02,
-      "n_anchors": 8
+      "n_anchors": 7
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
@@ -78,6 +78,13 @@
       "tag": "soccer",
       "lh": 1.2,
       "la": 2.17,
+      "n_anchors": 6
+    },
+    {
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "tag": "soccer",
+      "lh": 1.29,
+      "la": 2.76,
       "n_anchors": 6
     },
     {
@@ -107,33 +114,13 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.3,
       "adj_p_pct": 23.3,
-      "ev_adj_pct": 5.91,
+      "ev_adj_pct": 6.04,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 92.6,
       "spread": 0.02,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
-      "adverse_flag": 0
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "Football (soccer)",
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "pick": "Spread: Arsenal FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.42,
-      "eff_odd": 2.381,
-      "fair_p_pct": 44.8,
-      "adj_p_pct": 43.8,
-      "ev_adj_pct": 4.25,
-      "stake_usd": 2.1,
-      "shares": 5.0,
-      "depth_2c_usd": 2481.7,
-      "spread": 0.01,
-      "market_id": "7929711",
-      "token_id": "639116231098912961024789606076993414736108744916475867753158206073025331200",
       "adverse_flag": 0
     }
   ],
@@ -165,7 +152,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 26.9,
       "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.48,
+      "ev_adj_pct": 12.49,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 411.5,
@@ -182,7 +169,7 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.1,
       "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.2,
+      "ev_adj_pct": 12.38,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 515.0,
@@ -199,10 +186,10 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.3,
       "adj_p_pct": 58.3,
-      "ev_adj_pct": 4.1,
+      "ev_adj_pct": 4.19,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 1234.0,
+      "depth_2c_usd": 1328.4,
       "spread": 0.03
     },
     {
@@ -235,7 +222,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 43.5,
       "adj_p_pct": 42.5,
-      "ev_adj_pct": 84.8,
+      "ev_adj_pct": 84.88,
       "stake_usd": 2.25,
       "shares": 9.8,
       "depth_2c_usd": 102.4,
