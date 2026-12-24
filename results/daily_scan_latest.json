@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 10:36 UTC",
+  "generated_at_utc": "2026-12-24 10:53 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,7 +20,7 @@
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.52,
+      "lh": 1.53,
       "la": 1.19,
       "n_anchors": 11
     },
@@ -34,15 +34,15 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.79,
-      "la": 1.53,
+      "lh": 1.66,
+      "la": 1.67,
       "n_anchors": 8
     },
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.88,
-      "la": 1.76,
+      "lh": 0.89,
+      "la": 1.77,
       "n_anchors": 9
     },
     {
@@ -55,7 +55,7 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.85,
+      "lh": 0.84,
       "la": 2.62,
       "n_anchors": 11
     },
@@ -69,7 +69,7 @@
     {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.5,
+      "lh": 1.49,
       "la": 0.94,
       "n_anchors": 8
     },
@@ -83,23 +83,23 @@
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.53,
-      "la": 1.66,
-      "n_anchors": 6
+      "lh": 1.52,
+      "la": 1.68,
+      "n_anchors": 7
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.4,
       "la": 1.4,
-      "n_anchors": 6
+      "n_anchors": 7
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.5,
+      "lh": 1.52,
       "la": 1.39,
-      "n_anchors": 6
+      "n_anchors": 7
     },
     {
       "event": "Newcastle United FC vs. Manchester City FC",
@@ -118,8 +118,8 @@
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
-      "lh": 1.29,
-      "la": 2.76,
+      "lh": 1.28,
+      "la": 2.74,
       "n_anchors": 6
     },
     {
@@ -147,35 +147,15 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 24.3,
-      "adj_p_pct": 23.3,
-      "ev_adj_pct": 5.98,
+      "fair_p_pct": 24.5,
+      "adj_p_pct": 23.5,
+      "ev_adj_pct": 6.81,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 163.0,
+      "depth_2c_usd": 165.3,
       "spread": 0.01,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
-      "adverse_flag": 0
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "Football (scottish-premiership)",
-      "event": "Celtic FC vs. Motherwell FC",
-      "pick": "Spread: Celtic FC (-3.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.22,
-      "eff_odd": 4.545,
-      "fair_p_pct": 24.0,
-      "adj_p_pct": 23.0,
-      "ev_adj_pct": 4.4,
-      "stake_usd": 1.1,
-      "shares": 5.0,
-      "depth_2c_usd": 119.2,
-      "spread": 0.03,
-      "market_id": "7995870",
-      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
       "adverse_flag": 0
     }
   ],
@@ -183,7 +163,7 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.13,
+      "lh": 3.12,
       "la": 2.97,
       "n_anchors": 7
     },
@@ -207,7 +187,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 26.9,
       "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.5,
+      "ev_adj_pct": 12.49,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 366.5,
@@ -261,7 +241,7 @@
       "ev_adj_pct": 3.51,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 1265.9,
+      "depth_2c_usd": 1280.1,
       "spread": 0.03
     }
   ],
@@ -273,15 +253,15 @@
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "pick": "Will Sporting CP win on 2026-12-29?",
       "mode": "MAKER_0%",
-      "exec_price": 0.23,
-      "eff_odd": 4.348,
-      "fair_p_pct": 43.4,
-      "adj_p_pct": 42.4,
-      "ev_adj_pct": 84.27,
-      "stake_usd": 2.25,
-      "shares": 9.8,
-      "depth_2c_usd": 126.6,
-      "spread": 0.02,
+      "exec_price": 0.22,
+      "eff_odd": 4.545,
+      "fair_p_pct": 37.7,
+      "adj_p_pct": 36.7,
+      "ev_adj_pct": 67.0,
+      "stake_usd": 2.24,
+      "shares": 10.2,
+      "depth_2c_usd": 132.0,
+      "spread": 0.01,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
       "adverse_flag": 0
