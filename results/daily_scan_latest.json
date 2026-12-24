@@ -1,42 +1,35 @@
 {
-  "generated_at_utc": "2026-12-24 00:59 UTC",
+  "generated_at_utc": "2026-12-24 01:16 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
     "dd_pct": 6.56,
     "max_dd_pct": 6.56,
     "n_settled": 4,
-    "n_pending": 3,
+    "n_pending": 4,
     "n_open": 0,
     "n_expired": 2,
     "n_adverse": 0,
-    "fill_rate_pct": 77.8,
+    "fill_rate_pct": 80.0,
     "roi_pct": -100.0,
     "paused": false,
-    "today_exposure": 0.0,
-    "today_orders": 0
+    "today_exposure": 1.15,
+    "today_orders": 1
   },
   "football_modeled": [
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.53,
+      "lh": 1.52,
       "la": 1.03,
       "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.01,
+      "lh": 3.0,
       "la": 0.77,
       "n_anchors": 11
-    },
-    {
-      "event": "Dundee FC vs. St Mirren FC",
-      "tag": "scottish-premiership",
-      "lh": 1.42,
-      "la": 1.39,
-      "n_anchors": 10
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
@@ -51,6 +44,20 @@
       "lh": 2.08,
       "la": 1.01,
       "n_anchors": 9
+    },
+    {
+      "event": "Dundee FC vs. St Mirren FC",
+      "tag": "scottish-premiership",
+      "lh": 1.41,
+      "la": 1.4,
+      "n_anchors": 9
+    },
+    {
+      "event": "Falkirk FC vs. Dundee United FC",
+      "tag": "scottish-premiership",
+      "lh": 1.61,
+      "la": 1.6,
+      "n_anchors": 6
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
@@ -98,9 +105,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 24.9,
-      "adj_p_pct": 23.9,
-      "ev_adj_pct": 3.73,
+      "fair_p_pct": 24.8,
+      "adj_p_pct": 23.8,
+      "ev_adj_pct": 3.69,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 240.3,
@@ -114,9 +121,9 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.12,
-      "la": 2.99,
-      "n_anchors": 9
+      "lh": 3.1,
+      "la": 2.98,
+      "n_anchors": 8
     }
   ],
   "nhl_approved_maker": [
@@ -129,30 +136,13 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.2,
-      "adj_p_pct": 26.2,
-      "ev_adj_pct": 13.71,
+      "fair_p_pct": 26.7,
+      "adj_p_pct": 25.7,
+      "ev_adj_pct": 11.53,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 356.8,
+      "depth_2c_usd": 221.1,
       "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.54,
-      "eff_odd": 1.852,
-      "fair_p_pct": 57.2,
-      "adj_p_pct": 56.2,
-      "ev_adj_pct": 4.09,
-      "stake_usd": 2.7,
-      "shares": 5.0,
-      "depth_2c_usd": 832.1,
-      "spread": 0.03
     }
   ],
   "flagged_news": [],
