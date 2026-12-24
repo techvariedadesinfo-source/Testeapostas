@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 09:10 UTC",
+  "generated_at_utc": "2026-12-24 09:27 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,8 +34,8 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.22,
-      "la": 0.52,
+      "lh": 3.21,
+      "la": 0.51,
       "n_anchors": 11
     },
     {
@@ -176,10 +176,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.1,
       "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.35,
+      "ev_adj_pct": 12.41,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 515.0,
+      "depth_2c_usd": 473.0,
       "spread": 0.02
     },
     {
@@ -191,9 +191,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.3,
-      "adj_p_pct": 58.3,
-      "ev_adj_pct": 4.17,
+      "fair_p_pct": 59.4,
+      "adj_p_pct": 58.4,
+      "ev_adj_pct": 4.2,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1328.4,
