@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 08:02 UTC",
+  "generated_at_utc": "2026-12-24 08:19 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -18,10 +18,24 @@
   },
   "football_modeled": [
     {
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "tag": "soccer",
+      "lh": 0.89,
+      "la": 2.25,
+      "n_anchors": 15
+    },
+    {
+      "event": "Aston Villa FC vs. Leeds United FC",
+      "tag": "premier-league",
+      "lh": 1.51,
+      "la": 1.2,
+      "n_anchors": 11
+    },
+    {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.63,
-      "la": 1.72,
+      "lh": 1.76,
+      "la": 1.57,
       "n_anchors": 6
     },
     {
@@ -29,7 +43,7 @@
       "tag": "primeira-liga",
       "lh": 1.37,
       "la": 1.37,
-      "n_anchors": 7
+      "n_anchors": 6
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -50,21 +64,14 @@
       "tag": "scottish-premiership",
       "lh": 2.07,
       "la": 1.02,
-      "n_anchors": 9
+      "n_anchors": 8
     },
     {
       "event": "Borneo Samarinda vs. Arema FC",
       "tag": "soccer",
-      "lh": 2.08,
-      "la": 1.05,
+      "lh": 2.06,
+      "la": 1.08,
       "n_anchors": 9
-    },
-    {
-      "event": "Fulham FC vs. Brighton & Hove Albion FC",
-      "tag": "premier-league",
-      "lh": 1.1,
-      "la": 1.67,
-      "n_anchors": 8
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
@@ -95,24 +102,17 @@
       "n_anchors": 6
     },
     {
+      "event": "Hull City AFC vs. Liverpool FC",
+      "tag": "soccer",
+      "lh": 0.97,
+      "la": 2.1,
+      "n_anchors": 6
+    },
+    {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "soccer",
       "lh": 1.7,
       "la": 1.23,
-      "n_anchors": 6
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 1.29,
-      "la": 2.76,
-      "n_anchors": 6
-    },
-    {
-      "event": "Hull City AFC vs. Liverpool FC",
-      "tag": "soccer",
-      "lh": 0.97,
-      "la": 2.13,
       "n_anchors": 6
     }
   ],
@@ -128,13 +128,33 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.4,
       "adj_p_pct": 23.4,
-      "ev_adj_pct": 6.42,
+      "ev_adj_pct": 6.22,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 110.8,
-      "spread": 0.01,
+      "spread": 0.02,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "Football (soccer)",
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "pick": "Spread: Arsenal FC (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.42,
+      "eff_odd": 2.381,
+      "fair_p_pct": 44.8,
+      "adj_p_pct": 43.8,
+      "ev_adj_pct": 4.25,
+      "stake_usd": 2.1,
+      "shares": 5.0,
+      "depth_2c_usd": 2481.7,
+      "spread": 0.01,
+      "market_id": "7929711",
+      "token_id": "639116231098912961024789606076993414736108744916475867753158206073025331200",
       "adverse_flag": 0
     }
   ],
@@ -152,13 +172,6 @@
       "lh": 3.53,
       "la": 2.72,
       "n_anchors": 5
-    },
-    {
-      "event": "Winnipeg Jets vs. Minnesota Wild",
-      "tag": "nhl",
-      "lh": 3.64,
-      "la": 2.56,
-      "n_anchors": 5
     }
   ],
   "nhl_approved_maker": [
@@ -171,9 +184,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.0,
-      "adj_p_pct": 26.0,
-      "ev_adj_pct": 13.07,
+      "fair_p_pct": 26.9,
+      "adj_p_pct": 25.9,
+      "ev_adj_pct": 12.68,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 225.5,
@@ -194,23 +207,6 @@
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 424.7,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Minnesota Wild",
-      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.25,
-      "eff_odd": 4.0,
-      "fair_p_pct": 28.4,
-      "adj_p_pct": 27.4,
-      "ev_adj_pct": 9.73,
-      "stake_usd": 1.25,
-      "shares": 5.0,
-      "depth_2c_usd": 398.8,
       "spread": 0.02
     },
     {
@@ -239,12 +235,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.0,
-      "adj_p_pct": 56.0,
-      "ev_adj_pct": 3.78,
+      "fair_p_pct": 56.9,
+      "adj_p_pct": 55.9,
+      "ev_adj_pct": 3.6,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 954.6,
+      "depth_2c_usd": 1265.9,
       "spread": 0.03
     }
   ],
@@ -256,15 +252,15 @@
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "pick": "Will Sporting CP win on 2026-12-29?",
       "mode": "MAKER_0%",
-      "exec_price": 0.22,
-      "eff_odd": 4.545,
-      "fair_p_pct": 35.9,
-      "adj_p_pct": 34.9,
-      "ev_adj_pct": 58.86,
-      "stake_usd": 2.24,
-      "shares": 10.2,
-      "depth_2c_usd": 112.4,
-      "spread": 0.01,
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 41.9,
+      "adj_p_pct": 40.9,
+      "ev_adj_pct": 77.78,
+      "stake_usd": 2.25,
+      "shares": 9.8,
+      "depth_2c_usd": 102.4,
+      "spread": 0.02,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
       "adverse_flag": 0
