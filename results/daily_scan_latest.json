@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 09:44 UTC",
+  "generated_at_utc": "2026-12-24 10:01 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,8 +27,8 @@
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.51,
-      "la": 1.2,
+      "lh": 1.52,
+      "la": 1.19,
       "n_anchors": 11
     },
     {
@@ -41,9 +41,9 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.79,
-      "la": 1.52,
-      "n_anchors": 7
+      "lh": 1.8,
+      "la": 1.53,
+      "n_anchors": 8
     },
     {
       "event": "Estoril Praia vs. FC Alverca",
@@ -71,14 +71,28 @@
       "tag": "scottish-premiership",
       "lh": 2.07,
       "la": 1.02,
-      "n_anchors": 7
+      "n_anchors": 8
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.49,
-      "la": 0.93,
+      "lh": 1.5,
+      "la": 0.94,
       "n_anchors": 8
+    },
+    {
+      "event": "Dundee FC vs. St Mirren FC",
+      "tag": "scottish-premiership",
+      "lh": 1.39,
+      "la": 1.42,
+      "n_anchors": 6
+    },
+    {
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.52,
+      "la": 1.37,
+      "n_anchors": 6
     },
     {
       "event": "Coventry City FC vs. Chelsea FC",
@@ -121,10 +135,10 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.3,
       "adj_p_pct": 23.3,
-      "ev_adj_pct": 6.04,
+      "ev_adj_pct": 5.84,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 92.6,
+      "depth_2c_usd": 111.3,
       "spread": 0.02,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
@@ -135,15 +149,15 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.13,
-      "la": 2.97,
+      "lh": 3.12,
+      "la": 2.96,
       "n_anchors": 7
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.53,
-      "la": 2.72,
+      "lh": 3.52,
+      "la": 2.71,
       "n_anchors": 6
     }
   ],
@@ -157,12 +171,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.0,
-      "adj_p_pct": 26.0,
-      "ev_adj_pct": 13.15,
+      "fair_p_pct": 26.8,
+      "adj_p_pct": 25.8,
+      "ev_adj_pct": 12.02,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 309.1,
+      "depth_2c_usd": 366.8,
       "spread": 0.03
     },
     {
@@ -174,12 +188,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.1,
-      "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.41,
+      "fair_p_pct": 28.7,
+      "adj_p_pct": 27.7,
+      "ev_adj_pct": 10.82,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 473.0,
+      "depth_2c_usd": 535.0,
       "spread": 0.02
     },
     {
@@ -191,13 +205,13 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.4,
-      "adj_p_pct": 58.4,
-      "ev_adj_pct": 4.2,
+      "fair_p_pct": 58.9,
+      "adj_p_pct": 57.9,
+      "ev_adj_pct": 3.44,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 1328.4,
-      "spread": 0.03
+      "depth_2c_usd": 1134.4,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
@@ -208,12 +222,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.1,
-      "adj_p_pct": 56.1,
-      "ev_adj_pct": 3.82,
+      "fair_p_pct": 56.8,
+      "adj_p_pct": 55.8,
+      "ev_adj_pct": 3.28,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 1265.9,
+      "depth_2c_usd": 1280.1,
       "spread": 0.03
     }
   ],
@@ -227,12 +241,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 43.5,
-      "adj_p_pct": 42.5,
-      "ev_adj_pct": 84.88,
+      "fair_p_pct": 43.6,
+      "adj_p_pct": 42.6,
+      "ev_adj_pct": 85.11,
       "stake_usd": 2.25,
       "shares": 9.8,
-      "depth_2c_usd": 102.4,
+      "depth_2c_usd": 103.9,
       "spread": 0.02,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
