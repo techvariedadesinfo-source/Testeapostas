@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 02:06 UTC",
+  "generated_at_utc": "2026-12-24 02:23 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -18,9 +18,16 @@
   },
   "football_modeled": [
     {
+      "event": "Fulham FC vs. Brighton & Hove Albion FC",
+      "tag": "premier-league",
+      "lh": 1.07,
+      "la": 1.7,
+      "n_anchors": 11
+    },
+    {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.52,
+      "lh": 1.53,
       "la": 1.03,
       "n_anchors": 9
     },
@@ -98,9 +105,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 24.8,
-      "adj_p_pct": 23.8,
-      "ev_adj_pct": 3.69,
+      "fair_p_pct": 24.9,
+      "adj_p_pct": 23.9,
+      "ev_adj_pct": 3.73,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 240.3,
@@ -114,9 +121,23 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.11,
-      "la": 2.99,
+      "lh": 3.12,
+      "la": 3.01,
       "n_anchors": 9
+    },
+    {
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "tag": "nhl",
+      "lh": 3.54,
+      "la": 2.72,
+      "n_anchors": 5
+    },
+    {
+      "event": "Winnipeg Jets vs. Minnesota Wild",
+      "tag": "nhl",
+      "lh": 3.66,
+      "la": 2.57,
+      "n_anchors": 5
     }
   ],
   "nhl_approved_maker": [
@@ -129,12 +150,46 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.1,
-      "adj_p_pct": 26.1,
-      "ev_adj_pct": 13.32,
+      "fair_p_pct": 27.3,
+      "adj_p_pct": 26.3,
+      "ev_adj_pct": 14.4,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 221.1,
+      "depth_2c_usd": 356.6,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 29.2,
+      "adj_p_pct": 28.2,
+      "ev_adj_pct": 8.62,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 701.8,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Minnesota Wild",
+      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 28.8,
+      "adj_p_pct": 27.8,
+      "ev_adj_pct": 7.1,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 701.4,
       "spread": 0.02
     }
   ],
