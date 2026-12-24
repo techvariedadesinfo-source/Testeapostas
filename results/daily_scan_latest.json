@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 02:23 UTC",
+  "generated_at_utc": "2026-12-24 02:40 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -60,6 +60,20 @@
       "n_anchors": 10
     },
     {
+      "event": "Everton FC vs. Sunderland AFC",
+      "tag": "premier-league",
+      "lh": 1.49,
+      "la": 0.93,
+      "n_anchors": 8
+    },
+    {
+      "event": "Falkirk FC vs. Dundee United FC",
+      "tag": "scottish-premiership",
+      "lh": 1.61,
+      "la": 1.6,
+      "n_anchors": 6
+    },
+    {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "soccer",
       "lh": 1.69,
@@ -85,13 +99,6 @@
       "tag": "soccer",
       "lh": 0.97,
       "la": 2.13,
-      "n_anchors": 6
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 1.27,
-      "la": 2.7,
       "n_anchors": 6
     }
   ],
@@ -121,22 +128,22 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.12,
+      "lh": 3.13,
       "la": 3.01,
       "n_anchors": 9
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.54,
-      "la": 2.72,
-      "n_anchors": 5
+      "lh": 3.52,
+      "la": 2.71,
+      "n_anchors": 6
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.66,
-      "la": 2.57,
+      "lh": 3.67,
+      "la": 2.59,
       "n_anchors": 5
     }
   ],
@@ -148,14 +155,31 @@
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.23,
-      "eff_odd": 4.348,
-      "fair_p_pct": 27.3,
-      "adj_p_pct": 26.3,
-      "ev_adj_pct": 14.4,
-      "stake_usd": 1.15,
+      "exec_price": 0.22,
+      "eff_odd": 4.545,
+      "fair_p_pct": 27.6,
+      "adj_p_pct": 26.6,
+      "ev_adj_pct": 20.79,
+      "stake_usd": 1.32,
+      "shares": 6.0,
+      "depth_2c_usd": 355.4,
+      "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Winnipeg Jets vs. Minnesota Wild",
+      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 29.3,
+      "adj_p_pct": 28.3,
+      "ev_adj_pct": 8.71,
+      "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 356.6,
+      "depth_2c_usd": 702.9,
       "spread": 0.02
     },
     {
@@ -167,9 +191,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.26,
       "eff_odd": 3.846,
-      "fair_p_pct": 29.2,
-      "adj_p_pct": 28.2,
-      "ev_adj_pct": 8.62,
+      "fair_p_pct": 28.9,
+      "adj_p_pct": 27.9,
+      "ev_adj_pct": 7.24,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 701.8,
@@ -179,17 +203,17 @@
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Winnipeg Jets vs. Minnesota Wild",
-      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 5.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.26,
-      "eff_odd": 3.846,
-      "fair_p_pct": 28.8,
-      "adj_p_pct": 27.8,
-      "ev_adj_pct": 7.1,
-      "stake_usd": 1.3,
+      "exec_price": 0.55,
+      "eff_odd": 1.818,
+      "fair_p_pct": 57.7,
+      "adj_p_pct": 56.7,
+      "ev_adj_pct": 3.06,
+      "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 701.4,
+      "depth_2c_usd": 851.2,
       "spread": 0.02
     }
   ],
