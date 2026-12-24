@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 11:27 UTC",
+  "generated_at_utc": "2026-12-24 11:44 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -55,8 +55,8 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.84,
-      "la": 2.62,
+      "lh": 0.85,
+      "la": 2.61,
       "n_anchors": 11
     },
     {
@@ -64,7 +64,7 @@
       "tag": "scottish-premiership",
       "lh": 2.08,
       "la": 1.02,
-      "n_anchors": 9
+      "n_anchors": 8
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
@@ -128,13 +128,6 @@
       "lh": 0.97,
       "la": 2.1,
       "n_anchors": 6
-    },
-    {
-      "event": "Manchester United FC vs. Nottingham Forest FC",
-      "tag": "soccer",
-      "lh": 1.72,
-      "la": 1.23,
-      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -164,7 +157,7 @@
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
       "lh": 3.09,
-      "la": 3.26,
+      "la": 3.25,
       "n_anchors": 10
     },
     {
@@ -177,29 +170,12 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.54,
+      "lh": 3.55,
       "la": 2.71,
-      "n_anchors": 10
+      "n_anchors": 9
     }
   ],
   "nhl_approved_maker": [
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Utah vs. Los Angeles Kings",
-      "pick": "Utah vs. Los Angeles Kings: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.26,
-      "eff_odd": 3.846,
-      "fair_p_pct": 30.6,
-      "adj_p_pct": 29.6,
-      "ev_adj_pct": 13.75,
-      "stake_usd": 1.3,
-      "shares": 5.0,
-      "depth_2c_usd": 575.2,
-      "spread": 0.03
-    },
     {
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
@@ -221,6 +197,23 @@
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
+      "event": "Utah vs. Los Angeles Kings",
+      "pick": "Utah vs. Los Angeles Kings: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 30.4,
+      "adj_p_pct": 29.4,
+      "ev_adj_pct": 13.08,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 575.2,
+      "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
       "mode": "MAKER_0%",
@@ -228,7 +221,7 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.2,
       "adj_p_pct": 28.2,
-      "ev_adj_pct": 12.88,
+      "ev_adj_pct": 12.78,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 576.7,
@@ -245,7 +238,7 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.5,
       "adj_p_pct": 58.5,
-      "ev_adj_pct": 4.42,
+      "ev_adj_pct": 4.38,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1248.8,
@@ -266,23 +259,6 @@
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 1280.1,
-      "spread": 0.03
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Utah vs. Los Angeles Kings",
-      "pick": "Utah vs. Los Angeles Kings: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.58,
-      "eff_odd": 1.724,
-      "fair_p_pct": 60.9,
-      "adj_p_pct": 59.9,
-      "ev_adj_pct": 3.29,
-      "stake_usd": 2.9,
-      "shares": 5.0,
-      "depth_2c_usd": 1128.0,
       "spread": 0.03
     }
   ],
