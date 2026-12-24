@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 04:39 UTC",
+  "generated_at_utc": "2026-12-24 04:56 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -50,7 +50,7 @@
       "tag": "scottish-premiership",
       "lh": 1.41,
       "la": 1.4,
-      "n_anchors": 10
+      "n_anchors": 9
     },
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
@@ -128,8 +128,8 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.5,
-      "la": 2.69,
+      "lh": 3.49,
+      "la": 2.68,
       "n_anchors": 7
     },
     {
@@ -142,8 +142,8 @@
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.03,
-      "la": 3.52,
+      "lh": 3.0,
+      "la": 3.5,
       "n_anchors": 8
     }
   ],
@@ -174,29 +174,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.29,
       "eff_odd": 3.448,
-      "fair_p_pct": 33.4,
-      "adj_p_pct": 32.4,
-      "ev_adj_pct": 11.59,
+      "fair_p_pct": 32.7,
+      "adj_p_pct": 31.7,
+      "ev_adj_pct": 9.36,
       "stake_usd": 1.45,
       "shares": 5.0,
-      "depth_2c_usd": 235.0,
-      "spread": 0.03
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
-      "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.25,
-      "eff_odd": 4.0,
-      "fair_p_pct": 28.3,
-      "adj_p_pct": 27.3,
-      "ev_adj_pct": 9.36,
-      "stake_usd": 1.25,
-      "shares": 5.0,
-      "depth_2c_usd": 576.7,
+      "depth_2c_usd": 236.5,
       "spread": 0.02
     },
     {
@@ -208,13 +191,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.24,
       "eff_odd": 4.167,
-      "fair_p_pct": 27.1,
-      "adj_p_pct": 26.1,
-      "ev_adj_pct": 8.96,
+      "fair_p_pct": 27.2,
+      "adj_p_pct": 26.2,
+      "ev_adj_pct": 8.97,
       "stake_usd": 1.2,
       "shares": 5.0,
       "depth_2c_usd": 914.2,
       "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.25,
+      "eff_odd": 4.0,
+      "fair_p_pct": 28.0,
+      "adj_p_pct": 27.0,
+      "ev_adj_pct": 8.0,
+      "stake_usd": 1.25,
+      "shares": 5.0,
+      "depth_2c_usd": 576.7,
+      "spread": 0.01
     },
     {
       "date_utc": "2026-12-24",
