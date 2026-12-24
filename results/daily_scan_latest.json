@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 00:42 UTC",
+  "generated_at_utc": "2026-12-24 00:59 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -18,10 +18,10 @@
   },
   "football_modeled": [
     {
-      "event": "CS Marítimo vs. SC Braga",
+      "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 0.89,
-      "la": 1.77,
+      "lh": 1.53,
+      "la": 1.03,
       "n_anchors": 9
     },
     {
@@ -48,16 +48,9 @@
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
-      "lh": 2.09,
+      "lh": 2.08,
       "la": 1.01,
-      "n_anchors": 8
-    },
-    {
-      "event": "Falkirk FC vs. Dundee United FC",
-      "tag": "scottish-premiership",
-      "lh": 1.51,
-      "la": 1.7,
-      "n_anchors": 6
+      "n_anchors": 9
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
@@ -95,14 +88,35 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "Football (primeira-liga)",
+      "event": "CD Santa Clara vs. CF Estrela da Amadora",
+      "pick": "Spread: CD Santa Clara (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 24.9,
+      "adj_p_pct": 23.9,
+      "ev_adj_pct": 3.73,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 240.3,
+      "spread": 0.02,
+      "market_id": "7938374",
+      "token_id": "803029989244460121884005612961345109853376477331581731313281975589623824384",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.17,
-      "la": 2.98,
-      "n_anchors": 8
+      "lh": 3.12,
+      "la": 2.99,
+      "n_anchors": 9
     }
   ],
   "nhl_approved_maker": [
@@ -115,13 +129,13 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.7,
-      "adj_p_pct": 26.7,
-      "ev_adj_pct": 16.23,
+      "fair_p_pct": 27.2,
+      "adj_p_pct": 26.2,
+      "ev_adj_pct": 13.71,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 859.8,
-      "spread": 0.03
+      "depth_2c_usd": 356.8,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
@@ -132,12 +146,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.9,
-      "adj_p_pct": 56.9,
-      "ev_adj_pct": 5.29,
+      "fair_p_pct": 57.2,
+      "adj_p_pct": 56.2,
+      "ev_adj_pct": 4.09,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 746.6,
+      "depth_2c_usd": 832.1,
       "spread": 0.03
     }
   ],
