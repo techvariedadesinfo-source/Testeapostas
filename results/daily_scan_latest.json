@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 07:45 UTC",
+  "generated_at_utc": "2026-12-24 08:02 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,7 +20,7 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.62,
+      "lh": 1.63,
       "la": 1.72,
       "n_anchors": 6
     },
@@ -55,7 +55,7 @@
     {
       "event": "Borneo Samarinda vs. Arema FC",
       "tag": "soccer",
-      "lh": 2.07,
+      "lh": 2.08,
       "la": 1.05,
       "n_anchors": 9
     },
@@ -81,20 +81,6 @@
       "n_anchors": 6
     },
     {
-      "event": "Falkirk FC vs. Dundee United FC",
-      "tag": "scottish-premiership",
-      "lh": 1.57,
-      "la": 1.64,
-      "n_anchors": 6
-    },
-    {
-      "event": "Dundee FC vs. St Mirren FC",
-      "tag": "scottish-premiership",
-      "lh": 1.42,
-      "la": 1.39,
-      "n_anchors": 7
-    },
-    {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "soccer",
       "lh": 1.3,
@@ -111,8 +97,8 @@
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "soccer",
-      "lh": 1.67,
-      "la": 1.22,
+      "lh": 1.7,
+      "la": 1.23,
       "n_anchors": 6
     },
     {
@@ -142,11 +128,11 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.4,
       "adj_p_pct": 23.4,
-      "ev_adj_pct": 6.58,
+      "ev_adj_pct": 6.42,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 128.8,
-      "spread": 0.02,
+      "depth_2c_usd": 110.8,
+      "spread": 0.01,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
       "adverse_flag": 0
@@ -158,21 +144,21 @@
       "tag": "nhl",
       "lh": 3.13,
       "la": 2.97,
-      "n_anchors": 7
+      "n_anchors": 6
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
       "lh": 3.53,
       "la": 2.72,
-      "n_anchors": 7
+      "n_anchors": 5
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.66,
-      "la": 2.58,
-      "n_anchors": 7
+      "lh": 3.64,
+      "la": 2.56,
+      "n_anchors": 5
     }
   ],
   "nhl_approved_maker": [
@@ -185,12 +171,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.9,
-      "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.58,
+      "fair_p_pct": 27.0,
+      "adj_p_pct": 26.0,
+      "ev_adj_pct": 13.07,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 374.2,
+      "depth_2c_usd": 225.5,
       "spread": 0.03
     },
     {
@@ -202,12 +188,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.1,
-      "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.48,
+      "fair_p_pct": 29.2,
+      "adj_p_pct": 28.2,
+      "ev_adj_pct": 12.68,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 576.7,
+      "depth_2c_usd": 424.7,
       "spread": 0.02
     },
     {
@@ -219,12 +205,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 28.9,
-      "adj_p_pct": 27.9,
-      "ev_adj_pct": 11.71,
+      "fair_p_pct": 28.4,
+      "adj_p_pct": 27.4,
+      "ev_adj_pct": 9.73,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 348.8,
+      "depth_2c_usd": 398.8,
       "spread": 0.02
     },
     {
@@ -238,10 +224,10 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.4,
       "adj_p_pct": 58.4,
-      "ev_adj_pct": 4.23,
+      "ev_adj_pct": 4.33,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 1278.5,
+      "depth_2c_usd": 911.5,
       "spread": 0.03
     },
     {
@@ -253,12 +239,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 56.9,
-      "adj_p_pct": 55.9,
-      "ev_adj_pct": 3.55,
+      "fair_p_pct": 57.0,
+      "adj_p_pct": 56.0,
+      "ev_adj_pct": 3.78,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 1280.4,
+      "depth_2c_usd": 954.6,
       "spread": 0.03
     }
   ],
@@ -272,12 +258,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 35.8,
-      "adj_p_pct": 34.8,
-      "ev_adj_pct": 58.07,
+      "fair_p_pct": 35.9,
+      "adj_p_pct": 34.9,
+      "ev_adj_pct": 58.86,
       "stake_usd": 2.24,
       "shares": 10.2,
-      "depth_2c_usd": 130.4,
+      "depth_2c_usd": 112.4,
       "spread": 0.01,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
