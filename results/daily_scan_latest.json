@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 01:16 UTC",
+  "generated_at_utc": "2026-12-24 01:32 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,7 +27,7 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.0,
+      "lh": 3.01,
       "la": 0.77,
       "n_anchors": 11
     },
@@ -41,23 +41,16 @@
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
-      "lh": 2.08,
-      "la": 1.01,
+      "lh": 2.07,
+      "la": 1.02,
       "n_anchors": 9
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.41,
-      "la": 1.4,
-      "n_anchors": 9
-    },
-    {
-      "event": "Falkirk FC vs. Dundee United FC",
-      "tag": "scottish-premiership",
-      "lh": 1.61,
-      "la": 1.6,
-      "n_anchors": 6
+      "la": 1.39,
+      "n_anchors": 10
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
@@ -90,7 +83,7 @@
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
-      "lh": 1.28,
+      "lh": 1.27,
       "la": 2.7,
       "n_anchors": 6
     }
@@ -121,9 +114,9 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.1,
-      "la": 2.98,
-      "n_anchors": 8
+      "lh": 3.12,
+      "la": 3.0,
+      "n_anchors": 9
     }
   ],
   "nhl_approved_maker": [
@@ -136,9 +129,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.7,
-      "adj_p_pct": 25.7,
-      "ev_adj_pct": 11.53,
+      "fair_p_pct": 27.2,
+      "adj_p_pct": 26.2,
+      "ev_adj_pct": 13.88,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 221.1,
