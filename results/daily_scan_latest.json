@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 00:26 UTC",
+  "generated_at_utc": "2026-12-24 00:42 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -46,18 +46,18 @@
       "n_anchors": 12
     },
     {
-      "event": "Falkirk FC vs. Dundee United FC",
+      "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
-      "lh": 1.6,
-      "la": 1.61,
-      "n_anchors": 7
+      "lh": 2.09,
+      "la": 1.01,
+      "n_anchors": 8
     },
     {
-      "event": "St Johnstone FC vs. Aberdeen FC",
+      "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.52,
-      "la": 1.39,
-      "n_anchors": 7
+      "lh": 1.51,
+      "la": 1.7,
+      "n_anchors": 6
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
@@ -100,9 +100,9 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.12,
-      "la": 2.96,
-      "n_anchors": 5
+      "lh": 3.17,
+      "la": 2.98,
+      "n_anchors": 8
     }
   ],
   "nhl_approved_maker": [
@@ -115,12 +115,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.8,
-      "adj_p_pct": 25.8,
-      "ev_adj_pct": 12.16,
+      "fair_p_pct": 27.7,
+      "adj_p_pct": 26.7,
+      "ev_adj_pct": 16.23,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 854.0,
+      "depth_2c_usd": 859.8,
       "spread": 0.03
     },
     {
@@ -132,12 +132,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 56.8,
-      "adj_p_pct": 55.8,
-      "ev_adj_pct": 3.34,
+      "fair_p_pct": 57.9,
+      "adj_p_pct": 56.9,
+      "ev_adj_pct": 5.29,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 725.7,
+      "depth_2c_usd": 746.6,
       "spread": 0.03
     }
   ],
