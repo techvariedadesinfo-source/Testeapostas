@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 04:22 UTC",
+  "generated_at_utc": "2026-12-24 04:39 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -121,9 +121,9 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.13,
+      "lh": 3.11,
       "la": 3.0,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
@@ -142,9 +142,9 @@
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.07,
-      "la": 3.57,
-      "n_anchors": 5
+      "lh": 3.03,
+      "la": 3.52,
+      "n_anchors": 8
     }
   ],
   "nhl_approved_maker": [
@@ -157,30 +157,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.3,
-      "adj_p_pct": 28.3,
-      "ev_adj_pct": 13.14,
+      "fair_p_pct": 29.2,
+      "adj_p_pct": 28.2,
+      "ev_adj_pct": 12.95,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 575.6,
+      "depth_2c_usd": 608.6,
       "spread": 0.03
     },
     {
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
+      "event": "New Jersey Devils vs. Buffalo Sabres",
+      "pick": "New Jersey Devils vs. Buffalo Sabres: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 27.4,
-      "adj_p_pct": 26.4,
-      "ev_adj_pct": 10.01,
-      "stake_usd": 1.2,
+      "exec_price": 0.29,
+      "eff_odd": 3.448,
+      "fair_p_pct": 33.4,
+      "adj_p_pct": 32.4,
+      "ev_adj_pct": 11.59,
+      "stake_usd": 1.45,
       "shares": 5.0,
-      "depth_2c_usd": 949.8,
-      "spread": 0.02
+      "depth_2c_usd": 235.0,
+      "spread": 0.03
     },
     {
       "date_utc": "2026-12-24",
@@ -191,29 +191,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 28.2,
-      "adj_p_pct": 27.2,
-      "ev_adj_pct": 8.76,
+      "fair_p_pct": 28.3,
+      "adj_p_pct": 27.3,
+      "ev_adj_pct": 9.36,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 565.1,
-      "spread": 0.01
+      "depth_2c_usd": 576.7,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "New Jersey Devils vs. Buffalo Sabres",
-      "pick": "New Jersey Devils vs. Buffalo Sabres: O/U 5.5",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.61,
-      "eff_odd": 1.639,
-      "fair_p_pct": 65.0,
-      "adj_p_pct": 64.0,
-      "ev_adj_pct": 4.9,
-      "stake_usd": 3.05,
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 27.1,
+      "adj_p_pct": 26.1,
+      "ev_adj_pct": 8.96,
+      "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 498.9,
+      "depth_2c_usd": 914.2,
       "spread": 0.02
     },
     {
@@ -227,10 +227,10 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.5,
       "adj_p_pct": 58.5,
-      "ev_adj_pct": 4.55,
+      "ev_adj_pct": 4.46,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 1419.6,
+      "depth_2c_usd": 1474.8,
       "spread": 0.03
     }
   ],
