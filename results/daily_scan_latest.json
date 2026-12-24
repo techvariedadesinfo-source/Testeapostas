@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 01:49 UTC",
+  "generated_at_utc": "2026-12-24 02:06 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -83,7 +83,7 @@
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
-      "lh": 1.28,
+      "lh": 1.27,
       "la": 2.7,
       "n_anchors": 6
     }
@@ -114,7 +114,7 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.12,
+      "lh": 3.11,
       "la": 2.99,
       "n_anchors": 9
     }
@@ -131,7 +131,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.1,
       "adj_p_pct": 26.1,
-      "ev_adj_pct": 13.62,
+      "ev_adj_pct": 13.32,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 221.1,
