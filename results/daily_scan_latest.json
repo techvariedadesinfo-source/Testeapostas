@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 10:19 UTC",
+  "generated_at_utc": "2026-12-24 10:36 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,42 +34,42 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.66,
-      "la": 1.67,
+      "lh": 1.79,
+      "la": 1.53,
       "n_anchors": 8
     },
     {
-      "event": "Estoril Praia vs. FC Alverca",
+      "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 1.37,
-      "la": 1.36,
-      "n_anchors": 6
+      "lh": 0.88,
+      "la": 1.76,
+      "n_anchors": 9
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.0,
       "la": 0.78,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
       "lh": 0.85,
-      "la": 2.61,
-      "n_anchors": 12
+      "la": 2.62,
+      "n_anchors": 11
     },
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
       "lh": 2.07,
-      "la": 1.01,
+      "la": 1.02,
       "n_anchors": 9
     },
     {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.49,
+      "lh": 1.5,
       "la": 0.94,
       "n_anchors": 8
     },
@@ -77,14 +77,28 @@
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.48,
-      "la": 1.06,
+      "la": 1.07,
+      "n_anchors": 6
+    },
+    {
+      "event": "Falkirk FC vs. Dundee United FC",
+      "tag": "scottish-premiership",
+      "lh": 1.53,
+      "la": 1.66,
+      "n_anchors": 6
+    },
+    {
+      "event": "Dundee FC vs. St Mirren FC",
+      "tag": "scottish-premiership",
+      "lh": 1.4,
+      "la": 1.4,
       "n_anchors": 6
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.49,
-      "la": 1.41,
+      "lh": 1.5,
+      "la": 1.39,
       "n_anchors": 6
     },
     {
@@ -104,8 +118,8 @@
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
-      "lh": 1.3,
-      "la": 2.77,
+      "lh": 1.29,
+      "la": 2.76,
       "n_anchors": 6
     },
     {
@@ -118,7 +132,7 @@
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "soccer",
-      "lh": 1.7,
+      "lh": 1.72,
       "la": 1.23,
       "n_anchors": 6
     }
@@ -133,15 +147,35 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 24.5,
-      "adj_p_pct": 23.5,
-      "ev_adj_pct": 6.73,
+      "fair_p_pct": 24.3,
+      "adj_p_pct": 23.3,
+      "ev_adj_pct": 5.98,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 136.1,
-      "spread": 0.02,
+      "depth_2c_usd": 163.0,
+      "spread": 0.01,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-3.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.22,
+      "eff_odd": 4.545,
+      "fair_p_pct": 24.0,
+      "adj_p_pct": 23.0,
+      "ev_adj_pct": 4.4,
+      "stake_usd": 1.1,
+      "shares": 5.0,
+      "depth_2c_usd": 119.2,
+      "spread": 0.03,
+      "market_id": "7995870",
+      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
       "adverse_flag": 0
     }
   ],
@@ -158,7 +192,7 @@
       "tag": "nhl",
       "lh": 3.53,
       "la": 2.72,
-      "n_anchors": 7
+      "n_anchors": 6
     }
   ],
   "nhl_approved_maker": [
@@ -176,7 +210,7 @@
       "ev_adj_pct": 12.5,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 366.8,
+      "depth_2c_usd": 366.5,
       "spread": 0.03
     },
     {
@@ -188,9 +222,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.0,
-      "adj_p_pct": 28.0,
-      "ev_adj_pct": 12.13,
+      "fair_p_pct": 29.1,
+      "adj_p_pct": 28.1,
+      "ev_adj_pct": 12.29,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 576.7,
@@ -207,7 +241,7 @@
       "eff_odd": 1.786,
       "fair_p_pct": 59.3,
       "adj_p_pct": 58.3,
-      "ev_adj_pct": 4.07,
+      "ev_adj_pct": 4.14,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1248.8,
@@ -227,7 +261,7 @@
       "ev_adj_pct": 3.51,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 1280.1,
+      "depth_2c_usd": 1265.9,
       "spread": 0.03
     }
   ],
@@ -239,15 +273,15 @@
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "pick": "Will Sporting CP win on 2026-12-29?",
       "mode": "MAKER_0%",
-      "exec_price": 0.22,
-      "eff_odd": 4.545,
-      "fair_p_pct": 37.7,
-      "adj_p_pct": 36.7,
-      "ev_adj_pct": 66.62,
-      "stake_usd": 2.24,
-      "shares": 10.2,
-      "depth_2c_usd": 113.3,
-      "spread": 0.01,
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 43.4,
+      "adj_p_pct": 42.4,
+      "ev_adj_pct": 84.27,
+      "stake_usd": 2.25,
+      "shares": 9.8,
+      "depth_2c_usd": 126.6,
+      "spread": 0.02,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
       "adverse_flag": 0
