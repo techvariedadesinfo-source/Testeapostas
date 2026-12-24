@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 07:28 UTC",
+  "generated_at_utc": "2026-12-24 07:45 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -83,9 +83,9 @@
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.59,
-      "la": 1.62,
-      "n_anchors": 7
+      "lh": 1.57,
+      "la": 1.64,
+      "n_anchors": 6
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -204,7 +204,7 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.1,
       "adj_p_pct": 28.1,
-      "ev_adj_pct": 12.3,
+      "ev_adj_pct": 12.48,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 576.7,
@@ -224,7 +224,7 @@
       "ev_adj_pct": 11.71,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 350.8,
+      "depth_2c_usd": 348.8,
       "spread": 0.02
     },
     {
@@ -236,9 +236,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.3,
-      "adj_p_pct": 58.3,
-      "ev_adj_pct": 4.15,
+      "fair_p_pct": 59.4,
+      "adj_p_pct": 58.4,
+      "ev_adj_pct": 4.23,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1278.5,
