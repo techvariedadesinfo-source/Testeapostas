@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 09:27 UTC",
+  "generated_at_utc": "2026-12-24 09:44 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,8 +34,8 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.21,
-      "la": 0.51,
+      "lh": 3.22,
+      "la": 0.52,
       "n_anchors": 11
     },
     {
@@ -56,7 +56,7 @@
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.0,
-      "la": 0.78,
+      "la": 0.77,
       "n_anchors": 11
     },
     {
@@ -159,7 +159,7 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.0,
       "adj_p_pct": 26.0,
-      "ev_adj_pct": 13.06,
+      "ev_adj_pct": 13.15,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 309.1,
@@ -208,9 +208,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.0,
-      "adj_p_pct": 56.0,
-      "ev_adj_pct": 3.78,
+      "fair_p_pct": 57.1,
+      "adj_p_pct": 56.1,
+      "ev_adj_pct": 3.82,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 1265.9,
