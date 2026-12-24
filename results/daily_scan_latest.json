@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 14:53 UTC",
+  "generated_at_utc": "2026-12-24 15:11 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -34,7 +34,7 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.22,
+      "lh": 3.21,
       "la": 0.5,
       "n_anchors": 11
     },
@@ -50,7 +50,7 @@
       "tag": "primeira-liga",
       "lh": 0.89,
       "la": 1.77,
-      "n_anchors": 9
+      "n_anchors": 8
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -74,10 +74,17 @@
       "n_anchors": 9
     },
     {
+      "event": "Sharjah FC vs. Al Ain FC",
+      "tag": "soccer",
+      "lh": 1.27,
+      "la": 1.8,
+      "n_anchors": 9
+    },
+    {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.55,
-      "la": 1.65,
+      "lh": 1.57,
+      "la": 1.63,
       "n_anchors": 7
     },
     {
@@ -90,8 +97,8 @@
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.52,
-      "la": 1.39,
+      "lh": 1.53,
+      "la": 1.37,
       "n_anchors": 7
     },
     {
@@ -121,13 +128,6 @@
       "lh": 1.3,
       "la": 1.98,
       "n_anchors": 6
-    },
-    {
-      "event": "Manchester United FC vs. Nottingham Forest FC",
-      "tag": "soccer",
-      "lh": 1.73,
-      "la": 1.27,
-      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -142,7 +142,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.5,
       "adj_p_pct": 23.5,
-      "ev_adj_pct": 6.81,
+      "ev_adj_pct": 6.8,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 168.1,
@@ -162,10 +162,10 @@
       "eff_odd": 4.348,
       "fair_p_pct": 25.0,
       "adj_p_pct": 24.0,
-      "ev_adj_pct": 4.15,
+      "ev_adj_pct": 4.16,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 244.4,
+      "depth_2c_usd": 241.0,
       "spread": 0.02,
       "market_id": "7938374",
       "token_id": "803029989244460121884005612961345109853376477331581731313281975589623824384",
@@ -184,15 +184,15 @@
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
       "lh": 3.41,
-      "la": 2.8,
+      "la": 2.81,
       "n_anchors": 11
     },
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 3.09,
-      "la": 3.26,
-      "n_anchors": 10
+      "lh": 3.06,
+      "la": 3.23,
+      "n_anchors": 9
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
@@ -202,17 +202,17 @@
       "n_anchors": 10
     },
     {
-      "event": "New Jersey Devils vs. Buffalo Sabres",
-      "tag": "nhl",
-      "lh": 3.05,
-      "la": 3.53,
-      "n_anchors": 11
-    },
-    {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
       "lh": 3.58,
       "la": 2.69,
+      "n_anchors": 10
+    },
+    {
+      "event": "New Jersey Devils vs. Buffalo Sabres",
+      "tag": "nhl",
+      "lh": 3.03,
+      "la": 3.53,
       "n_anchors": 10
     }
   ],
@@ -221,17 +221,17 @@
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Utah vs. Los Angeles Kings",
-      "pick": "Utah vs. Los Angeles Kings: O/U 7.5",
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.25,
-      "eff_odd": 4.0,
-      "fair_p_pct": 30.5,
-      "adj_p_pct": 29.5,
-      "ev_adj_pct": 17.97,
-      "stake_usd": 1.35,
-      "shares": 5.4,
-      "depth_2c_usd": 393.3,
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 28.7,
+      "adj_p_pct": 27.7,
+      "ev_adj_pct": 15.29,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 312.2,
       "spread": 0.03
     },
     {
@@ -245,27 +245,10 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.4,
       "adj_p_pct": 26.4,
-      "ev_adj_pct": 14.73,
+      "ev_adj_pct": 14.62,
       "stake_usd": 1.15,
       "shares": 5.0,
-      "depth_2c_usd": 366.5,
-      "spread": 0.03
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 28.5,
-      "adj_p_pct": 27.5,
-      "ev_adj_pct": 14.62,
-      "stake_usd": 1.2,
-      "shares": 5.0,
-      "depth_2c_usd": 244.8,
+      "depth_2c_usd": 500.0,
       "spread": 0.03
     },
     {
@@ -277,13 +260,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.3,
-      "adj_p_pct": 28.3,
-      "ev_adj_pct": 13.23,
+      "fair_p_pct": 29.4,
+      "adj_p_pct": 28.4,
+      "ev_adj_pct": 13.56,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 473.0,
       "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Utah vs. Los Angeles Kings",
+      "pick": "Utah vs. Los Angeles Kings: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 29.6,
+      "adj_p_pct": 28.6,
+      "ev_adj_pct": 10.02,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 329.9,
+      "spread": 0.03
     },
     {
       "date_utc": "2026-12-24",
@@ -294,12 +294,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.3,
       "eff_odd": 3.333,
-      "fair_p_pct": 33.8,
-      "adj_p_pct": 32.8,
-      "ev_adj_pct": 9.31,
+      "fair_p_pct": 33.6,
+      "adj_p_pct": 32.6,
+      "ev_adj_pct": 8.83,
       "stake_usd": 1.5,
       "shares": 5.0,
-      "depth_2c_usd": 511.4,
+      "depth_2c_usd": 493.8,
       "spread": 0.02
     },
     {
@@ -313,27 +313,10 @@
       "eff_odd": 3.846,
       "fair_p_pct": 28.9,
       "adj_p_pct": 27.9,
-      "ev_adj_pct": 7.37,
+      "ev_adj_pct": 7.27,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 578.3,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Utah vs. Los Angeles Kings",
-      "pick": "Utah vs. Los Angeles Kings: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.57,
-      "eff_odd": 1.754,
-      "fair_p_pct": 60.8,
-      "adj_p_pct": 59.8,
-      "ev_adj_pct": 4.95,
-      "stake_usd": 2.85,
-      "shares": 5.0,
-      "depth_2c_usd": 3706.2,
       "spread": 0.02
     },
     {
@@ -345,12 +328,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.55,
       "eff_odd": 1.818,
-      "fair_p_pct": 58.7,
-      "adj_p_pct": 57.7,
-      "ev_adj_pct": 4.93,
+      "fair_p_pct": 58.9,
+      "adj_p_pct": 57.9,
+      "ev_adj_pct": 5.25,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 3262.1,
+      "depth_2c_usd": 3090.5,
       "spread": 0.02
     },
     {
@@ -362,12 +345,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 57.5,
-      "adj_p_pct": 56.5,
-      "ev_adj_pct": 4.58,
+      "fair_p_pct": 57.4,
+      "adj_p_pct": 56.4,
+      "ev_adj_pct": 4.52,
       "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 3677.5,
+      "depth_2c_usd": 3629.8,
       "spread": 0.02
     },
     {
@@ -379,13 +362,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.2,
-      "adj_p_pct": 58.2,
-      "ev_adj_pct": 3.84,
+      "fair_p_pct": 59.1,
+      "adj_p_pct": 58.1,
+      "ev_adj_pct": 3.79,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 3046.0,
+      "depth_2c_usd": 3049.7,
       "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Utah vs. Los Angeles Kings",
+      "pick": "Utah vs. Los Angeles Kings: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.57,
+      "eff_odd": 1.754,
+      "fair_p_pct": 59.9,
+      "adj_p_pct": 58.9,
+      "ev_adj_pct": 3.31,
+      "stake_usd": 2.85,
+      "shares": 5.0,
+      "depth_2c_usd": 3669.2,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
@@ -396,9 +396,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.61,
       "eff_odd": 1.639,
-      "fair_p_pct": 64.1,
-      "adj_p_pct": 63.1,
-      "ev_adj_pct": 3.52,
+      "fair_p_pct": 64.0,
+      "adj_p_pct": 63.0,
+      "ev_adj_pct": 3.29,
       "stake_usd": 3.05,
       "shares": 5.0,
       "depth_2c_usd": 1101.3,
@@ -417,7 +417,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 37.7,
       "adj_p_pct": 36.7,
-      "ev_adj_pct": 66.93,
+      "ev_adj_pct": 66.84,
       "stake_usd": 2.24,
       "shares": 10.2,
       "depth_2c_usd": 133.1,
