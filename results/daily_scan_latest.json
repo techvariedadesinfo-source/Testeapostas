@@ -1,27 +1,27 @@
 {
-  "generated_at_utc": "2026-12-24 06:20 UTC",
+  "generated_at_utc": "2026-12-24 06:37 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
     "dd_pct": 6.56,
     "max_dd_pct": 6.56,
     "n_settled": 4,
-    "n_pending": 4,
+    "n_pending": 5,
     "n_open": 0,
     "n_expired": 2,
     "n_adverse": 0,
-    "fill_rate_pct": 80.0,
+    "fill_rate_pct": 81.8,
     "roi_pct": -100.0,
     "paused": false,
-    "today_exposure": 1.15,
-    "today_orders": 1
+    "today_exposure": 2.25,
+    "today_orders": 2
   },
   "football_modeled": [
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.62,
-      "la": 1.72,
+      "lh": 1.75,
+      "la": 1.59,
       "n_anchors": 6
     },
     {
@@ -36,12 +36,12 @@
       "tag": "scottish-premiership",
       "lh": 3.0,
       "la": 0.78,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.86,
+      "lh": 0.85,
       "la": 2.61,
       "n_anchors": 12
     },
@@ -50,21 +50,14 @@
       "tag": "scottish-premiership",
       "lh": 2.07,
       "la": 1.02,
-      "n_anchors": 9
-    },
-    {
-      "event": "Dundee FC vs. St Mirren FC",
-      "tag": "scottish-premiership",
-      "lh": 1.41,
-      "la": 1.4,
-      "n_anchors": 9
+      "n_anchors": 8
     },
     {
       "event": "Borneo Samarinda vs. Arema FC",
       "tag": "soccer",
-      "lh": 2.04,
-      "la": 1.02,
-      "n_anchors": 9
+      "lh": 2.05,
+      "la": 1.03,
+      "n_anchors": 8
     },
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
@@ -88,17 +81,17 @@
       "n_anchors": 6
     },
     {
-      "event": "Falkirk FC vs. Dundee United FC",
+      "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.61,
-      "la": 1.6,
+      "lh": 1.44,
+      "la": 1.39,
       "n_anchors": 6
     },
     {
-      "event": "Coventry City FC vs. Chelsea FC",
-      "tag": "soccer",
-      "lh": 1.2,
-      "la": 2.17,
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.49,
+      "la": 1.42,
       "n_anchors": 6
     },
     {
@@ -109,10 +102,10 @@
       "n_anchors": 6
     },
     {
-      "event": "Hull City AFC vs. Liverpool FC",
+      "event": "Coventry City FC vs. Chelsea FC",
       "tag": "soccer",
-      "lh": 0.97,
-      "la": 2.13,
+      "lh": 1.2,
+      "la": 2.17,
       "n_anchors": 6
     },
     {
@@ -123,10 +116,17 @@
       "n_anchors": 6
     },
     {
+      "event": "Hull City AFC vs. Liverpool FC",
+      "tag": "soccer",
+      "lh": 0.97,
+      "la": 2.13,
+      "n_anchors": 6
+    },
+    {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "soccer",
-      "lh": 1.3,
-      "la": 2.77,
+      "lh": 1.29,
+      "la": 2.76,
       "n_anchors": 6
     }
   ],
@@ -142,10 +142,10 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.4,
       "adj_p_pct": 23.4,
-      "ev_adj_pct": 6.58,
+      "ev_adj_pct": 6.39,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 124.0,
+      "depth_2c_usd": 128.8,
       "spread": 0.02,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
@@ -156,16 +156,16 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.1,
-      "la": 2.98,
-      "n_anchors": 9
+      "lh": 3.12,
+      "la": 2.97,
+      "n_anchors": 7
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.54,
-      "la": 2.7,
-      "n_anchors": 9
+      "lh": 3.52,
+      "la": 2.71,
+      "n_anchors": 7
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
@@ -180,14 +180,31 @@
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
-      "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
+      "event": "Winnipeg Jets vs. Minnesota Wild",
+      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
       "fair_p_pct": 28.9,
       "adj_p_pct": 27.9,
-      "ev_adj_pct": 11.51,
+      "ev_adj_pct": 11.68,
+      "stake_usd": 1.25,
+      "shares": 5.0,
+      "depth_2c_usd": 201.1,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.25,
+      "eff_odd": 4.0,
+      "fair_p_pct": 28.7,
+      "adj_p_pct": 27.7,
+      "ev_adj_pct": 10.96,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 576.7,
@@ -204,27 +221,10 @@
       "eff_odd": 4.167,
       "fair_p_pct": 26.8,
       "adj_p_pct": 25.8,
-      "ev_adj_pct": 7.46,
+      "ev_adj_pct": 7.66,
       "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 509.2,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Minnesota Wild",
-      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.26,
-      "eff_odd": 3.846,
-      "fair_p_pct": 28.9,
-      "adj_p_pct": 27.9,
-      "ev_adj_pct": 7.24,
-      "stake_usd": 1.3,
-      "shares": 5.0,
-      "depth_2c_usd": 668.8,
+      "depth_2c_usd": 374.2,
       "spread": 0.02
     },
     {
@@ -236,9 +236,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.1,
-      "adj_p_pct": 58.1,
-      "ev_adj_pct": 3.77,
+      "fair_p_pct": 59.0,
+      "adj_p_pct": 58.0,
+      "ev_adj_pct": 3.5,
       "stake_usd": 2.8,
       "shares": 5.0,
       "depth_2c_usd": 1093.7,
@@ -253,9 +253,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 56.8,
-      "adj_p_pct": 55.8,
-      "ev_adj_pct": 3.33,
+      "fair_p_pct": 56.9,
+      "adj_p_pct": 55.9,
+      "ev_adj_pct": 3.43,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 1280.4,
@@ -270,15 +270,15 @@
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "pick": "Will Sporting CP win on 2026-12-29?",
       "mode": "MAKER_0%",
-      "exec_price": 0.22,
-      "eff_odd": 4.545,
-      "fair_p_pct": 35.8,
-      "adj_p_pct": 34.8,
-      "ev_adj_pct": 58.05,
-      "stake_usd": 2.24,
-      "shares": 10.2,
-      "depth_2c_usd": 130.8,
-      "spread": 0.01,
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 41.1,
+      "adj_p_pct": 40.1,
+      "ev_adj_pct": 74.4,
+      "stake_usd": 2.25,
+      "shares": 9.8,
+      "depth_2c_usd": 181.7,
+      "spread": 0.02,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
       "adverse_flag": 0
