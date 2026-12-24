@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24 14:35 UTC",
+  "generated_at_utc": "2026-12-24 14:53 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -17,13 +17,6 @@
     "today_orders": 3
   },
   "football_modeled": [
-    {
-      "event": "Newcastle United FC vs. Manchester City FC",
-      "tag": "soccer",
-      "lh": 1.28,
-      "la": 1.94,
-      "n_anchors": 15
-    },
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
@@ -48,8 +41,8 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.67,
-      "la": 1.66,
+      "lh": 1.66,
+      "la": 1.67,
       "n_anchors": 8
     },
     {
@@ -81,13 +74,6 @@
       "n_anchors": 9
     },
     {
-      "event": "El Ittihad SC El Iskandary vs. ZED FC",
-      "tag": "soccer",
-      "lh": 0.95,
-      "la": 1.04,
-      "n_anchors": 7
-    },
-    {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
       "lh": 1.55,
@@ -104,8 +90,8 @@
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.53,
-      "la": 1.37,
+      "lh": 1.52,
+      "la": 1.39,
       "n_anchors": 7
     },
     {
@@ -127,6 +113,20 @@
       "tag": "soccer",
       "lh": 1.2,
       "la": 2.17,
+      "n_anchors": 6
+    },
+    {
+      "event": "Newcastle United FC vs. Manchester City FC",
+      "tag": "soccer",
+      "lh": 1.3,
+      "la": 1.98,
+      "n_anchors": 6
+    },
+    {
+      "event": "Manchester United FC vs. Nottingham Forest FC",
+      "tag": "soccer",
+      "lh": 1.73,
+      "la": 1.27,
       "n_anchors": 6
     }
   ],
@@ -177,35 +177,35 @@
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
       "lh": 3.63,
-      "la": 2.62,
-      "n_anchors": 11
+      "la": 2.61,
+      "n_anchors": 10
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.38,
-      "la": 2.77,
+      "lh": 3.41,
+      "la": 2.8,
       "n_anchors": 11
     },
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 3.08,
-      "la": 3.25,
-      "n_anchors": 11
+      "lh": 3.09,
+      "la": 3.26,
+      "n_anchors": 10
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.15,
-      "la": 2.96,
+      "lh": 3.16,
+      "la": 2.97,
       "n_anchors": 10
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.06,
-      "la": 3.52,
+      "lh": 3.05,
+      "la": 3.53,
       "n_anchors": 11
     },
     {
@@ -213,7 +213,7 @@
       "tag": "nhl",
       "lh": 3.58,
       "la": 2.69,
-      "n_anchors": 9
+      "n_anchors": 10
     }
   ],
   "nhl_approved_maker": [
@@ -226,12 +226,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 30.2,
-      "adj_p_pct": 29.2,
-      "ev_adj_pct": 16.88,
-      "stake_usd": 1.25,
-      "shares": 5.0,
-      "depth_2c_usd": 592.0,
+      "fair_p_pct": 30.5,
+      "adj_p_pct": 29.5,
+      "ev_adj_pct": 17.97,
+      "stake_usd": 1.35,
+      "shares": 5.4,
+      "depth_2c_usd": 393.3,
       "spread": 0.03
     },
     {
@@ -243,12 +243,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 27.2,
-      "adj_p_pct": 26.2,
-      "ev_adj_pct": 14.02,
+      "fair_p_pct": 27.4,
+      "adj_p_pct": 26.4,
+      "ev_adj_pct": 14.73,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 366.5,
+      "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 28.5,
+      "adj_p_pct": 27.5,
+      "ev_adj_pct": 14.62,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 244.8,
       "spread": 0.03
     },
     {
@@ -262,44 +279,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.3,
       "adj_p_pct": 28.3,
-      "ev_adj_pct": 13.37,
+      "ev_adj_pct": 13.23,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 473.0,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Winnipeg Jets vs. Minnesota Wild",
-      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.25,
-      "eff_odd": 4.0,
-      "fair_p_pct": 29.2,
-      "adj_p_pct": 28.2,
-      "ev_adj_pct": 12.81,
-      "stake_usd": 1.25,
-      "shares": 5.0,
-      "depth_2c_usd": 578.3,
-      "spread": 0.03
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.24,
-      "eff_odd": 4.167,
-      "fair_p_pct": 27.8,
-      "adj_p_pct": 26.8,
-      "ev_adj_pct": 11.53,
-      "stake_usd": 1.2,
-      "shares": 5.0,
-      "depth_2c_usd": 175.8,
       "spread": 0.02
     },
     {
@@ -311,9 +294,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.3,
       "eff_odd": 3.333,
-      "fair_p_pct": 33.9,
-      "adj_p_pct": 32.9,
-      "ev_adj_pct": 9.57,
+      "fair_p_pct": 33.8,
+      "adj_p_pct": 32.8,
+      "ev_adj_pct": 9.31,
       "stake_usd": 1.5,
       "shares": 5.0,
       "depth_2c_usd": 511.4,
@@ -323,18 +306,18 @@
       "date_utc": "2026-12-24",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 5.5",
+      "event": "Winnipeg Jets vs. Minnesota Wild",
+      "pick": "Winnipeg Jets vs. Minnesota Wild: O/U 7.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.54,
-      "eff_odd": 1.852,
-      "fair_p_pct": 57.9,
-      "adj_p_pct": 56.9,
-      "ev_adj_pct": 5.36,
-      "stake_usd": 2.7,
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 28.9,
+      "adj_p_pct": 27.9,
+      "ev_adj_pct": 7.37,
+      "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 3059.3,
-      "spread": 0.01
+      "depth_2c_usd": 578.3,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
@@ -345,12 +328,46 @@
       "mode": "MAKER_0%",
       "exec_price": 0.57,
       "eff_odd": 1.754,
-      "fair_p_pct": 60.5,
-      "adj_p_pct": 59.5,
-      "ev_adj_pct": 4.46,
+      "fair_p_pct": 60.8,
+      "adj_p_pct": 59.8,
+      "ev_adj_pct": 4.95,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 3706.2,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.55,
+      "eff_odd": 1.818,
+      "fair_p_pct": 58.7,
+      "adj_p_pct": 57.7,
+      "ev_adj_pct": 4.93,
+      "stake_usd": 2.75,
+      "shares": 5.0,
+      "depth_2c_usd": 3262.1,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-24",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.54,
+      "eff_odd": 1.852,
+      "fair_p_pct": 57.5,
+      "adj_p_pct": 56.5,
+      "ev_adj_pct": 4.58,
+      "stake_usd": 2.7,
+      "shares": 5.0,
+      "depth_2c_usd": 3677.5,
       "spread": 0.02
     },
     {
@@ -362,30 +379,13 @@
       "mode": "MAKER_0%",
       "exec_price": 0.56,
       "eff_odd": 1.786,
-      "fair_p_pct": 59.5,
-      "adj_p_pct": 58.5,
-      "ev_adj_pct": 4.39,
+      "fair_p_pct": 59.2,
+      "adj_p_pct": 58.2,
+      "ev_adj_pct": 3.84,
       "stake_usd": 2.8,
       "shares": 5.0,
-      "depth_2c_usd": 3435.5,
+      "depth_2c_usd": 3046.0,
       "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-24",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.54,
-      "eff_odd": 1.852,
-      "fair_p_pct": 57.3,
-      "adj_p_pct": 56.3,
-      "ev_adj_pct": 4.24,
-      "stake_usd": 2.7,
-      "shares": 5.0,
-      "depth_2c_usd": 3677.5,
-      "spread": 0.02
     },
     {
       "date_utc": "2026-12-24",
@@ -396,12 +396,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.61,
       "eff_odd": 1.639,
-      "fair_p_pct": 64.2,
-      "adj_p_pct": 63.2,
-      "ev_adj_pct": 3.64,
+      "fair_p_pct": 64.1,
+      "adj_p_pct": 63.1,
+      "ev_adj_pct": 3.52,
       "stake_usd": 3.05,
       "shares": 5.0,
-      "depth_2c_usd": 1166.3,
+      "depth_2c_usd": 1101.3,
       "spread": 0.03
     }
   ],
@@ -415,9 +415,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 37.9,
-      "adj_p_pct": 36.9,
-      "ev_adj_pct": 67.72,
+      "fair_p_pct": 37.7,
+      "adj_p_pct": 36.7,
+      "ev_adj_pct": 66.93,
       "stake_usd": 2.24,
       "shares": 10.2,
       "depth_2c_usd": 133.1,
