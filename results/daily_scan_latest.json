@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23 23:52 UTC",
+  "generated_at_utc": "2026-12-24 00:09 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -13,8 +13,8 @@
     "fill_rate_pct": 77.8,
     "roi_pct": -100.0,
     "paused": false,
-    "today_exposure": 4.9,
-    "today_orders": 3
+    "today_exposure": 0.0,
+    "today_orders": 0
   },
   "football_modeled": [
     {
@@ -27,16 +27,16 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.0,
+      "lh": 3.01,
       "la": 0.77,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.41,
-      "la": 1.4,
-      "n_anchors": 9
+      "lh": 1.42,
+      "la": 1.39,
+      "n_anchors": 10
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
@@ -56,7 +56,7 @@
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
       "lh": 1.6,
-      "la": 1.62,
+      "la": 1.61,
       "n_anchors": 7
     },
     {
@@ -106,66 +106,5 @@
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
-  "nba_betbr_watchlist": [
-    {
-      "player": "Paolo Banchero",
-      "match": "CHA @ ORL",
-      "lean": "Under 8.5",
-      "avg_l10": 8.7,
-      "proj_v2": 6.8,
-      "adj_p_pct": 69.9,
-      "min_odd_ev4": 1.49,
-      "stake_usd": 1.79
-    },
-    {
-      "player": "Anthony Davis",
-      "match": "CLE @ WSH",
-      "lean": "Under 12.5",
-      "avg_l10": 12.8,
-      "proj_v2": 11.0,
-      "adj_p_pct": 64.4,
-      "min_odd_ev4": 1.61,
-      "stake_usd": 1.79
-    },
-    {
-      "player": "Aday Mara",
-      "match": "OKC @ NO",
-      "lean": "Under 9.5",
-      "avg_l10": 9.6,
-      "proj_v2": 7.8,
-      "adj_p_pct": 68.0,
-      "min_odd_ev4": 1.53,
-      "stake_usd": 1.79
-    },
-    {
-      "player": "Wendell Carter Jr.",
-      "match": "CHA @ ORL",
-      "lean": "Under 9.5",
-      "avg_l10": 9.2,
-      "proj_v2": 7.4,
-      "adj_p_pct": 71.7,
-      "min_odd_ev4": 1.45,
-      "stake_usd": 1.79
-    },
-    {
-      "player": "Joel Embiid",
-      "match": "HOU @ PHI",
-      "lean": "Under 8.5",
-      "avg_l10": 8.8,
-      "proj_v2": 7.3,
-      "adj_p_pct": 65.0,
-      "min_odd_ev4": 1.6,
-      "stake_usd": 1.79
-    },
-    {
-      "player": "Kel'el Ware",
-      "match": "MIN @ MIL",
-      "lean": "Under 9.5",
-      "avg_l10": 9.7,
-      "proj_v2": 8.2,
-      "adj_p_pct": 65.0,
-      "min_odd_ev4": 1.6,
-      "stake_usd": 1.79
-    }
-  ]
+  "nba_betbr_watchlist": []
 }
