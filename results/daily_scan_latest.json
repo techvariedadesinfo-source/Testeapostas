@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25 03:19 UTC",
+  "generated_at_utc": "2026-12-25 03:36 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -72,34 +72,6 @@
       "lh": 2.07,
       "la": 1.04,
       "n_anchors": 6
-    },
-    {
-      "event": "Coventry City FC vs. Chelsea FC",
-      "tag": "soccer",
-      "lh": 1.2,
-      "la": 2.17,
-      "n_anchors": 6
-    },
-    {
-      "event": "Newcastle United FC vs. Manchester City FC",
-      "tag": "soccer",
-      "lh": 1.31,
-      "la": 1.98,
-      "n_anchors": 6
-    },
-    {
-      "event": "Hull City AFC vs. Liverpool FC",
-      "tag": "soccer",
-      "lh": 0.97,
-      "la": 2.1,
-      "n_anchors": 6
-    },
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "soccer",
-      "lh": 0.89,
-      "la": 2.33,
-      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -169,8 +141,8 @@
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 3.08,
-      "la": 3.23,
+      "lh": 3.07,
+      "la": 3.24,
       "n_anchors": 11
     },
     {
@@ -178,6 +150,13 @@
       "tag": "nhl",
       "lh": 3.33,
       "la": 3.05,
+      "n_anchors": 11
+    },
+    {
+      "event": "Vancouver Canucks vs. Calgary Flames",
+      "tag": "nhl",
+      "lh": 3.65,
+      "la": 2.85,
       "n_anchors": 11
     },
     {
@@ -207,7 +186,7 @@
       "eff_odd": 3.846,
       "fair_p_pct": 31.0,
       "adj_p_pct": 30.0,
-      "ev_adj_pct": 15.54,
+      "ev_adj_pct": 15.51,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 432.2,
@@ -256,9 +235,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.5,
-      "adj_p_pct": 28.5,
-      "ev_adj_pct": 14.2,
+      "fair_p_pct": 29.6,
+      "adj_p_pct": 28.6,
+      "ev_adj_pct": 14.3,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 609.5,
@@ -273,13 +252,30 @@
       "mode": "MAKER_0%",
       "exec_price": 0.23,
       "eff_odd": 4.348,
-      "fair_p_pct": 26.9,
-      "adj_p_pct": 25.9,
-      "ev_adj_pct": 12.66,
+      "fair_p_pct": 27.1,
+      "adj_p_pct": 26.1,
+      "ev_adj_pct": 13.4,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 866.6,
       "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Vancouver Canucks vs. Calgary Flames",
+      "pick": "Vancouver Canucks vs. Calgary Flames: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.28,
+      "eff_odd": 3.571,
+      "fair_p_pct": 32.7,
+      "adj_p_pct": 31.7,
+      "ev_adj_pct": 13.38,
+      "stake_usd": 1.4,
+      "shares": 5.0,
+      "depth_2c_usd": 733.7,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-25",
@@ -292,7 +288,7 @@
       "eff_odd": 3.846,
       "fair_p_pct": 30.0,
       "adj_p_pct": 29.0,
-      "ev_adj_pct": 11.46,
+      "ev_adj_pct": 11.49,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 441.3,
@@ -309,7 +305,7 @@
       "eff_odd": 3.448,
       "fair_p_pct": 33.3,
       "adj_p_pct": 32.3,
-      "ev_adj_pct": 11.33,
+      "ev_adj_pct": 11.34,
       "stake_usd": 1.45,
       "shares": 5.0,
       "depth_2c_usd": 534.3,
@@ -326,7 +322,7 @@
       "eff_odd": 1.754,
       "fair_p_pct": 61.4,
       "adj_p_pct": 60.4,
-      "ev_adj_pct": 5.95,
+      "ev_adj_pct": 5.94,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 4603.9,
@@ -360,7 +356,7 @@
       "eff_odd": 1.754,
       "fair_p_pct": 60.3,
       "adj_p_pct": 59.3,
-      "ev_adj_pct": 4.01,
+      "ev_adj_pct": 4.02,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 5059.3,
@@ -375,12 +371,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.54,
       "eff_odd": 1.852,
-      "fair_p_pct": 56.9,
-      "adj_p_pct": 55.9,
-      "ev_adj_pct": 3.59,
+      "fair_p_pct": 57.1,
+      "adj_p_pct": 56.1,
+      "ev_adj_pct": 3.94,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 5301.3,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Vancouver Canucks vs. Calgary Flames",
+      "pick": "Vancouver Canucks vs. Calgary Flames: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.6,
+      "eff_odd": 1.667,
+      "fair_p_pct": 63.1,
+      "adj_p_pct": 62.1,
+      "ev_adj_pct": 3.53,
+      "stake_usd": 3.0,
+      "shares": 5.0,
+      "depth_2c_usd": 5503.6,
       "spread": 0.02
     },
     {
@@ -409,9 +422,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.57,
       "eff_odd": 1.754,
-      "fair_p_pct": 59.8,
-      "adj_p_pct": 58.8,
-      "ev_adj_pct": 3.21,
+      "fair_p_pct": 59.9,
+      "adj_p_pct": 58.9,
+      "ev_adj_pct": 3.26,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 5388.1,
