@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25 11:24 UTC",
+  "generated_at_utc": "2026-12-25 11:41 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -20,8 +20,8 @@
     {
       "event": "Al Jazira (UAE) vs. Al Dhafra SSC",
       "tag": "soccer",
-      "lh": 2.95,
-      "la": 0.66,
+      "lh": 2.97,
+      "la": 0.68,
       "n_anchors": 11
     },
     {
@@ -46,11 +46,18 @@
       "n_anchors": 11
     },
     {
+      "event": "Heart of Midlothian FC vs. Hibernian FC",
+      "tag": "scottish-premiership",
+      "lh": 2.08,
+      "la": 1.03,
+      "n_anchors": 9
+    },
+    {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
       "lh": 0.85,
-      "la": 2.61,
-      "n_anchors": 12
+      "la": 2.6,
+      "n_anchors": 9
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
@@ -60,17 +67,10 @@
       "n_anchors": 7
     },
     {
-      "event": "Heart of Midlothian FC vs. Hibernian FC",
-      "tag": "scottish-premiership",
-      "lh": 2.06,
-      "la": 1.05,
-      "n_anchors": 6
-    },
-    {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.57,
-      "la": 1.61,
+      "lh": 1.56,
+      "la": 1.62,
       "n_anchors": 8
     },
     {
@@ -93,13 +93,33 @@
       "eff_odd": 4.545,
       "fair_p_pct": 23.8,
       "adj_p_pct": 22.8,
-      "ev_adj_pct": 3.73,
+      "ev_adj_pct": 3.72,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 144.4,
       "spread": 0.03,
       "market_id": "7995870",
       "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "Football (soccer)",
+      "event": "Al Jazira (UAE) vs. Al Dhafra SSC",
+      "pick": "Spread: Al Jazira (UAE) (-3.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 24.8,
+      "adj_p_pct": 23.8,
+      "ev_adj_pct": 3.48,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 238.9,
+      "spread": 0.01,
+      "market_id": "7907177",
+      "token_id": "826950923707147027309118710046119348799315027551265445958913161697779777536",
       "adverse_flag": 0
     }
   ],
@@ -169,7 +189,7 @@
       "ev_adj_pct": 17.83,
       "stake_usd": 1.2,
       "shares": 5.2,
-      "depth_2c_usd": 357.9,
+      "depth_2c_usd": 354.5,
       "spread": 0.03
     },
     {
@@ -266,9 +286,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.31,
       "eff_odd": 3.226,
-      "fair_p_pct": 34.6,
-      "adj_p_pct": 33.6,
-      "ev_adj_pct": 8.33,
+      "fair_p_pct": 34.5,
+      "adj_p_pct": 33.5,
+      "ev_adj_pct": 8.07,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 1682.2,
@@ -322,7 +342,7 @@
       "ev_adj_pct": 3.01,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 5634.5,
+      "depth_2c_usd": 5642.5,
       "spread": 0.01
     }
   ],
