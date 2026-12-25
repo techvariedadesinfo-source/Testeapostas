@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25 13:42 UTC",
+  "generated_at_utc": "2026-12-25 13:59 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -21,8 +21,15 @@
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "soccer",
       "lh": 1.54,
-      "la": 1.19,
+      "la": 1.18,
       "n_anchors": 14
+    },
+    {
+      "event": "Rayo Vallecano de Madrid vs. Club Atlético de Madrid",
+      "tag": "la-liga",
+      "lh": 1.67,
+      "la": 1.22,
+      "n_anchors": 6
     },
     {
       "event": "FC Porto vs. CD Nacional",
@@ -108,6 +115,26 @@
       "market_id": "7995870",
       "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
       "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "Football (la-liga)",
+      "event": "Rayo Vallecano de Madrid vs. Club Atlético de Madrid",
+      "pick": "Will Rayo Vallecano de Madrid vs. Club Atlético de Madrid end in a draw?",
+      "mode": "MAKER_0%",
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 25.9,
+      "adj_p_pct": 24.9,
+      "ev_adj_pct": 3.78,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 1111.2,
+      "spread": 0.02,
+      "market_id": "8034636",
+      "token_id": "1216865871593103675426774088769977941934916585698119213950387602261129822464",
+      "adverse_flag": 0
     }
   ],
   "nhl_modeled": [
@@ -128,8 +155,8 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.59,
-      "la": 2.69,
+      "lh": 3.57,
+      "la": 2.68,
       "n_anchors": 10
     },
     {
@@ -142,7 +169,7 @@
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.88,
+      "lh": 2.87,
       "la": 3.58,
       "n_anchors": 11
     },
@@ -150,7 +177,7 @@
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
       "lh": 4.19,
-      "la": 2.39,
+      "la": 2.4,
       "n_anchors": 11
     },
     {
@@ -185,9 +212,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.5,
-      "adj_p_pct": 28.5,
-      "ev_adj_pct": 14.17,
+      "fair_p_pct": 29.1,
+      "adj_p_pct": 28.1,
+      "ev_adj_pct": 12.52,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 714.7,
@@ -221,10 +248,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.0,
       "adj_p_pct": 28.0,
-      "ev_adj_pct": 12.15,
+      "ev_adj_pct": 12.16,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 431.8,
+      "depth_2c_usd": 423.7,
       "spread": 0.01
     },
     {
@@ -272,7 +299,7 @@
       "eff_odd": 3.448,
       "fair_p_pct": 33.3,
       "adj_p_pct": 32.3,
-      "ev_adj_pct": 11.34,
+      "ev_adj_pct": 11.35,
       "stake_usd": 1.45,
       "shares": 5.0,
       "depth_2c_usd": 618.0,
@@ -287,12 +314,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.28,
       "eff_odd": 3.571,
-      "fair_p_pct": 32.1,
-      "adj_p_pct": 31.1,
-      "ev_adj_pct": 11.16,
+      "fair_p_pct": 32.0,
+      "adj_p_pct": 31.0,
+      "ev_adj_pct": 10.83,
       "stake_usd": 1.4,
       "shares": 5.0,
-      "depth_2c_usd": 765.1,
+      "depth_2c_usd": 569.2,
       "spread": 0.02
     },
     {
@@ -321,12 +348,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.31,
       "eff_odd": 3.226,
-      "fair_p_pct": 33.9,
-      "adj_p_pct": 32.9,
-      "ev_adj_pct": 6.19,
+      "fair_p_pct": 34.0,
+      "adj_p_pct": 33.0,
+      "ev_adj_pct": 6.46,
       "stake_usd": 1.55,
       "shares": 5.0,
-      "depth_2c_usd": 971.1,
+      "depth_2c_usd": 975.1,
       "spread": 0.01
     },
     {
@@ -361,23 +388,6 @@
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 4614.8,
-      "spread": 0.01
-    },
-    {
-      "date_utc": "2026-12-25",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
-      "pick": "Toronto Maple Leafs vs. Montreal Canadiens: O/U 5.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.57,
-      "eff_odd": 1.754,
-      "fair_p_pct": 59.8,
-      "adj_p_pct": 58.8,
-      "ev_adj_pct": 3.2,
-      "stake_usd": 2.85,
-      "shares": 5.0,
-      "depth_2c_usd": 5703.0,
       "spread": 0.01
     },
     {
