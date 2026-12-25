@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-25 15:09 UTC",
+  "generated_at_utc": "2026-12-25 15:27 UTC",
   "bankroll_state": {
-    "bankroll": 89.7,
+    "bankroll": 88.6,
     "peak": 96.0,
-    "dd_pct": 6.56,
-    "max_dd_pct": 6.56,
-    "n_settled": 4,
-    "n_pending": 7,
-    "n_open": 1,
+    "dd_pct": 7.71,
+    "max_dd_pct": 7.71,
+    "n_settled": 5,
+    "n_pending": 6,
+    "n_open": 2,
     "n_expired": 2,
     "n_adverse": 0,
     "fill_rate_pct": 84.6,
     "roi_pct": -100.0,
     "paused": false,
-    "today_exposure": 2.3,
-    "today_orders": 2
+    "today_exposure": 3.7,
+    "today_orders": 3
   },
   "football_modeled": [
     {
@@ -27,8 +27,8 @@
     {
       "event": "Shabab Al Ahli Dubai vs. Al Wahda FC (UAE)",
       "tag": "soccer",
-      "lh": 1.94,
-      "la": 1.31,
+      "lh": 1.95,
+      "la": 1.33,
       "n_anchors": 12
     },
     {
@@ -70,15 +70,22 @@
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.42,
-      "la": 1.39,
+      "la": 1.38,
       "n_anchors": 10
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.04,
+      "lh": 3.01,
       "la": 0.79,
       "n_anchors": 12
+    },
+    {
+      "event": "Kawkab AC vs. Fath Union Sport",
+      "tag": "soccer",
+      "lh": 1.12,
+      "la": 1.04,
+      "n_anchors": 7
     },
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
@@ -107,6 +114,13 @@
       "lh": 1.56,
       "la": 1.62,
       "n_anchors": 8
+    },
+    {
+      "event": "Fulham FC vs. Brighton & Hove Albion FC",
+      "tag": "soccer",
+      "lh": 1.07,
+      "la": 1.72,
+      "n_anchors": 6
     }
   ],
   "football_approved_maker": [
@@ -124,10 +138,30 @@
       "ev_adj_pct": 5.6,
       "stake_usd": 1.2,
       "shares": 5.0,
-      "depth_2c_usd": 1111.2,
+      "depth_2c_usd": 1090.9,
       "spread": 0.02,
       "market_id": "8034636",
       "token_id": "1216865871593103675426774088769977941934916585698119213950387602261129822464",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-3.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.22,
+      "eff_odd": 4.545,
+      "fair_p_pct": 24.0,
+      "adj_p_pct": 23.0,
+      "ev_adj_pct": 4.42,
+      "stake_usd": 1.1,
+      "shares": 5.0,
+      "depth_2c_usd": 144.4,
+      "spread": 0.03,
+      "market_id": "7995870",
+      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
       "adverse_flag": 0
     },
     {
@@ -139,55 +173,15 @@
       "mode": "MAKER_0%",
       "exec_price": 0.28,
       "eff_odd": 3.571,
-      "fair_p_pct": 30.1,
-      "adj_p_pct": 29.1,
-      "ev_adj_pct": 3.8,
+      "fair_p_pct": 29.9,
+      "adj_p_pct": 28.9,
+      "ev_adj_pct": 3.28,
       "stake_usd": 1.4,
       "shares": 5.0,
-      "depth_2c_usd": 2154.6,
+      "depth_2c_usd": 1827.2,
       "spread": 0.01,
       "market_id": "7907136",
       "token_id": "897682079901101294723779434937587977365294754592261564211733938461606936576",
-      "adverse_flag": 0
-    },
-    {
-      "date_utc": "2026-12-25",
-      "venue": "Polymarket",
-      "sport": "Football (scottish-premiership)",
-      "event": "Celtic FC vs. Motherwell FC",
-      "pick": "Spread: Celtic FC (-2.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.4,
-      "eff_odd": 2.5,
-      "fair_p_pct": 42.5,
-      "adj_p_pct": 41.5,
-      "ev_adj_pct": 3.72,
-      "stake_usd": 2.0,
-      "shares": 5.0,
-      "depth_2c_usd": 908.9,
-      "spread": 0.03,
-      "market_id": "7995868",
-      "token_id": "741427579023161819489783391415719246367682525885372180841559057516164284416",
-      "adverse_flag": 0
-    },
-    {
-      "date_utc": "2026-12-25",
-      "venue": "Polymarket",
-      "sport": "Football (soccer)",
-      "event": "Shabab Al Ahli Dubai vs. Al Wahda FC (UAE)",
-      "pick": "Will Shabab Al Ahli Dubai vs. Al Wahda FC (UAE) end in a draw?",
-      "mode": "MAKER_0%",
-      "exec_price": 0.22,
-      "eff_odd": 4.545,
-      "fair_p_pct": 23.7,
-      "adj_p_pct": 22.7,
-      "ev_adj_pct": 3.01,
-      "stake_usd": 1.1,
-      "shares": 5.0,
-      "depth_2c_usd": 1467.4,
-      "spread": 0.01,
-      "market_id": "7906813",
-      "token_id": "1192210695443044869523823088251093591114987035205849499619692271057227481344",
       "adverse_flag": 0
     }
   ],
@@ -237,19 +231,36 @@
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.62,
-      "la": 2.68,
+      "lh": 3.63,
+      "la": 2.69,
       "n_anchors": 11
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.11,
-      "la": 2.97,
+      "lh": 3.13,
+      "la": 2.99,
       "n_anchors": 11
     }
   ],
   "nhl_approved_maker": [
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.23,
+      "eff_odd": 4.348,
+      "fair_p_pct": 27.1,
+      "adj_p_pct": 26.1,
+      "ev_adj_pct": 13.61,
+      "stake_usd": 1.15,
+      "shares": 5.0,
+      "depth_2c_usd": 500.3,
+      "spread": 0.02
+    },
     {
       "date_utc": "2026-12-25",
       "venue": "Polymarket",
@@ -276,12 +287,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.2,
-      "adj_p_pct": 28.2,
-      "ev_adj_pct": 12.67,
+      "fair_p_pct": 29.1,
+      "adj_p_pct": 28.1,
+      "ev_adj_pct": 12.6,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 658.6,
+      "spread": 0.02
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Columbus Blue Jackets vs. Washington Capitals",
+      "pick": "Columbus Blue Jackets vs. Washington Capitals: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.26,
+      "eff_odd": 3.846,
+      "fair_p_pct": 30.2,
+      "adj_p_pct": 29.2,
+      "ev_adj_pct": 12.31,
+      "stake_usd": 1.3,
+      "shares": 5.0,
+      "depth_2c_usd": 540.0,
       "spread": 0.02
     },
     {
@@ -305,40 +333,6 @@
       "date_utc": "2026-12-25",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.23,
-      "eff_odd": 4.348,
-      "fair_p_pct": 26.6,
-      "adj_p_pct": 25.6,
-      "ev_adj_pct": 11.38,
-      "stake_usd": 1.15,
-      "shares": 5.0,
-      "depth_2c_usd": 500.3,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-25",
-      "venue": "Polymarket",
-      "sport": "NHL",
-      "event": "Columbus Blue Jackets vs. Washington Capitals",
-      "pick": "Columbus Blue Jackets vs. Washington Capitals: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.26,
-      "eff_odd": 3.846,
-      "fair_p_pct": 29.9,
-      "adj_p_pct": 28.9,
-      "ev_adj_pct": 11.16,
-      "stake_usd": 1.3,
-      "shares": 5.0,
-      "depth_2c_usd": 511.2,
-      "spread": 0.02
-    },
-    {
-      "date_utc": "2026-12-25",
-      "venue": "Polymarket",
-      "sport": "NHL",
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "pick": "Vegas Golden Knights vs. San Jose Sharks: O/U 7.5",
       "mode": "MAKER_0%",
@@ -346,10 +340,10 @@
       "eff_odd": 3.571,
       "fair_p_pct": 32.0,
       "adj_p_pct": 31.0,
-      "ev_adj_pct": 10.82,
+      "ev_adj_pct": 10.86,
       "stake_usd": 1.4,
       "shares": 5.0,
-      "depth_2c_usd": 765.0,
+      "depth_2c_usd": 804.5,
       "spread": 0.01
     },
     {
@@ -363,7 +357,7 @@
       "eff_odd": 3.846,
       "fair_p_pct": 29.7,
       "adj_p_pct": 28.7,
-      "ev_adj_pct": 10.37,
+      "ev_adj_pct": 10.32,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 409.9,
@@ -395,29 +389,29 @@
       "mode": "MAKER_0%",
       "exec_price": 0.57,
       "eff_odd": 1.754,
-      "fair_p_pct": 60.2,
-      "adj_p_pct": 59.2,
-      "ev_adj_pct": 3.87,
+      "fair_p_pct": 60.5,
+      "adj_p_pct": 59.5,
+      "ev_adj_pct": 4.42,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 6092.4,
+      "depth_2c_usd": 5792.4,
       "spread": 0.01
     },
     {
       "date_utc": "2026-12-25",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "New York Islanders vs. Boston Bruins",
-      "pick": "New York Islanders vs. Boston Bruins: O/U 5.5",
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "pick": "Tampa Bay Lightning vs. Florida Panthers: O/U 5.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.57,
-      "eff_odd": 1.754,
-      "fair_p_pct": 60.0,
-      "adj_p_pct": 59.0,
-      "ev_adj_pct": 3.49,
-      "stake_usd": 2.85,
+      "exec_price": 0.54,
+      "eff_odd": 1.852,
+      "fair_p_pct": 57.2,
+      "adj_p_pct": 56.2,
+      "ev_adj_pct": 4.04,
+      "stake_usd": 2.7,
       "shares": 5.0,
-      "depth_2c_usd": 4914.8,
+      "depth_2c_usd": 5524.4,
       "spread": 0.01
     },
     {
@@ -435,6 +429,23 @@
       "stake_usd": 2.75,
       "shares": 5.0,
       "depth_2c_usd": 5241.5,
+      "spread": 0.01
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "New York Islanders vs. Boston Bruins",
+      "pick": "New York Islanders vs. Boston Bruins: O/U 5.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.57,
+      "eff_odd": 1.754,
+      "fair_p_pct": 60.0,
+      "adj_p_pct": 59.0,
+      "ev_adj_pct": 3.46,
+      "stake_usd": 2.85,
+      "shares": 5.0,
+      "depth_2c_usd": 4914.8,
       "spread": 0.01
     },
     {
@@ -465,7 +476,7 @@
       "proj_v2": 9.2,
       "adj_p_pct": 70.4,
       "min_odd_ev4": 1.48,
-      "stake_usd": 1.79
+      "stake_usd": 1.77
     },
     {
       "player": "Walker Kessler",
@@ -475,7 +486,7 @@
       "proj_v2": 10.2,
       "adj_p_pct": 63.4,
       "min_odd_ev4": 1.64,
-      "stake_usd": 1.79
+      "stake_usd": 1.77
     },
     {
       "player": "Bam Adebayo",
@@ -485,7 +496,7 @@
       "proj_v2": 7.4,
       "adj_p_pct": 64.5,
       "min_odd_ev4": 1.61,
-      "stake_usd": 1.79
+      "stake_usd": 1.77
     },
     {
       "player": "Jayson Tatum",
@@ -495,7 +506,7 @@
       "proj_v2": 7.4,
       "adj_p_pct": 64.2,
       "min_odd_ev4": 1.62,
-      "stake_usd": 1.79
+      "stake_usd": 1.77
     },
     {
       "player": "Joel Embiid",
@@ -505,7 +516,7 @@
       "proj_v2": 7.6,
       "adj_p_pct": 62.9,
       "min_odd_ev4": 1.65,
-      "stake_usd": 1.79
+      "stake_usd": 1.77
     },
     {
       "player": "Jaden McDaniels",
@@ -515,7 +526,7 @@
       "proj_v2": 6.3,
       "adj_p_pct": 66.5,
       "min_odd_ev4": 1.56,
-      "stake_usd": 1.79
+      "stake_usd": 1.77
     }
   ]
 }
