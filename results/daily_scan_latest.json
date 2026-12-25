@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25 05:20 UTC",
+  "generated_at_utc": "2026-12-25 05:37 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -60,6 +60,13 @@
       "n_anchors": 6
     },
     {
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.52,
+      "la": 1.37,
+      "n_anchors": 7
+    },
+    {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
       "lh": 2.07,
@@ -79,10 +86,10 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.6,
       "adj_p_pct": 23.6,
-      "ev_adj_pct": 7.23,
+      "ev_adj_pct": 7.22,
       "stake_usd": 1.1,
       "shares": 5.0,
-      "depth_2c_usd": 151.2,
+      "depth_2c_usd": 169.2,
       "spread": 0.01,
       "market_id": "7969662",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715200",
@@ -99,7 +106,7 @@
       "eff_odd": 1.613,
       "fair_p_pct": 66.2,
       "adj_p_pct": 65.2,
-      "ev_adj_pct": 5.08,
+      "ev_adj_pct": 5.09,
       "stake_usd": 3.1,
       "shares": 5.0,
       "depth_2c_usd": 272.4,
@@ -119,7 +126,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.0,
       "adj_p_pct": 23.0,
-      "ev_adj_pct": 4.61,
+      "ev_adj_pct": 4.57,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 112.0,
@@ -202,7 +209,7 @@
       "ev_adj_pct": 19.98,
       "stake_usd": 1.33,
       "shares": 5.8,
-      "depth_2c_usd": 320.6,
+      "depth_2c_usd": 319.9,
       "spread": 0.03
     },
     {
@@ -216,7 +223,7 @@
       "eff_odd": 3.846,
       "fair_p_pct": 30.9,
       "adj_p_pct": 29.9,
-      "ev_adj_pct": 15.12,
+      "ev_adj_pct": 15.15,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 449.3,
@@ -301,10 +308,10 @@
       "eff_odd": 3.846,
       "fair_p_pct": 29.9,
       "adj_p_pct": 28.9,
-      "ev_adj_pct": 11.12,
+      "ev_adj_pct": 11.04,
       "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 445.0,
+      "depth_2c_usd": 558.1,
       "spread": 0.02
     },
     {
@@ -318,7 +325,7 @@
       "eff_odd": 3.226,
       "fair_p_pct": 34.7,
       "adj_p_pct": 33.7,
-      "ev_adj_pct": 8.57,
+      "ev_adj_pct": 8.58,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 1223.3,
@@ -335,10 +342,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 61.3,
       "adj_p_pct": 60.3,
-      "ev_adj_pct": 5.75,
+      "ev_adj_pct": 5.77,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 4322.9,
+      "depth_2c_usd": 4337.9,
       "spread": 0.02
     },
     {
@@ -355,7 +362,7 @@
       "ev_adj_pct": 5.1,
       "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 4929.8,
+      "depth_2c_usd": 4944.3,
       "spread": 0.02
     },
     {
@@ -369,10 +376,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 60.2,
       "adj_p_pct": 59.2,
-      "ev_adj_pct": 3.85,
+      "ev_adj_pct": 3.81,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 5057.3,
+      "depth_2c_usd": 5072.0,
       "spread": 0.02
     },
     {
@@ -389,7 +396,7 @@
       "ev_adj_pct": 3.53,
       "stake_usd": 3.0,
       "shares": 5.0,
-      "depth_2c_usd": 5569.0,
+      "depth_2c_usd": 5584.5,
       "spread": 0.02
     },
     {
@@ -403,10 +410,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 59.9,
       "adj_p_pct": 58.9,
-      "ev_adj_pct": 3.39,
+      "ev_adj_pct": 3.38,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 5599.7,
+      "depth_2c_usd": 5614.5,
       "spread": 0.02
     }
   ],
@@ -422,10 +429,10 @@
       "eff_odd": 4.545,
       "fair_p_pct": 36.3,
       "adj_p_pct": 35.3,
-      "ev_adj_pct": 60.35,
+      "ev_adj_pct": 60.27,
       "stake_usd": 2.24,
       "shares": 10.2,
-      "depth_2c_usd": 805.1,
+      "depth_2c_usd": 823.1,
       "spread": 0.01,
       "market_id": "7969663",
       "token_id": "1038323199792090453802254072123001715086527943439351347841336301028789715456",
