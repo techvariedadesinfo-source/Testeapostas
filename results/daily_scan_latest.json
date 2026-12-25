@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25 01:36 UTC",
+  "generated_at_utc": "2026-12-25 01:53 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -27,7 +27,7 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.61,
+      "lh": 1.62,
       "la": 1.69,
       "n_anchors": 9
     },
@@ -69,9 +69,9 @@
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.54,
-      "la": 1.36,
-      "n_anchors": 8
+      "lh": 1.52,
+      "la": 1.39,
+      "n_anchors": 7
     },
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
@@ -121,7 +121,7 @@
       "eff_odd": 4.545,
       "fair_p_pct": 24.6,
       "adj_p_pct": 23.6,
-      "ev_adj_pct": 7.28,
+      "ev_adj_pct": 7.22,
       "stake_usd": 1.1,
       "shares": 5.0,
       "depth_2c_usd": 169.2,
@@ -139,9 +139,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.62,
       "eff_odd": 1.613,
-      "fair_p_pct": 66.1,
-      "adj_p_pct": 65.1,
-      "ev_adj_pct": 4.96,
+      "fair_p_pct": 66.2,
+      "adj_p_pct": 65.2,
+      "ev_adj_pct": 5.09,
       "stake_usd": 3.1,
       "shares": 5.0,
       "depth_2c_usd": 272.4,
@@ -162,8 +162,8 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.35,
-      "la": 2.82,
+      "lh": 3.37,
+      "la": 2.84,
       "n_anchors": 11
     },
     {
@@ -177,21 +177,21 @@
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
       "lh": 3.08,
-      "la": 3.23,
+      "la": 3.22,
       "n_anchors": 11
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
-      "lh": 3.34,
+      "lh": 3.35,
       "la": 3.04,
       "n_anchors": 11
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.03,
-      "la": 3.51,
+      "lh": 3.05,
+      "la": 3.5,
       "n_anchors": 12
     },
     {
@@ -207,31 +207,14 @@
       "date_utc": "2026-12-25",
       "venue": "Polymarket",
       "sport": "NHL",
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
-      "mode": "MAKER_0%",
-      "exec_price": 0.23,
-      "eff_odd": 4.348,
-      "fair_p_pct": 27.9,
-      "adj_p_pct": 26.9,
-      "ev_adj_pct": 16.96,
-      "stake_usd": 1.15,
-      "shares": 5.0,
-      "depth_2c_usd": 227.6,
-      "spread": 0.03
-    },
-    {
-      "date_utc": "2026-12-25",
-      "venue": "Polymarket",
-      "sport": "NHL",
       "event": "New York Islanders vs. Boston Bruins",
       "pick": "New York Islanders vs. Boston Bruins: O/U 7.5",
       "mode": "MAKER_0%",
       "exec_price": 0.26,
       "eff_odd": 3.846,
-      "fair_p_pct": 31.0,
-      "adj_p_pct": 30.0,
-      "ev_adj_pct": 15.56,
+      "fair_p_pct": 31.1,
+      "adj_p_pct": 30.1,
+      "ev_adj_pct": 15.67,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 232.0,
@@ -248,10 +231,10 @@
       "eff_odd": 4.0,
       "fair_p_pct": 29.7,
       "adj_p_pct": 28.7,
-      "ev_adj_pct": 14.6,
+      "ev_adj_pct": 14.61,
       "stake_usd": 1.25,
       "shares": 5.0,
-      "depth_2c_usd": 1237.0,
+      "depth_2c_usd": 830.0,
       "spread": 0.03
     },
     {
@@ -265,11 +248,28 @@
       "eff_odd": 4.348,
       "fair_p_pct": 27.3,
       "adj_p_pct": 26.3,
-      "ev_adj_pct": 14.41,
+      "ev_adj_pct": 14.45,
       "stake_usd": 1.15,
       "shares": 5.0,
       "depth_2c_usd": 895.6,
       "spread": 0.03
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "NHL",
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "pick": "Detroit Red Wings vs. Nashville Predators: O/U 7.5",
+      "mode": "MAKER_0%",
+      "exec_price": 0.24,
+      "eff_odd": 4.167,
+      "fair_p_pct": 28.4,
+      "adj_p_pct": 27.4,
+      "ev_adj_pct": 14.36,
+      "stake_usd": 1.2,
+      "shares": 5.0,
+      "depth_2c_usd": 292.5,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-25",
@@ -280,9 +280,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.25,
       "eff_odd": 4.0,
-      "fair_p_pct": 29.5,
-      "adj_p_pct": 28.5,
-      "ev_adj_pct": 14.18,
+      "fair_p_pct": 29.6,
+      "adj_p_pct": 28.6,
+      "ev_adj_pct": 14.2,
       "stake_usd": 1.25,
       "shares": 5.0,
       "depth_2c_usd": 595.9,
@@ -297,12 +297,12 @@
       "mode": "MAKER_0%",
       "exec_price": 0.29,
       "eff_odd": 3.448,
-      "fair_p_pct": 33.3,
-      "adj_p_pct": 32.3,
-      "ev_adj_pct": 11.35,
+      "fair_p_pct": 33.4,
+      "adj_p_pct": 32.4,
+      "ev_adj_pct": 11.56,
       "stake_usd": 1.45,
       "shares": 5.0,
-      "depth_2c_usd": 516.5,
+      "depth_2c_usd": 518.4,
       "spread": 0.01
     },
     {
@@ -316,11 +316,11 @@
       "eff_odd": 3.846,
       "fair_p_pct": 29.8,
       "adj_p_pct": 28.8,
-      "ev_adj_pct": 10.92,
+      "ev_adj_pct": 10.79,
       "stake_usd": 1.3,
       "shares": 5.0,
-      "depth_2c_usd": 444.9,
-      "spread": 0.02
+      "depth_2c_usd": 563.2,
+      "spread": 0.03
     },
     {
       "date_utc": "2026-12-25",
@@ -333,10 +333,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 61.4,
       "adj_p_pct": 60.4,
-      "ev_adj_pct": 5.96,
+      "ev_adj_pct": 6.01,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 4274.7,
+      "depth_2c_usd": 4574.7,
       "spread": 0.02
     },
     {
@@ -346,15 +346,15 @@
       "event": "Detroit Red Wings vs. Nashville Predators",
       "pick": "Detroit Red Wings vs. Nashville Predators: O/U 5.5",
       "mode": "MAKER_0%",
-      "exec_price": 0.54,
-      "eff_odd": 1.852,
-      "fair_p_pct": 58.0,
-      "adj_p_pct": 57.0,
-      "ev_adj_pct": 5.64,
-      "stake_usd": 2.7,
+      "exec_price": 0.55,
+      "eff_odd": 1.818,
+      "fair_p_pct": 58.6,
+      "adj_p_pct": 57.6,
+      "ev_adj_pct": 4.8,
+      "stake_usd": 2.75,
       "shares": 5.0,
-      "depth_2c_usd": 4751.1,
-      "spread": 0.01
+      "depth_2c_usd": 5441.5,
+      "spread": 0.02
     },
     {
       "date_utc": "2026-12-25",
@@ -367,7 +367,7 @@
       "eff_odd": 1.852,
       "fair_p_pct": 57.4,
       "adj_p_pct": 56.4,
-      "ev_adj_pct": 4.43,
+      "ev_adj_pct": 4.45,
       "stake_usd": 2.7,
       "shares": 5.0,
       "depth_2c_usd": 5301.3,
@@ -384,11 +384,11 @@
       "eff_odd": 1.754,
       "fair_p_pct": 60.1,
       "adj_p_pct": 59.1,
-      "ev_adj_pct": 3.75,
+      "ev_adj_pct": 3.69,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 3696.2,
-      "spread": 0.02
+      "depth_2c_usd": 3699.2,
+      "spread": 0.01
     },
     {
       "date_utc": "2026-12-25",
@@ -418,10 +418,10 @@
       "eff_odd": 1.754,
       "fair_p_pct": 59.8,
       "adj_p_pct": 58.8,
-      "ev_adj_pct": 3.2,
+      "ev_adj_pct": 3.21,
       "stake_usd": 2.85,
       "shares": 5.0,
-      "depth_2c_usd": 5062.3,
+      "depth_2c_usd": 5362.3,
       "spread": 0.02
     }
   ],
@@ -435,9 +435,9 @@
       "mode": "MAKER_0%",
       "exec_price": 0.22,
       "eff_odd": 4.545,
-      "fair_p_pct": 35.9,
-      "adj_p_pct": 34.9,
-      "ev_adj_pct": 58.68,
+      "fair_p_pct": 36.3,
+      "adj_p_pct": 35.3,
+      "ev_adj_pct": 60.27,
       "stake_usd": 2.24,
       "shares": 10.2,
       "depth_2c_usd": 823.1,
