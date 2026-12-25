@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25 05:03 UTC",
+  "generated_at_utc": "2026-12-25 05:20 UTC",
   "bankroll_state": {
     "bankroll": 89.7,
     "peak": 96.0,
@@ -41,8 +41,8 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.01,
-      "la": 0.78,
+      "lh": 3.02,
+      "la": 0.8,
       "n_anchors": 12
     },
     {
@@ -106,6 +106,26 @@
       "spread": 0.03,
       "market_id": "7981210",
       "token_id": "838896704282343510860195612445035569958955283542003984906488397855499223040",
+      "adverse_flag": 0
+    },
+    {
+      "date_utc": "2026-12-25",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Celtic FC vs. Motherwell FC",
+      "pick": "Spread: Celtic FC (-3.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.22,
+      "eff_odd": 4.545,
+      "fair_p_pct": 24.0,
+      "adj_p_pct": 23.0,
+      "ev_adj_pct": 4.61,
+      "stake_usd": 1.1,
+      "shares": 5.0,
+      "depth_2c_usd": 112.0,
+      "spread": 0.03,
+      "market_id": "7995870",
+      "token_id": "801583291050607604147760112224198772819332512394308923021346943811037691904",
       "adverse_flag": 0
     }
   ],
@@ -182,7 +202,7 @@
       "ev_adj_pct": 19.98,
       "stake_usd": 1.33,
       "shares": 5.8,
-      "depth_2c_usd": 321.3,
+      "depth_2c_usd": 320.6,
       "spread": 0.03
     },
     {
@@ -196,7 +216,7 @@
       "eff_odd": 3.846,
       "fair_p_pct": 30.9,
       "adj_p_pct": 29.9,
-      "ev_adj_pct": 15.16,
+      "ev_adj_pct": 15.12,
       "stake_usd": 1.3,
       "shares": 5.0,
       "depth_2c_usd": 449.3,
@@ -298,7 +318,7 @@
       "eff_odd": 3.226,
       "fair_p_pct": 34.7,
       "adj_p_pct": 33.7,
-      "ev_adj_pct": 8.58,
+      "ev_adj_pct": 8.57,
       "stake_usd": 1.55,
       "shares": 5.0,
       "depth_2c_usd": 1223.3,
@@ -315,7 +335,7 @@
       "eff_odd": 1.754,
       "fair_p_pct": 61.3,
       "adj_p_pct": 60.3,
-      "ev_adj_pct": 5.77,
+      "ev_adj_pct": 5.75,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 4322.9,
@@ -383,7 +403,7 @@
       "eff_odd": 1.754,
       "fair_p_pct": 59.9,
       "adj_p_pct": 58.9,
-      "ev_adj_pct": 3.38,
+      "ev_adj_pct": 3.39,
       "stake_usd": 2.85,
       "shares": 5.0,
       "depth_2c_usd": 5599.7,
