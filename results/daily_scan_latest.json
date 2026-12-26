@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 12:13 UTC",
+  "generated_at_utc": "2026-12-26 12:30 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -27,17 +27,17 @@
       "n_anchors": 12
     },
     {
-      "event": "Aston Villa FC vs. Leeds United FC",
+      "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.61,
-      "la": 1.24,
+      "lh": 1.54,
+      "la": 0.96,
       "n_anchors": 11
     },
     {
-      "event": "Everton FC vs. Sunderland AFC",
+      "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
       "tag": "premier-league",
-      "lh": 1.53,
-      "la": 0.96,
+      "lh": 1.59,
+      "la": 1.32,
       "n_anchors": 11
     },
     {
@@ -50,8 +50,8 @@
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.05,
-      "la": 1.74,
+      "lh": 1.03,
+      "la": 1.71,
       "n_anchors": 10
     },
     {
@@ -104,20 +104,6 @@
       "n_anchors": 12
     },
     {
-      "event": "Sheffield United FC vs. Middlesbrough FC",
-      "tag": "efl-championship",
-      "lh": 1.2,
-      "la": 1.66,
-      "n_anchors": 11
-    },
-    {
-      "event": "Bolton Wanderers FC vs. Burnley FC",
-      "tag": "efl-championship",
-      "lh": 1.61,
-      "la": 1.39,
-      "n_anchors": 12
-    },
-    {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.04,
@@ -127,7 +113,7 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.87,
+      "lh": 0.88,
       "la": 2.49,
       "n_anchors": 12
     },
@@ -158,8 +144,8 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.46,
-      "la": 2.61,
+      "lh": 3.45,
+      "la": 2.62,
       "n_anchors": 12
     },
     {
@@ -179,9 +165,9 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.17,
+      "lh": 4.18,
       "la": 2.33,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
@@ -208,7 +194,7 @@
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
       "lh": 3.23,
-      "la": 2.75,
+      "la": 2.76,
       "n_anchors": 11
     },
     {
