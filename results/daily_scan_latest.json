@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 09:32 UTC",
+  "generated_at_utc": "2026-12-26 09:50 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -72,14 +72,14 @@
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.2,
-      "la": 0.51,
+      "la": 0.52,
       "n_anchors": 10
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.54,
-      "la": 1.81,
+      "lh": 1.6,
+      "la": 1.75,
       "n_anchors": 10
     },
     {
@@ -141,8 +141,8 @@
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.35,
-      "la": 1.38,
+      "lh": 1.33,
+      "la": 1.36,
       "n_anchors": 10
     },
     {
@@ -165,8 +165,8 @@
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.6,
-      "la": 2.54,
+      "lh": 3.59,
+      "la": 2.53,
       "n_anchors": 12
     },
     {
@@ -179,7 +179,7 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.17,
+      "lh": 4.18,
       "la": 2.32,
       "n_anchors": 10
     },
@@ -193,7 +193,7 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.25,
+      "lh": 3.24,
       "la": 2.74,
       "n_anchors": 11
     },
