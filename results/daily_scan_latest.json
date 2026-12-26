@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 22:32 UTC",
+  "generated_at_utc": "2026-12-26 22:50 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -43,22 +43,22 @@
     {
       "event": "FC Lorient vs. AJ Auxerre",
       "tag": "ligue-1",
-      "lh": 1.68,
+      "lh": 1.67,
       "la": 0.9,
       "n_anchors": 10
     },
     {
       "event": "AS Monaco FC vs. OGC Nice",
       "tag": "ligue-1",
-      "lh": 1.71,
-      "la": 1.2,
+      "lh": 1.7,
+      "la": 1.19,
       "n_anchors": 11
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.22,
-      "la": 0.51,
+      "la": 0.52,
       "n_anchors": 11
     },
     {
@@ -66,7 +66,7 @@
       "tag": "primeira-liga",
       "lh": 1.55,
       "la": 0.96,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
@@ -93,14 +93,14 @@
       "event": "Aston Villa FC vs. Liverpool FC",
       "tag": "premier-league",
       "lh": 1.72,
-      "la": 1.74,
+      "la": 1.73,
       "n_anchors": 9
     },
     {
       "event": "Real Madrid CF vs. Getafe CF",
       "tag": "la-liga",
-      "lh": 3.17,
-      "la": 0.56,
+      "lh": 3.19,
+      "la": 0.54,
       "n_anchors": 6
     },
     {
@@ -116,23 +116,16 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.02,
-      "la": 3.07,
+      "lh": 3.01,
+      "la": 3.08,
       "n_anchors": 11
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.35,
-      "la": 2.78,
+      "lh": 3.36,
+      "la": 2.79,
       "n_anchors": 12
-    },
-    {
-      "event": "New York Islanders vs. Boston Bruins",
-      "tag": "nhl",
-      "lh": 3.22,
-      "la": 2.96,
-      "n_anchors": 11
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
@@ -142,10 +135,17 @@
       "n_anchors": 11
     },
     {
+      "event": "New York Islanders vs. Boston Bruins",
+      "tag": "nhl",
+      "lh": 3.22,
+      "la": 2.96,
+      "n_anchors": 11
+    },
+    {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.8,
-      "la": 3.49,
+      "lh": 2.79,
+      "la": 3.5,
       "n_anchors": 12
     },
     {
@@ -158,14 +158,14 @@
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.96,
+      "lh": 2.97,
       "la": 3.47,
       "n_anchors": 13
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.62,
+      "lh": 3.61,
       "la": 2.52,
       "n_anchors": 10
     },
@@ -180,7 +180,7 @@
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
       "lh": 3.55,
-      "la": 2.8,
+      "la": 2.81,
       "n_anchors": 13
     },
     {
