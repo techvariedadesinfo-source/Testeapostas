@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-26 17:48 UTC",
+  "generated_at_utc": "2026-12-26 18:05 UTC",
   "bankroll_state": {
-    "bankroll": 87.2,
+    "bankroll": 85.2,
     "peak": 96.0,
-    "dd_pct": 9.17,
-    "max_dd_pct": 9.17,
-    "n_settled": 6,
-    "n_pending": 7,
+    "dd_pct": 11.25,
+    "max_dd_pct": 11.25,
+    "n_settled": 7,
+    "n_pending": 6,
     "n_open": 1,
     "n_expired": 2,
     "n_adverse": 1,
@@ -15,15 +15,15 @@
     "paused": false,
     "today_exposure": 2.0,
     "today_orders": 1,
-    "open_exposure": 12.45,
-    "open_orders_total": 8
+    "open_exposure": 10.45,
+    "open_orders_total": 7
   },
   "football_modeled": [
     {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
-      "lh": 1.36,
-      "la": 1.92,
+      "lh": 1.34,
+      "la": 1.89,
       "n_anchors": 12
     },
     {
@@ -71,7 +71,7 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.59,
+      "lh": 1.58,
       "la": 0.96,
       "n_anchors": 12
     },
@@ -81,6 +81,13 @@
       "lh": 1.73,
       "la": 1.62,
       "n_anchors": 10
+    },
+    {
+      "event": "Heart of Midlothian FC vs. Hibernian FC",
+      "tag": "scottish-premiership",
+      "lh": 2.03,
+      "la": 1.02,
+      "n_anchors": 12
     }
   ],
   "football_approved_maker": [],
@@ -90,13 +97,13 @@
       "tag": "nhl",
       "lh": 3.35,
       "la": 2.77,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.03,
-      "la": 3.0,
+      "lh": 3.04,
+      "la": 3.01,
       "n_anchors": 11
     },
     {
@@ -107,10 +114,17 @@
       "n_anchors": 11
     },
     {
+      "event": "Utah vs. Los Angeles Kings",
+      "tag": "nhl",
+      "lh": 2.95,
+      "la": 3.22,
+      "n_anchors": 11
+    },
+    {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.82,
-      "la": 3.5,
+      "lh": 2.84,
+      "la": 3.48,
       "n_anchors": 13
     },
     {
@@ -125,41 +139,34 @@
       "tag": "nhl",
       "lh": 2.98,
       "la": 3.47,
-      "n_anchors": 12
+      "n_anchors": 13
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.13,
-      "la": 2.25,
-      "n_anchors": 12
+      "lh": 4.1,
+      "la": 2.26,
+      "n_anchors": 11
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.61,
-      "la": 2.52,
+      "lh": 3.6,
+      "la": 2.53,
       "n_anchors": 12
     },
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.58,
-      "la": 2.81,
+      "lh": 3.57,
+      "la": 2.8,
       "n_anchors": 13
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.55,
-      "la": 2.59,
-      "n_anchors": 11
-    },
-    {
-      "event": "Utah vs. Los Angeles Kings",
-      "tag": "nhl",
-      "lh": 2.95,
-      "la": 3.22,
+      "lh": 3.54,
+      "la": 2.58,
       "n_anchors": 11
     }
   ],
@@ -174,7 +181,7 @@
       "proj_v2": 6.8,
       "adj_p_pct": 69.9,
       "min_odd_ev4": 1.49,
-      "stake_usd": 1.74
+      "stake_usd": 1.7
     },
     {
       "player": "Guerschon Yabusele",
@@ -184,7 +191,7 @@
       "proj_v2": 5.0,
       "adj_p_pct": 71.5,
       "min_odd_ev4": 1.45,
-      "stake_usd": 1.74
+      "stake_usd": 1.7
     },
     {
       "player": "Anthony Davis",
@@ -194,7 +201,7 @@
       "proj_v2": 11.1,
       "adj_p_pct": 63.9,
       "min_odd_ev4": 1.63,
-      "stake_usd": 1.74
+      "stake_usd": 1.7
     },
     {
       "player": "Cooper Flagg",
@@ -204,7 +211,7 @@
       "proj_v2": 6.0,
       "adj_p_pct": 69.0,
       "min_odd_ev4": 1.51,
-      "stake_usd": 1.74
+      "stake_usd": 1.7
     },
     {
       "player": "Paolo Banchero",
@@ -214,7 +221,7 @@
       "proj_v2": 7.0,
       "adj_p_pct": 68.1,
       "min_odd_ev4": 1.53,
-      "stake_usd": 1.74
+      "stake_usd": 1.7
     },
     {
       "player": "Kawhi Leonard",
@@ -224,7 +231,7 @@
       "proj_v2": 5.1,
       "adj_p_pct": 70.6,
       "min_odd_ev4": 1.47,
-      "stake_usd": 1.74
+      "stake_usd": 1.7
     }
   ]
 }
