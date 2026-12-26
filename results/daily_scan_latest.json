@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 03:56 UTC",
+  "generated_at_utc": "2026-12-26 04:13 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -29,9 +29,16 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.04,
-      "la": 2.29,
+      "lh": 1.03,
+      "la": 2.28,
       "n_anchors": 12
+    },
+    {
+      "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
+      "tag": "premier-league",
+      "lh": 1.59,
+      "la": 1.31,
+      "n_anchors": 11
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
@@ -59,7 +66,7 @@
       "tag": "efl-championship",
       "lh": 2.08,
       "la": 1.0,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -69,60 +76,53 @@
       "n_anchors": 10
     },
     {
-      "event": "Kilmarnock FC vs. Rangers FC",
-      "tag": "scottish-premiership",
-      "lh": 0.8,
-      "la": 2.54,
-      "n_anchors": 11
-    },
-    {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.02,
-      "la": 0.8,
+      "lh": 2.99,
+      "la": 0.79,
+      "n_anchors": 12
+    },
+    {
+      "event": "Kilmarnock FC vs. Rangers FC",
+      "tag": "scottish-premiership",
+      "lh": 0.81,
+      "la": 2.55,
       "n_anchors": 12
     },
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.54,
-      "la": 1.64,
+      "lh": 1.55,
+      "la": 1.63,
       "n_anchors": 12
     },
     {
       "event": "Charlton Athletic FC vs. Southampton FC",
       "tag": "efl-championship",
-      "lh": 1.25,
+      "lh": 1.24,
       "la": 1.83,
       "n_anchors": 9
     },
     {
       "event": "Preston North End FC vs. Derby County FC",
       "tag": "efl-championship",
-      "lh": 1.32,
+      "lh": 1.29,
       "la": 1.29,
       "n_anchors": 7
     },
     {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
-      "lh": 1.89,
-      "la": 1.0,
+      "lh": 1.9,
+      "la": 0.99,
       "n_anchors": 7
     },
     {
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.19,
-      "la": 1.47,
+      "la": 1.48,
       "n_anchors": 7
-    },
-    {
-      "event": "Portsmouth FC vs. Watford FC",
-      "tag": "efl-championship",
-      "lh": 1.5,
-      "la": 1.02,
-      "n_anchors": 8
     }
   ],
   "football_approved_maker": [],
@@ -144,8 +144,8 @@
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.6,
-      "la": 2.8,
+      "lh": 3.61,
+      "la": 2.78,
       "n_anchors": 11
     },
     {
@@ -159,21 +159,7 @@
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
       "lh": 3.25,
-      "la": 2.74,
-      "n_anchors": 11
-    },
-    {
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
-      "tag": "nhl",
-      "lh": 3.49,
-      "la": 2.63,
-      "n_anchors": 11
-    },
-    {
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "tag": "nhl",
-      "lh": 3.09,
-      "la": 2.91,
+      "la": 2.73,
       "n_anchors": 11
     },
     {
@@ -184,9 +170,23 @@
       "n_anchors": 11
     },
     {
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "tag": "nhl",
+      "lh": 3.5,
+      "la": 2.62,
+      "n_anchors": 11
+    },
+    {
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "tag": "nhl",
+      "lh": 3.09,
+      "la": 2.91,
+      "n_anchors": 11
+    },
+    {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.99,
+      "lh": 2.98,
       "la": 3.43,
       "n_anchors": 12
     }
