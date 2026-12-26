@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 15:45 UTC",
+  "generated_at_utc": "2026-12-26 16:02 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -64,9 +64,9 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.2,
+      "lh": 3.21,
       "la": 0.5,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
@@ -95,57 +95,64 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.47,
-      "la": 2.62,
+      "lh": 3.48,
+      "la": 2.63,
       "n_anchors": 12
+    },
+    {
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "tag": "nhl",
+      "lh": 3.06,
+      "la": 2.96,
+      "n_anchors": 11
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.21,
-      "la": 2.79,
+      "lh": 3.22,
+      "la": 2.81,
       "n_anchors": 11
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.6,
-      "la": 2.53,
+      "lh": 3.61,
+      "la": 2.52,
       "n_anchors": 12
     },
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
       "lh": 3.56,
-      "la": 2.8,
+      "la": 2.79,
       "n_anchors": 13
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.18,
+      "lh": 4.17,
       "la": 2.32,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.84,
-      "la": 3.51,
+      "lh": 2.83,
+      "la": 3.5,
       "n_anchors": 13
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
       "lh": 3.25,
-      "la": 2.93,
+      "la": 2.94,
       "n_anchors": 11
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
       "lh": 3.56,
-      "la": 2.59,
+      "la": 2.58,
       "n_anchors": 12
     },
     {
@@ -154,13 +161,6 @@
       "lh": 3.0,
       "la": 3.44,
       "n_anchors": 13
-    },
-    {
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "tag": "nhl",
-      "lh": 3.05,
-      "la": 2.95,
-      "n_anchors": 11
     }
   ],
   "nhl_approved_maker": [],
