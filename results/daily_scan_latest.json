@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 04:31 UTC",
+  "generated_at_utc": "2026-12-26 04:48 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -29,8 +29,8 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.03,
-      "la": 2.28,
+      "lh": 1.07,
+      "la": 2.32,
       "n_anchors": 12
     },
     {
@@ -59,7 +59,7 @@
       "tag": "primeira-liga",
       "lh": 1.54,
       "la": 1.01,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
@@ -107,8 +107,8 @@
       "event": "Preston North End FC vs. Derby County FC",
       "tag": "efl-championship",
       "lh": 1.28,
-      "la": 1.27,
-      "n_anchors": 7
+      "la": 1.28,
+      "n_anchors": 8
     },
     {
       "event": "Charlton Athletic FC vs. Southampton FC",
@@ -120,8 +120,8 @@
     {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
-      "lh": 1.9,
-      "la": 0.99,
+      "lh": 1.91,
+      "la": 1.0,
       "n_anchors": 7
     }
   ],
