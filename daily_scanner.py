@@ -321,6 +321,40 @@ def grid_prob(grid: np.ndarray, kind: str, param: float = 0.0) -> float:
     return 0.5
 
 
+def _match_team_side(team_text: str, home_hint: str, away_hint: str):
+    """Match a parsed team name to 'home' or 'away' without city-name collisions
+    (e.g. 'FC Barcelona' must never match 'RCD Espanyol de Barcelona')."""
+    from difflib import SequenceMatcher
+
+    t = re.sub(r"\s+", " ", team_text.lower().strip())
+    h = re.sub(r"\s+", " ", home_hint.lower().strip())
+    a = re.sub(r"\s+", " ", away_hint.lower().strip())
+
+    # 1. Exact match always wins
+    if t == h and t != a:
+        return "home"
+    if t == a and t != h:
+        return "away"
+
+    # 2. Score by Jaccard overlap on meaningful words + SequenceMatcher ratio
+    stop = {"fc", "cf", "cd", "sc", "ac", "rcd", "afc", "de", "da", "do", "del", "the", "and", "club", "e"}
+    tw = {w for w in re.findall(r"[a-z0-9]+", t) if w not in stop and len(w) > 1}
+    hw = {w for w in re.findall(r"[a-z0-9]+", h) if w not in stop and len(w) > 1}
+    aw = {w for w in re.findall(r"[a-z0-9]+", a) if w not in stop and len(w) > 1}
+
+    def score(cw):
+        if not tw or not cw:
+            return 0.0
+        # Reward tokens unique to one team over shared city names
+        return len(tw & cw) / len(tw | cw)
+
+    hs = score(hw) + 0.3 * SequenceMatcher(None, t, h).ratio()
+    as_ = score(aw) + 0.3 * SequenceMatcher(None, t, a).ratio()
+    if abs(hs - as_) < 0.05 or max(hs, as_) < 0.35:
+        return None
+    return "home" if hs > as_ else "away"
+
+
 def parse_football_market(question: str, home_hint: str, away_hint: str):
     ql = question.lower().strip()
     if any(k in ql for k in ["1st half", "2nd half", "first half", "second half", "corner", "card", "ht/ft", "halftime", "exact score"]):
@@ -334,18 +368,14 @@ def parse_football_market(question: str, home_hint: str, away_hint: str):
         return ("btts", 0.0)
     m_sp = re.search(r"spread:\s*(.+?)\s*\(([+-]?[0-9]+(?:\.[0-9]+)?)\)$", ql)
     if m_sp:
-        tp, val = m_sp.group(1).strip(), float(m_sp.group(2))
-        if tp in home_hint.lower() or any(w in tp for w in home_hint.lower().split() if len(w) > 3):
-            return ("home_spread", val)
-        if tp in away_hint.lower() or any(w in tp for w in away_hint.lower().split() if len(w) > 3):
-            return ("away_spread", val)
+        side = _match_team_side(m_sp.group(1), home_hint, away_hint)
+        if side:
+            return (f"{side}_spread", float(m_sp.group(2)))
     m_win = re.search(r"will\s+(.+?)\s+win\s+on\s+", ql)
     if m_win:
-        t = m_win.group(1).strip()
-        if t in home_hint.lower() or any(w in t for w in home_hint.lower().split() if len(w) > 3):
-            return ("home_win", 0.0)
-        if t in away_hint.lower() or any(w in t for w in away_hint.lower().split() if len(w) > 3):
-            return ("away_win", 0.0)
+        side = _match_team_side(m_win.group(1), home_hint, away_hint)
+        if side:
+            return (f"{side}_win", 0.0)
     return None
 
 
