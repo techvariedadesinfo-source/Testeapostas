@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 01:17 UTC",
+  "generated_at_utc": "2026-12-26 01:34 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,8 +22,8 @@
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.57,
-      "la": 1.21,
+      "lh": 1.58,
+      "la": 1.2,
       "n_anchors": 11
     },
     {
@@ -130,8 +130,8 @@
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.57,
-      "la": 2.77,
+      "lh": 3.58,
+      "la": 2.78,
       "n_anchors": 11
     },
     {
@@ -142,18 +142,18 @@
       "n_anchors": 11
     },
     {
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
-      "tag": "nhl",
-      "lh": 3.5,
-      "la": 2.63,
-      "n_anchors": 11
-    },
-    {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
       "lh": 4.15,
-      "la": 2.35,
+      "la": 2.34,
       "n_anchors": 10
+    },
+    {
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "tag": "nhl",
+      "lh": 3.49,
+      "la": 2.63,
+      "n_anchors": 11
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
