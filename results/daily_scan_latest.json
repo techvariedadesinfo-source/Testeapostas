@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 15:10 UTC",
+  "generated_at_utc": "2026-12-26 15:27 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -23,7 +23,7 @@
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
       "lh": 1.11,
-      "la": 2.34,
+      "la": 2.33,
       "n_anchors": 12
     },
     {
@@ -71,15 +71,15 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.74,
+      "lh": 1.73,
       "la": 1.62,
       "n_anchors": 10
     },
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.54,
-      "la": 0.99,
+      "lh": 1.56,
+      "la": 0.98,
       "n_anchors": 12
     },
     {
@@ -139,7 +139,7 @@
       "tag": "nhl",
       "lh": 3.56,
       "la": 2.59,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
@@ -151,8 +151,8 @@
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
-      "lh": 3.23,
-      "la": 2.93,
+      "lh": 3.24,
+      "la": 2.92,
       "n_anchors": 11
     },
     {
