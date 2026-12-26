@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 18:58 UTC",
+  "generated_at_utc": "2026-12-26 19:15 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -22,7 +22,7 @@
     {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
-      "lh": 1.26,
+      "lh": 1.27,
       "la": 1.82,
       "n_anchors": 12
     },
@@ -39,13 +39,6 @@
       "lh": 3.17,
       "la": 0.55,
       "n_anchors": 7
-    },
-    {
-      "event": "Real Sociedad de Fútbol vs. CA Osasuna",
-      "tag": "la-liga",
-      "lh": 1.98,
-      "la": 1.05,
-      "n_anchors": 6
     },
     {
       "event": "Toulouse FC vs. Angers SCO",
@@ -71,7 +64,7 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.57,
+      "lh": 1.58,
       "la": 0.95,
       "n_anchors": 11
     },
@@ -85,15 +78,15 @@
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
-      "lh": 2.03,
+      "lh": 2.04,
       "la": 1.02,
       "n_anchors": 12
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
-      "lh": 1.7,
-      "la": 1.33,
+      "lh": 1.71,
+      "la": 1.35,
       "n_anchors": 9
     },
     {
@@ -102,6 +95,13 @@
       "lh": 1.38,
       "la": 1.47,
       "n_anchors": 7
+    },
+    {
+      "event": "Gil Vicente FC vs. FC Arouca",
+      "tag": "primeira-liga",
+      "lh": 1.42,
+      "la": 1.08,
+      "n_anchors": 6
     }
   ],
   "football_approved_maker": [],
@@ -116,29 +116,29 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.07,
-      "la": 3.01,
+      "lh": 3.06,
+      "la": 3.0,
       "n_anchors": 11
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
       "lh": 3.23,
-      "la": 2.97,
+      "la": 2.95,
       "n_anchors": 11
     },
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.82,
-      "la": 3.5,
+      "lh": 2.81,
+      "la": 3.49,
       "n_anchors": 12
     },
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.93,
-      "la": 3.23,
+      "lh": 2.91,
+      "la": 3.21,
       "n_anchors": 11
     },
     {
