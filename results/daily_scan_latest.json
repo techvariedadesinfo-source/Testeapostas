@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 21:01 UTC",
+  "generated_at_utc": "2026-12-26 21:19 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -22,8 +22,8 @@
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
-      "lh": 1.75,
-      "la": 1.33,
+      "lh": 1.74,
+      "la": 1.34,
       "n_anchors": 12
     },
     {
@@ -48,17 +48,24 @@
       "n_anchors": 8
     },
     {
+      "event": "FC Lorient vs. AJ Auxerre",
+      "tag": "ligue-1",
+      "lh": 1.68,
+      "la": 0.91,
+      "n_anchors": 8
+    },
+    {
       "event": "AS Monaco FC vs. OGC Nice",
       "tag": "ligue-1",
-      "lh": 1.71,
+      "lh": 1.7,
       "la": 1.2,
-      "n_anchors": 6
+      "n_anchors": 7
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.21,
-      "la": 0.51,
+      "la": 0.5,
       "n_anchors": 11
     },
     {
@@ -71,8 +78,8 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.93,
-      "la": 1.4,
+      "lh": 1.81,
+      "la": 1.52,
       "n_anchors": 10
     },
     {
@@ -90,6 +97,13 @@
       "n_anchors": 7
     },
     {
+      "event": "Aston Villa FC vs. Liverpool FC",
+      "tag": "premier-league",
+      "lh": 1.72,
+      "la": 1.74,
+      "n_anchors": 9
+    },
+    {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
       "lh": 1.44,
@@ -104,20 +118,20 @@
       "tag": "nhl",
       "lh": 3.34,
       "la": 2.76,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
       "lh": 3.03,
-      "la": 3.03,
+      "la": 3.02,
       "n_anchors": 11
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
       "lh": 3.21,
-      "la": 2.97,
+      "la": 2.98,
       "n_anchors": 11
     },
     {
@@ -137,8 +151,8 @@
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.93,
-      "la": 3.21,
+      "lh": 2.92,
+      "la": 3.22,
       "n_anchors": 11
     },
     {
@@ -152,14 +166,14 @@
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
       "lh": 4.12,
-      "la": 2.23,
+      "la": 2.22,
       "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
       "lh": 3.62,
-      "la": 2.52,
+      "la": 2.51,
       "n_anchors": 12
     },
     {
