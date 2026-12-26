@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 13:06 UTC",
+  "generated_at_utc": "2026-12-26 13:24 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -29,9 +29,16 @@
     {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.54,
-      "la": 0.96,
+      "lh": 1.53,
+      "la": 0.95,
       "n_anchors": 11
+    },
+    {
+      "event": "Newcastle United FC vs. Manchester City FC",
+      "tag": "premier-league",
+      "lh": 1.37,
+      "la": 1.86,
+      "n_anchors": 12
     },
     {
       "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
@@ -41,17 +48,10 @@
       "n_anchors": 11
     },
     {
-      "event": "Newcastle United FC vs. Manchester City FC",
-      "tag": "premier-league",
-      "lh": 1.38,
-      "la": 1.85,
-      "n_anchors": 12
-    },
-    {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.01,
-      "la": 1.7,
+      "lh": 1.0,
+      "la": 1.69,
       "n_anchors": 10
     },
     {
@@ -85,8 +85,8 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.21,
-      "la": 0.5,
+      "lh": 3.2,
+      "la": 0.51,
       "n_anchors": 10
     },
     {
@@ -113,7 +113,7 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.87,
+      "lh": 0.88,
       "la": 2.49,
       "n_anchors": 12
     },
@@ -135,7 +135,7 @@
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
       "lh": 1.64,
-      "la": 1.63,
+      "la": 1.61,
       "n_anchors": 11
     }
   ],
@@ -144,9 +144,9 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.47,
-      "la": 2.63,
-      "n_anchors": 11
+      "lh": 3.48,
+      "la": 2.62,
+      "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
@@ -165,9 +165,9 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.17,
+      "lh": 4.18,
       "la": 2.33,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
@@ -181,7 +181,7 @@
       "tag": "nhl",
       "lh": 2.98,
       "la": 3.42,
-      "n_anchors": 12
+      "n_anchors": 13
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
@@ -193,8 +193,8 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.22,
-      "la": 2.75,
+      "lh": 3.23,
+      "la": 2.76,
       "n_anchors": 11
     },
     {
