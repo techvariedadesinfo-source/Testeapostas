@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 08:39 UTC",
+  "generated_at_utc": "2026-12-26 08:57 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -36,7 +36,7 @@
     {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
-      "lh": 1.38,
+      "lh": 1.37,
       "la": 1.84,
       "n_anchors": 12
     },
@@ -92,22 +92,22 @@
     {
       "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
       "tag": "efl-championship",
-      "lh": 2.06,
+      "lh": 2.07,
       "la": 1.02,
       "n_anchors": 11
-    },
-    {
-      "event": "West Ham United FC vs. Norwich City FC",
-      "tag": "efl-championship",
-      "lh": 1.92,
-      "la": 1.09,
-      "n_anchors": 10
     },
     {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
       "lh": 1.91,
       "la": 0.99,
+      "n_anchors": 10
+    },
+    {
+      "event": "West Ham United FC vs. Norwich City FC",
+      "tag": "efl-championship",
+      "lh": 1.92,
+      "la": 1.1,
       "n_anchors": 10
     },
     {
