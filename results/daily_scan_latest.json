@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 00:59 UTC",
+  "generated_at_utc": "2026-12-26 01:17 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -36,7 +36,7 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 3.08,
+      "lh": 3.07,
       "la": 0.82,
       "n_anchors": 7
     },
@@ -57,9 +57,9 @@
     {
       "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
       "tag": "efl-championship",
-      "lh": 2.09,
+      "lh": 2.08,
       "la": 1.0,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "West Ham United FC vs. Norwich City FC",
@@ -87,7 +87,7 @@
       "tag": "scottish-premiership",
       "lh": 0.85,
       "la": 2.6,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Charlton Athletic FC vs. Southampton FC",
@@ -107,7 +107,7 @@
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.19,
-      "la": 1.47,
+      "la": 1.48,
       "n_anchors": 7
     },
     {
@@ -145,7 +145,7 @@
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
       "lh": 3.5,
-      "la": 2.64,
+      "la": 2.63,
       "n_anchors": 11
     },
     {
