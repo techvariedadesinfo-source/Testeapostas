@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 02:10 UTC",
+  "generated_at_utc": "2026-12-26 02:28 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -25,6 +25,13 @@
       "lh": 1.58,
       "la": 1.2,
       "n_anchors": 11
+    },
+    {
+      "event": "Fulham FC vs. Brighton & Hove Albion FC",
+      "tag": "premier-league",
+      "lh": 1.06,
+      "la": 1.72,
+      "n_anchors": 10
     },
     {
       "event": "Hull City AFC vs. Liverpool FC",
@@ -87,7 +94,7 @@
       "tag": "scottish-premiership",
       "lh": 0.85,
       "la": 2.6,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Charlton Athletic FC vs. Southampton FC",
@@ -107,7 +114,7 @@
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.19,
-      "la": 1.48,
+      "la": 1.47,
       "n_anchors": 7
     },
     {
@@ -115,13 +122,6 @@
       "tag": "efl-championship",
       "lh": 1.5,
       "la": 1.02,
-      "n_anchors": 8
-    },
-    {
-      "event": "St Johnstone FC vs. Aberdeen FC",
-      "tag": "scottish-premiership",
-      "lh": 1.56,
-      "la": 1.37,
       "n_anchors": 8
     }
   ],
@@ -151,7 +151,7 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.5,
+      "lh": 3.49,
       "la": 2.63,
       "n_anchors": 11
     },
@@ -170,17 +170,17 @@
       "n_anchors": 11
     },
     {
+      "event": "New Jersey Devils vs. Buffalo Sabres",
+      "tag": "nhl",
+      "lh": 2.98,
+      "la": 3.43,
+      "n_anchors": 12
+    },
+    {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
       "lh": 3.56,
       "la": 2.59,
-      "n_anchors": 11
-    },
-    {
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "tag": "nhl",
-      "lh": 3.09,
-      "la": 2.91,
       "n_anchors": 11
     }
   ],
