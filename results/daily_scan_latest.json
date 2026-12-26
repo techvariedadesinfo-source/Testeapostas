@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 20:26 UTC",
+  "generated_at_utc": "2026-12-26 20:44 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -135,17 +135,17 @@
       "n_anchors": 11
     },
     {
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "tag": "nhl",
+      "lh": 3.17,
+      "la": 2.87,
+      "n_anchors": 11
+    },
+    {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
       "lh": 3.22,
       "la": 2.96,
-      "n_anchors": 11
-    },
-    {
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "tag": "nhl",
-      "lh": 3.2,
-      "la": 2.84,
       "n_anchors": 11
     },
     {
@@ -172,16 +172,16 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.11,
+      "lh": 4.12,
       "la": 2.23,
       "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.61,
-      "la": 2.53,
-      "n_anchors": 12
+      "lh": 3.62,
+      "la": 2.51,
+      "n_anchors": 11
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
