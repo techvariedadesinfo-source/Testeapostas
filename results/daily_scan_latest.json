@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 06:35 UTC",
+  "generated_at_utc": "2026-12-26 06:53 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -23,7 +23,7 @@
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
       "lh": 1.12,
-      "la": 2.35,
+      "la": 2.34,
       "n_anchors": 12
     },
     {
@@ -44,7 +44,7 @@
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
       "lh": 1.35,
-      "la": 1.89,
+      "la": 1.88,
       "n_anchors": 12
     },
     {
@@ -52,13 +52,6 @@
       "tag": "premier-league",
       "lh": 1.6,
       "la": 1.31,
-      "n_anchors": 11
-    },
-    {
-      "event": "Ipswich Town FC vs. Brentford FC",
-      "tag": "premier-league",
-      "lh": 1.13,
-      "la": 2.03,
       "n_anchors": 11
     },
     {
@@ -86,15 +79,15 @@
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.54,
-      "la": 1.0,
+      "la": 1.01,
       "n_anchors": 10
     },
     {
       "event": "Preston North End FC vs. Derby County FC",
       "tag": "efl-championship",
-      "lh": 1.29,
-      "la": 1.27,
-      "n_anchors": 10
+      "lh": 1.27,
+      "la": 1.24,
+      "n_anchors": 11
     },
     {
       "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
@@ -106,8 +99,8 @@
     {
       "event": "Lincoln City FC vs. West Bromwich Albion FC",
       "tag": "efl-championship",
-      "lh": 0.89,
-      "la": 1.43,
+      "lh": 0.9,
+      "la": 1.44,
       "n_anchors": 11
     },
     {
@@ -120,7 +113,7 @@
     {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
-      "lh": 1.92,
+      "lh": 1.93,
       "la": 0.98,
       "n_anchors": 10
     },
@@ -172,10 +165,10 @@
       "eff_odd": 2.778,
       "fair_p_pct": 38.3,
       "adj_p_pct": 37.3,
-      "ev_adj_pct": 3.67,
+      "ev_adj_pct": 3.66,
       "stake_usd": 1.8,
       "shares": 5.0,
-      "depth_2c_usd": 1188.6,
+      "depth_2c_usd": 1264.6,
       "spread": 0.01,
       "market_id": "8037184",
       "token_id": "736386247701225292200610111442755485958947572419829240790046618338031828992",
@@ -192,10 +185,10 @@
       "eff_odd": 2.5,
       "fair_p_pct": 42.4,
       "adj_p_pct": 41.4,
-      "ev_adj_pct": 3.6,
+      "ev_adj_pct": 3.48,
       "stake_usd": 2.0,
       "shares": 5.0,
-      "depth_2c_usd": 33839.9,
+      "depth_2c_usd": 29856.3,
       "spread": 0.01,
       "market_id": "7906480",
       "token_id": "892513804229352253127435947949787272878555117737653159699081544695080288256",
@@ -227,8 +220,8 @@
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.55,
-      "la": 2.58,
+      "lh": 3.57,
+      "la": 2.57,
       "n_anchors": 11
     },
     {
