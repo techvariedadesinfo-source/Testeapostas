@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 17:30 UTC",
+  "generated_at_utc": "2026-12-26 17:48 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -69,49 +69,21 @@
       "n_anchors": 11
     },
     {
-      "event": "Sport Lisboa e Benfica vs. Sporting CP",
-      "tag": "primeira-liga",
-      "lh": 1.74,
-      "la": 1.62,
-      "n_anchors": 10
-    },
-    {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.58,
+      "lh": 1.59,
       "la": 0.96,
       "n_anchors": 12
     },
     {
-      "event": "Kilmarnock FC vs. Rangers FC",
-      "tag": "scottish-premiership",
-      "lh": 0.85,
-      "la": 2.57,
-      "n_anchors": 12
+      "event": "Sport Lisboa e Benfica vs. Sporting CP",
+      "tag": "primeira-liga",
+      "lh": 1.73,
+      "la": 1.62,
+      "n_anchors": 10
     }
   ],
-  "football_approved_maker": [
-    {
-      "date_utc": "2026-12-26",
-      "venue": "Polymarket",
-      "sport": "Football (scottish-premiership)",
-      "event": "Kilmarnock FC vs. Rangers FC",
-      "pick": "Spread: Rangers FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.5,
-      "eff_odd": 2.0,
-      "fair_p_pct": 52.9,
-      "adj_p_pct": 51.9,
-      "ev_adj_pct": 3.81,
-      "stake_usd": 2.5,
-      "shares": 5.0,
-      "depth_2c_usd": 11553.9,
-      "spread": 0.01,
-      "market_id": "7995734",
-      "token_id": "597008533223607180058637548577170090696141601953513695649887613195875516416",
-      "adverse_flag": 0
-    }
-  ],
+  "football_approved_maker": [],
   "nhl_modeled": [
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
@@ -153,14 +125,14 @@
       "tag": "nhl",
       "lh": 2.98,
       "la": 3.47,
-      "n_anchors": 13
+      "n_anchors": 12
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.1,
-      "la": 2.26,
-      "n_anchors": 11
+      "lh": 4.13,
+      "la": 2.25,
+      "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
@@ -181,13 +153,13 @@
       "tag": "nhl",
       "lh": 3.55,
       "la": 2.59,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.98,
-      "la": 3.18,
+      "lh": 2.95,
+      "la": 3.22,
       "n_anchors": 11
     }
   ],
