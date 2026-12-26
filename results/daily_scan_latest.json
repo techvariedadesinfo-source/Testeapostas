@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 03:38 UTC",
+  "generated_at_utc": "2026-12-26 03:56 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -158,8 +158,8 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.24,
-      "la": 2.75,
+      "lh": 3.25,
+      "la": 2.74,
       "n_anchors": 11
     },
     {
@@ -186,7 +186,7 @@
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.98,
+      "lh": 2.99,
       "la": 3.43,
       "n_anchors": 12
     }
