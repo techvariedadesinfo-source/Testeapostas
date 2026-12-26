@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 20:08 UTC",
+  "generated_at_utc": "2026-12-26 20:26 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -71,9 +71,9 @@
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.73,
-      "la": 1.62,
-      "n_anchors": 10
+      "lh": 2.12,
+      "la": 1.24,
+      "n_anchors": 9
     },
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
@@ -97,7 +97,28 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-26",
+      "venue": "Polymarket",
+      "sport": "Football (primeira-liga)",
+      "event": "Sport Lisboa e Benfica vs. Sporting CP",
+      "pick": "Spread: Sport Lisboa e Benfica (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.33,
+      "eff_odd": 3.03,
+      "fair_p_pct": 35.3,
+      "adj_p_pct": 34.3,
+      "ev_adj_pct": 3.89,
+      "stake_usd": 1.65,
+      "shares": 5.0,
+      "depth_2c_usd": 351.9,
+      "spread": 0.03,
+      "market_id": "7981191",
+      "token_id": "715809064602678084273002509908404400850595819170023150484941209247057707008",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
@@ -109,14 +130,14 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.04,
+      "lh": 3.03,
       "la": 3.03,
       "n_anchors": 11
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
-      "lh": 3.21,
+      "lh": 3.22,
       "la": 2.96,
       "n_anchors": 11
     },
@@ -124,7 +145,7 @@
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
       "lh": 3.2,
-      "la": 2.85,
+      "la": 2.84,
       "n_anchors": 11
     },
     {
@@ -146,7 +167,7 @@
       "tag": "nhl",
       "lh": 2.97,
       "la": 3.47,
-      "n_anchors": 12
+      "n_anchors": 13
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
@@ -159,7 +180,14 @@
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
       "lh": 3.61,
-      "la": 2.52,
+      "la": 2.53,
+      "n_anchors": 12
+    },
+    {
+      "event": "Columbus Blue Jackets vs. Washington Capitals",
+      "tag": "nhl",
+      "lh": 3.49,
+      "la": 2.61,
       "n_anchors": 11
     },
     {
@@ -167,14 +195,7 @@
       "tag": "nhl",
       "lh": 3.55,
       "la": 2.79,
-      "n_anchors": 12
-    },
-    {
-      "event": "Columbus Blue Jackets vs. Washington Capitals",
-      "tag": "nhl",
-      "lh": 3.52,
-      "la": 2.6,
-      "n_anchors": 12
+      "n_anchors": 13
     }
   ],
   "nhl_approved_maker": [],
