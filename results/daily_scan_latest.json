@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 04:13 UTC",
+  "generated_at_utc": "2026-12-26 04:31 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -69,6 +69,13 @@
       "n_anchors": 12
     },
     {
+      "event": "Lincoln City FC vs. West Bromwich Albion FC",
+      "tag": "efl-championship",
+      "lh": 0.89,
+      "la": 1.43,
+      "n_anchors": 11
+    },
+    {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.4,
@@ -97,6 +104,13 @@
       "n_anchors": 12
     },
     {
+      "event": "Preston North End FC vs. Derby County FC",
+      "tag": "efl-championship",
+      "lh": 1.28,
+      "la": 1.27,
+      "n_anchors": 7
+    },
+    {
       "event": "Charlton Athletic FC vs. Southampton FC",
       "tag": "efl-championship",
       "lh": 1.24,
@@ -104,24 +118,10 @@
       "n_anchors": 9
     },
     {
-      "event": "Preston North End FC vs. Derby County FC",
-      "tag": "efl-championship",
-      "lh": 1.29,
-      "la": 1.29,
-      "n_anchors": 7
-    },
-    {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
       "lh": 1.9,
       "la": 0.99,
-      "n_anchors": 7
-    },
-    {
-      "event": "Sheffield United FC vs. Middlesbrough FC",
-      "tag": "efl-championship",
-      "lh": 1.19,
-      "la": 1.48,
       "n_anchors": 7
     }
   ],
@@ -156,13 +156,6 @@
       "n_anchors": 11
     },
     {
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "tag": "nhl",
-      "lh": 3.25,
-      "la": 2.73,
-      "n_anchors": 11
-    },
-    {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
       "lh": 3.56,
@@ -172,8 +165,15 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.5,
+      "lh": 3.49,
       "la": 2.62,
+      "n_anchors": 11
+    },
+    {
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "tag": "nhl",
+      "lh": 3.25,
+      "la": 2.73,
       "n_anchors": 11
     },
     {
@@ -184,11 +184,11 @@
       "n_anchors": 11
     },
     {
-      "event": "New Jersey Devils vs. Buffalo Sabres",
+      "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.98,
-      "la": 3.43,
-      "n_anchors": 12
+      "lh": 3.0,
+      "la": 3.17,
+      "n_anchors": 11
     }
   ],
   "nhl_approved_maker": [],
