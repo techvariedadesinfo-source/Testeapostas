@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 16:20 UTC",
+  "generated_at_utc": "2026-12-26 16:38 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,15 +22,15 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.1,
-      "la": 2.19,
-      "n_anchors": 12
+      "lh": 1.13,
+      "la": 2.13,
+      "n_anchors": 11
     },
     {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
-      "lh": 1.37,
-      "la": 1.88,
+      "lh": 1.36,
+      "la": 1.89,
       "n_anchors": 12
     },
     {
@@ -78,46 +78,32 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.56,
-      "la": 0.98,
+      "lh": 1.58,
+      "la": 0.96,
       "n_anchors": 12
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.83,
-      "la": 2.55,
+      "lh": 0.84,
+      "la": 2.56,
       "n_anchors": 12
     }
   ],
-  "football_approved_maker": [
-    {
-      "date_utc": "2026-12-26",
-      "venue": "Polymarket",
-      "sport": "Football (premier-league)",
-      "event": "Hull City AFC vs. Liverpool FC",
-      "pick": "Spread: Liverpool FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.37,
-      "eff_odd": 2.703,
-      "fair_p_pct": 39.4,
-      "adj_p_pct": 38.4,
-      "ev_adj_pct": 3.77,
-      "stake_usd": 1.85,
-      "shares": 5.0,
-      "depth_2c_usd": 93334.0,
-      "spread": 0.01,
-      "market_id": "7906480",
-      "token_id": "892513804229352253127435947949787272878555117737653159699081544695080288256",
-      "adverse_flag": 0
-    }
-  ],
+  "football_approved_maker": [],
   "nhl_modeled": [
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.46,
-      "la": 2.65,
+      "lh": 3.34,
+      "la": 2.77,
+      "n_anchors": 11
+    },
+    {
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "tag": "nhl",
+      "lh": 3.01,
+      "la": 3.01,
       "n_anchors": 11
     },
     {
@@ -126,13 +112,6 @@
       "lh": 3.61,
       "la": 2.52,
       "n_anchors": 12
-    },
-    {
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "tag": "nhl",
-      "lh": 3.04,
-      "la": 2.98,
-      "n_anchors": 11
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
@@ -158,21 +137,21 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.18,
-      "la": 2.33,
+      "lh": 4.19,
+      "la": 2.34,
       "n_anchors": 11
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
-      "lh": 3.22,
-      "la": 2.96,
+      "lh": 3.23,
+      "la": 2.97,
       "n_anchors": 11
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.55,
+      "lh": 3.56,
       "la": 2.59,
       "n_anchors": 11
     },
