@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 04:48 UTC",
+  "generated_at_utc": "2026-12-26 05:06 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -29,9 +29,23 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.07,
-      "la": 2.32,
+      "lh": 1.06,
+      "la": 2.31,
       "n_anchors": 12
+    },
+    {
+      "event": "Fulham FC vs. Brighton & Hove Albion FC",
+      "tag": "premier-league",
+      "lh": 1.06,
+      "la": 1.73,
+      "n_anchors": 10
+    },
+    {
+      "event": "Ipswich Town FC vs. Brentford FC",
+      "tag": "premier-league",
+      "lh": 1.12,
+      "la": 2.03,
+      "n_anchors": 11
     },
     {
       "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
@@ -76,6 +90,13 @@
       "n_anchors": 11
     },
     {
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.54,
+      "la": 1.36,
+      "n_anchors": 10
+    },
+    {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.4,
@@ -102,27 +123,6 @@
       "lh": 1.55,
       "la": 1.63,
       "n_anchors": 12
-    },
-    {
-      "event": "Preston North End FC vs. Derby County FC",
-      "tag": "efl-championship",
-      "lh": 1.28,
-      "la": 1.28,
-      "n_anchors": 8
-    },
-    {
-      "event": "Charlton Athletic FC vs. Southampton FC",
-      "tag": "efl-championship",
-      "lh": 1.24,
-      "la": 1.83,
-      "n_anchors": 9
-    },
-    {
-      "event": "Queens Park Rangers FC vs. Bristol City FC",
-      "tag": "efl-championship",
-      "lh": 1.91,
-      "la": 1.0,
-      "n_anchors": 7
     }
   ],
   "football_approved_maker": [],
@@ -130,8 +130,8 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.16,
-      "la": 2.35,
+      "lh": 4.17,
+      "la": 2.34,
       "n_anchors": 10
     },
     {
@@ -146,28 +146,28 @@
       "tag": "nhl",
       "lh": 3.61,
       "la": 2.78,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
       "lh": 3.55,
       "la": 2.57,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
       "lh": 3.56,
       "la": 2.59,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
       "lh": 3.49,
       "la": 2.62,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
@@ -186,9 +186,16 @@
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 3.0,
-      "la": 3.17,
+      "lh": 3.01,
+      "la": 3.16,
       "n_anchors": 11
+    },
+    {
+      "event": "New Jersey Devils vs. Buffalo Sabres",
+      "tag": "nhl",
+      "lh": 2.98,
+      "la": 3.43,
+      "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [],
