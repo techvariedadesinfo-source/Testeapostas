@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 08:21 UTC",
+  "generated_at_utc": "2026-12-26 08:39 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -29,9 +29,16 @@
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.6,
+      "lh": 1.61,
       "la": 1.22,
       "n_anchors": 11
+    },
+    {
+      "event": "Newcastle United FC vs. Manchester City FC",
+      "tag": "premier-league",
+      "lh": 1.38,
+      "la": 1.84,
+      "n_anchors": 12
     },
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
@@ -39,13 +46,6 @@
       "lh": 1.04,
       "la": 1.75,
       "n_anchors": 10
-    },
-    {
-      "event": "Newcastle United FC vs. Manchester City FC",
-      "tag": "premier-league",
-      "lh": 1.36,
-      "la": 1.86,
-      "n_anchors": 12
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
@@ -79,7 +79,7 @@
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.54,
-      "la": 1.0,
+      "la": 1.01,
       "n_anchors": 10
     },
     {
@@ -99,29 +99,29 @@
     {
       "event": "West Ham United FC vs. Norwich City FC",
       "tag": "efl-championship",
-      "lh": 1.95,
-      "la": 1.11,
-      "n_anchors": 11
+      "lh": 1.92,
+      "la": 1.09,
+      "n_anchors": 10
     },
     {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
-      "lh": 1.93,
-      "la": 0.98,
+      "lh": 1.91,
+      "la": 0.99,
       "n_anchors": 10
-    },
-    {
-      "event": "Kilmarnock FC vs. Rangers FC",
-      "tag": "scottish-premiership",
-      "lh": 0.84,
-      "la": 2.56,
-      "n_anchors": 12
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 3.02,
       "la": 0.81,
+      "n_anchors": 12
+    },
+    {
+      "event": "Kilmarnock FC vs. Rangers FC",
+      "tag": "scottish-premiership",
+      "lh": 0.87,
+      "la": 2.52,
       "n_anchors": 12
     },
     {
@@ -132,17 +132,10 @@
       "n_anchors": 11
     },
     {
-      "event": "Dundee FC vs. St Mirren FC",
-      "tag": "scottish-premiership",
-      "lh": 1.4,
-      "la": 1.38,
-      "n_anchors": 10
-    },
-    {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
       "lh": 1.58,
-      "la": 1.6,
+      "la": 1.61,
       "n_anchors": 11
     }
   ],
@@ -172,7 +165,7 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.17,
+      "lh": 4.16,
       "la": 2.34,
       "n_anchors": 10
     },
