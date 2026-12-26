@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 01:52 UTC",
+  "generated_at_utc": "2026-12-26 02:10 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -78,7 +78,7 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.0,
+      "lh": 3.01,
       "la": 0.79,
       "n_anchors": 12
     },
@@ -130,15 +130,15 @@
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.15,
-      "la": 2.34,
+      "lh": 4.16,
+      "la": 2.35,
       "n_anchors": 10
     },
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.58,
-      "la": 2.78,
+      "lh": 3.57,
+      "la": 2.77,
       "n_anchors": 11
     },
     {
@@ -151,7 +151,7 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.49,
+      "lh": 3.5,
       "la": 2.63,
       "n_anchors": 11
     },
