@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 13:41 UTC",
+  "generated_at_utc": "2026-12-26 13:59 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -29,30 +29,30 @@
     {
       "event": "Everton FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.53,
-      "la": 0.95,
-      "n_anchors": 11
-    },
-    {
-      "event": "Newcastle United FC vs. Manchester City FC",
-      "tag": "premier-league",
-      "lh": 1.37,
-      "la": 1.86,
-      "n_anchors": 12
-    },
-    {
-      "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
-      "tag": "premier-league",
-      "lh": 1.59,
-      "la": 1.31,
+      "lh": 1.58,
+      "la": 0.93,
       "n_anchors": 11
     },
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.0,
-      "la": 1.69,
+      "lh": 0.98,
+      "la": 1.75,
       "n_anchors": 10
+    },
+    {
+      "event": "Newcastle United FC vs. Manchester City FC",
+      "tag": "premier-league",
+      "lh": 1.38,
+      "la": 1.87,
+      "n_anchors": 12
+    },
+    {
+      "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
+      "tag": "premier-league",
+      "lh": 1.58,
+      "la": 1.3,
+      "n_anchors": 11
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
@@ -86,7 +86,7 @@
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.21,
-      "la": 0.51,
+      "la": 0.5,
       "n_anchors": 11
     },
     {
@@ -106,29 +106,29 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.06,
-      "la": 0.79,
+      "lh": 3.04,
+      "la": 0.8,
       "n_anchors": 12
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.87,
-      "la": 2.5,
+      "lh": 0.86,
+      "la": 2.51,
       "n_anchors": 12
     },
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.54,
-      "la": 1.51,
+      "lh": 1.53,
+      "la": 1.48,
       "n_anchors": 11
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.32,
-      "la": 1.37,
+      "lh": 1.36,
+      "la": 1.33,
       "n_anchors": 10
     },
     {
@@ -156,11 +156,18 @@
       "n_anchors": 12
     },
     {
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "tag": "nhl",
+      "lh": 3.2,
+      "la": 2.76,
+      "n_anchors": 11
+    },
+    {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.18,
+      "lh": 4.17,
       "la": 2.33,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
@@ -184,6 +191,13 @@
       "n_anchors": 12
     },
     {
+      "event": "Vancouver Canucks vs. Calgary Flames",
+      "tag": "nhl",
+      "lh": 3.6,
+      "la": 2.79,
+      "n_anchors": 12
+    },
+    {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
       "lh": 3.21,
@@ -191,24 +205,10 @@
       "n_anchors": 11
     },
     {
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "tag": "nhl",
-      "lh": 3.2,
-      "la": 2.76,
-      "n_anchors": 11
-    },
-    {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.09,
+      "lh": 3.1,
       "la": 2.91,
-      "n_anchors": 11
-    },
-    {
-      "event": "Utah vs. Los Angeles Kings",
-      "tag": "nhl",
-      "lh": 2.99,
-      "la": 3.17,
       "n_anchors": 11
     }
   ],
