@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 11:55 UTC",
+  "generated_at_utc": "2026-12-26 12:13 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,14 +22,14 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.11,
+      "lh": 1.1,
       "la": 2.36,
       "n_anchors": 12
     },
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.6,
+      "lh": 1.61,
       "la": 1.24,
       "n_anchors": 11
     },
@@ -107,15 +107,15 @@
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.2,
-      "la": 1.65,
+      "la": 1.66,
       "n_anchors": 11
     },
     {
       "event": "Bolton Wanderers FC vs. Burnley FC",
       "tag": "efl-championship",
-      "lh": 1.6,
-      "la": 1.38,
-      "n_anchors": 11
+      "lh": 1.61,
+      "la": 1.39,
+      "n_anchors": 12
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
@@ -141,8 +141,8 @@
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.57,
-      "la": 1.33,
+      "lh": 1.58,
+      "la": 1.32,
       "n_anchors": 11
     },
     {
@@ -158,14 +158,14 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.47,
-      "la": 2.62,
+      "lh": 3.46,
+      "la": 2.61,
       "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.6,
+      "lh": 3.61,
       "la": 2.54,
       "n_anchors": 12
     },
@@ -187,14 +187,7 @@
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
       "lh": 3.57,
-      "la": 2.59,
-      "n_anchors": 12
-    },
-    {
-      "event": "Detroit Red Wings vs. Nashville Predators",
-      "tag": "nhl",
-      "lh": 3.23,
-      "la": 2.76,
+      "la": 2.58,
       "n_anchors": 11
     },
     {
@@ -203,6 +196,20 @@
       "lh": 2.98,
       "la": 3.42,
       "n_anchors": 12
+    },
+    {
+      "event": "New York Islanders vs. Boston Bruins",
+      "tag": "nhl",
+      "lh": 3.21,
+      "la": 2.94,
+      "n_anchors": 11
+    },
+    {
+      "event": "Detroit Red Wings vs. Nashville Predators",
+      "tag": "nhl",
+      "lh": 3.23,
+      "la": 2.75,
+      "n_anchors": 11
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
@@ -216,13 +223,6 @@
       "tag": "nhl",
       "lh": 3.6,
       "la": 2.8,
-      "n_anchors": 11
-    },
-    {
-      "event": "Utah vs. Los Angeles Kings",
-      "tag": "nhl",
-      "lh": 2.99,
-      "la": 3.16,
       "n_anchors": 11
     }
   ],
