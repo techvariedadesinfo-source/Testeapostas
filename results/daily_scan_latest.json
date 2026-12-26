@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 07:28 UTC",
+  "generated_at_utc": "2026-12-26 07:46 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,7 +22,7 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.12,
+      "lh": 1.13,
       "la": 2.34,
       "n_anchors": 12
     },
@@ -62,6 +62,13 @@
       "n_anchors": 7
     },
     {
+      "event": "Real Sociedad de Fútbol vs. CA Osasuna",
+      "tag": "la-liga",
+      "lh": 2.0,
+      "la": 1.04,
+      "n_anchors": 6
+    },
+    {
       "event": "Toulouse FC vs. Angers SCO",
       "tag": "ligue-1",
       "lh": 2.16,
@@ -99,15 +106,15 @@
     {
       "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
       "tag": "efl-championship",
-      "lh": 2.08,
-      "la": 1.01,
+      "lh": 2.07,
+      "la": 1.02,
       "n_anchors": 11
     },
     {
       "event": "West Ham United FC vs. Norwich City FC",
       "tag": "efl-championship",
       "lh": 1.94,
-      "la": 1.12,
+      "la": 1.11,
       "n_anchors": 11
     },
     {
@@ -120,7 +127,7 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.03,
+      "lh": 3.02,
       "la": 0.8,
       "n_anchors": 12
     },
@@ -135,60 +142,26 @@
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
       "lh": 0.8,
-      "la": 2.55,
+      "la": 2.54,
       "n_anchors": 12
     },
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
       "lh": 1.57,
-      "la": 1.61,
+      "la": 1.6,
       "n_anchors": 11
     }
   ],
-  "football_approved_maker": [
-    {
-      "date_utc": "2026-12-26",
-      "venue": "Polymarket",
-      "sport": "Football (efl-championship)",
-      "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
-      "pick": "Spread: Wolverhampton Wanderers FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.36,
-      "eff_odd": 2.778,
-      "fair_p_pct": 38.3,
-      "adj_p_pct": 37.3,
-      "ev_adj_pct": 3.63,
-      "stake_usd": 1.8,
-      "shares": 5.0,
-      "depth_2c_usd": 1320.4,
-      "spread": 0.01,
-      "market_id": "8037184",
-      "token_id": "736386247701225292200610111442755485958947572419829240790046618338031828992",
-      "adverse_flag": 0
-    },
-    {
-      "date_utc": "2026-12-26",
-      "venue": "Polymarket",
-      "sport": "Football (premier-league)",
-      "event": "Hull City AFC vs. Liverpool FC",
-      "pick": "Spread: Liverpool FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.4,
-      "eff_odd": 2.5,
-      "fair_p_pct": 42.4,
-      "adj_p_pct": 41.4,
-      "ev_adj_pct": 3.51,
-      "stake_usd": 2.0,
-      "shares": 5.0,
-      "depth_2c_usd": 39866.9,
-      "spread": 0.01,
-      "market_id": "7906480",
-      "token_id": "892513804229352253127435947949787272878555117737653159699081544695080288256",
-      "adverse_flag": 0
-    }
-  ],
+  "football_approved_maker": [],
   "nhl_modeled": [
+    {
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "tag": "nhl",
+      "lh": 3.49,
+      "la": 2.62,
+      "n_anchors": 11
+    },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
@@ -209,13 +182,6 @@
       "lh": 4.17,
       "la": 2.34,
       "n_anchors": 10
-    },
-    {
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
-      "tag": "nhl",
-      "lh": 3.49,
-      "la": 2.62,
-      "n_anchors": 12
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
