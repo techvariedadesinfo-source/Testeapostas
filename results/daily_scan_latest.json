@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 21:19 UTC",
+  "generated_at_utc": "2026-12-26 21:37 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -45,7 +45,7 @@
       "tag": "ligue-1",
       "lh": 2.15,
       "la": 0.95,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "FC Lorient vs. AJ Auxerre",
@@ -57,15 +57,15 @@
     {
       "event": "AS Monaco FC vs. OGC Nice",
       "tag": "ligue-1",
-      "lh": 1.7,
+      "lh": 1.71,
       "la": 1.2,
-      "n_anchors": 7
+      "n_anchors": 8
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.21,
-      "la": 0.5,
+      "lh": 3.2,
+      "la": 0.51,
       "n_anchors": 11
     },
     {
@@ -86,7 +86,7 @@
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
       "lh": 2.05,
-      "la": 1.01,
+      "la": 1.0,
       "n_anchors": 12
     },
     {
@@ -99,8 +99,8 @@
     {
       "event": "Aston Villa FC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.72,
-      "la": 1.74,
+      "lh": 1.7,
+      "la": 1.75,
       "n_anchors": 9
     },
     {
@@ -137,8 +137,8 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.17,
-      "la": 2.87,
+      "lh": 3.16,
+      "la": 2.88,
       "n_anchors": 11
     },
     {
@@ -151,22 +151,22 @@
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.92,
-      "la": 3.22,
+      "lh": 2.91,
+      "la": 3.21,
       "n_anchors": 11
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.97,
-      "la": 3.47,
+      "lh": 2.96,
+      "la": 3.48,
       "n_anchors": 13
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
       "lh": 4.12,
-      "la": 2.22,
+      "la": 2.23,
       "n_anchors": 12
     },
     {
@@ -174,12 +174,12 @@
       "tag": "nhl",
       "lh": 3.62,
       "la": 2.51,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.48,
+      "lh": 3.47,
       "la": 2.61,
       "n_anchors": 12
     },
