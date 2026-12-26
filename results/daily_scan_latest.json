@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 16:55 UTC",
+  "generated_at_utc": "2026-12-26 17:13 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,22 +22,29 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.15,
-      "la": 2.11,
+      "lh": 1.14,
+      "la": 2.12,
       "n_anchors": 11
     },
     {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
       "lh": 1.36,
-      "la": 1.89,
+      "la": 1.92,
       "n_anchors": 12
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 3.07,
-      "la": 0.83,
+      "lh": 3.09,
+      "la": 0.81,
+      "n_anchors": 7
+    },
+    {
+      "event": "Real Madrid CF vs. Getafe CF",
+      "tag": "la-liga",
+      "lh": 3.17,
+      "la": 0.55,
       "n_anchors": 7
     },
     {
@@ -85,32 +92,46 @@
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.83,
-      "la": 2.55,
+      "lh": 0.84,
+      "la": 2.58,
       "n_anchors": 12
-    },
-    {
-      "event": "Real Madrid CF vs. Getafe CF",
-      "tag": "la-liga",
-      "lh": 3.16,
-      "la": 0.55,
-      "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-26",
+      "venue": "Polymarket",
+      "sport": "Football (premier-league)",
+      "event": "Hull City AFC vs. Liverpool FC",
+      "pick": "Spread: Liverpool FC (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.35,
+      "eff_odd": 2.857,
+      "fair_p_pct": 37.1,
+      "adj_p_pct": 36.1,
+      "ev_adj_pct": 3.04,
+      "stake_usd": 1.75,
+      "shares": 5.0,
+      "depth_2c_usd": 41284.9,
+      "spread": 0.01,
+      "market_id": "7906480",
+      "token_id": "892513804229352253127435947949787272878555117737653159699081544695080288256",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
       "lh": 3.35,
       "la": 2.77,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.04,
-      "la": 2.98,
+      "lh": 3.05,
+      "la": 2.99,
       "n_anchors": 11
     },
     {
@@ -130,9 +151,16 @@
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.97,
-      "la": 3.48,
-      "n_anchors": 12
+      "lh": 2.98,
+      "la": 3.47,
+      "n_anchors": 13
+    },
+    {
+      "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
+      "tag": "nhl",
+      "lh": 4.12,
+      "la": 2.27,
+      "n_anchors": 11
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
@@ -142,24 +170,17 @@
       "n_anchors": 12
     },
     {
-      "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
+      "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 4.16,
-      "la": 2.3,
-      "n_anchors": 12
+      "lh": 3.57,
+      "la": 2.81,
+      "n_anchors": 13
     },
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.83,
-      "la": 3.5,
-      "n_anchors": 13
-    },
-    {
-      "event": "Vancouver Canucks vs. Calgary Flames",
-      "tag": "nhl",
-      "lh": 3.56,
-      "la": 2.79,
+      "lh": 2.82,
+      "la": 3.49,
       "n_anchors": 13
     },
     {
@@ -172,7 +193,7 @@
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.98,
+      "lh": 2.97,
       "la": 3.17,
       "n_anchors": 11
     }
