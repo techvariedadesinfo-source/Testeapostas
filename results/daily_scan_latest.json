@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 18:40 UTC",
+  "generated_at_utc": "2026-12-26 18:58 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -22,8 +22,8 @@
     {
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
-      "lh": 1.33,
-      "la": 1.87,
+      "lh": 1.26,
+      "la": 1.82,
       "n_anchors": 12
     },
     {
@@ -43,8 +43,8 @@
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
-      "lh": 1.99,
-      "la": 1.04,
+      "lh": 1.98,
+      "la": 1.05,
       "n_anchors": 6
     },
     {
@@ -71,8 +71,8 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.58,
-      "la": 0.96,
+      "lh": 1.57,
+      "la": 0.95,
       "n_anchors": 11
     },
     {
@@ -95,6 +95,13 @@
       "lh": 1.7,
       "la": 1.33,
       "n_anchors": 9
+    },
+    {
+      "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
+      "tag": "premier-league",
+      "lh": 1.38,
+      "la": 1.47,
+      "n_anchors": 7
     }
   ],
   "football_approved_maker": [],
@@ -109,8 +116,8 @@
     {
       "event": "Tampa Bay Lightning vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.05,
-      "la": 3.02,
+      "lh": 3.07,
+      "la": 3.01,
       "n_anchors": 11
     },
     {
@@ -130,29 +137,29 @@
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.95,
-      "la": 3.21,
+      "lh": 2.93,
+      "la": 3.23,
       "n_anchors": 11
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.98,
+      "lh": 2.96,
       "la": 3.47,
-      "n_anchors": 12
+      "n_anchors": 13
     },
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
       "lh": 3.2,
-      "la": 2.84,
+      "la": 2.83,
       "n_anchors": 11
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.11,
-      "la": 2.24,
+      "lh": 4.12,
+      "la": 2.23,
       "n_anchors": 12
     },
     {
@@ -174,7 +181,7 @@
       "tag": "nhl",
       "lh": 3.54,
       "la": 2.58,
-      "n_anchors": 11
+      "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [],
