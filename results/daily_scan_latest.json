@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 10:26 UTC",
+  "generated_at_utc": "2026-12-26 10:44 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -37,7 +37,7 @@
       "event": "Newcastle United FC vs. Manchester City FC",
       "tag": "premier-league",
       "lh": 1.38,
-      "la": 1.85,
+      "la": 1.84,
       "n_anchors": 12
     },
     {
@@ -85,43 +85,43 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.54,
+      "lh": 1.53,
       "la": 1.01,
-      "n_anchors": 10
-    },
-    {
-      "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
-      "tag": "efl-championship",
-      "lh": 2.06,
-      "la": 1.02,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.17,
-      "la": 1.51,
+      "la": 1.52,
       "n_anchors": 11
+    },
+    {
+      "event": "Bolton Wanderers FC vs. Burnley FC",
+      "tag": "efl-championship",
+      "lh": 1.65,
+      "la": 1.47,
+      "n_anchors": 12
     },
     {
       "event": "West Ham United FC vs. Norwich City FC",
       "tag": "efl-championship",
       "lh": 1.9,
-      "la": 1.08,
-      "n_anchors": 10
-    },
-    {
-      "event": "Queens Park Rangers FC vs. Bristol City FC",
-      "tag": "efl-championship",
-      "lh": 1.9,
-      "la": 0.99,
+      "la": 1.07,
       "n_anchors": 10
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.03,
+      "lh": 3.04,
       "la": 0.79,
+      "n_anchors": 12
+    },
+    {
+      "event": "Kilmarnock FC vs. Rangers FC",
+      "tag": "scottish-premiership",
+      "lh": 0.86,
+      "la": 2.49,
       "n_anchors": 12
     },
     {
@@ -130,13 +130,6 @@
       "lh": 1.33,
       "la": 1.36,
       "n_anchors": 10
-    },
-    {
-      "event": "Kilmarnock FC vs. Rangers FC",
-      "tag": "scottish-premiership",
-      "lh": 0.86,
-      "la": 2.5,
-      "n_anchors": 12
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
@@ -158,7 +151,7 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.45,
+      "lh": 3.46,
       "la": 2.63,
       "n_anchors": 12
     },
@@ -172,14 +165,14 @@
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.83,
+      "lh": 2.82,
       "la": 3.52,
       "n_anchors": 12
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 4.17,
+      "lh": 4.16,
       "la": 2.33,
       "n_anchors": 11
     },
