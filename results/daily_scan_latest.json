@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 06:53 UTC",
+  "generated_at_utc": "2026-12-26 07:10 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -30,7 +30,7 @@
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
       "lh": 1.59,
-      "la": 1.23,
+      "la": 1.22,
       "n_anchors": 11
     },
     {
@@ -50,7 +50,7 @@
     {
       "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
       "tag": "premier-league",
-      "lh": 1.6,
+      "lh": 1.59,
       "la": 1.31,
       "n_anchors": 11
     },
@@ -85,8 +85,15 @@
     {
       "event": "Preston North End FC vs. Derby County FC",
       "tag": "efl-championship",
-      "lh": 1.27,
-      "la": 1.24,
+      "lh": 1.28,
+      "la": 1.25,
+      "n_anchors": 11
+    },
+    {
+      "event": "Lincoln City FC vs. West Bromwich Albion FC",
+      "tag": "efl-championship",
+      "lh": 0.89,
+      "la": 1.43,
       "n_anchors": 11
     },
     {
@@ -94,13 +101,6 @@
       "tag": "efl-championship",
       "lh": 2.08,
       "la": 1.01,
-      "n_anchors": 11
-    },
-    {
-      "event": "Lincoln City FC vs. West Bromwich Albion FC",
-      "tag": "efl-championship",
-      "lh": 0.9,
-      "la": 1.44,
       "n_anchors": 11
     },
     {
@@ -113,23 +113,16 @@
     {
       "event": "Queens Park Rangers FC vs. Bristol City FC",
       "tag": "efl-championship",
-      "lh": 1.93,
+      "lh": 1.92,
       "la": 0.98,
       "n_anchors": 10
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.01,
+      "lh": 3.02,
       "la": 0.8,
       "n_anchors": 12
-    },
-    {
-      "event": "St Johnstone FC vs. Aberdeen FC",
-      "tag": "scottish-premiership",
-      "lh": 1.54,
-      "la": 1.36,
-      "n_anchors": 10
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -165,10 +158,10 @@
       "eff_odd": 2.778,
       "fair_p_pct": 38.3,
       "adj_p_pct": 37.3,
-      "ev_adj_pct": 3.66,
+      "ev_adj_pct": 3.64,
       "stake_usd": 1.8,
       "shares": 5.0,
-      "depth_2c_usd": 1264.6,
+      "depth_2c_usd": 1322.3,
       "spread": 0.01,
       "market_id": "8037184",
       "token_id": "736386247701225292200610111442755485958947572419829240790046618338031828992",
@@ -185,10 +178,10 @@
       "eff_odd": 2.5,
       "fair_p_pct": 42.4,
       "adj_p_pct": 41.4,
-      "ev_adj_pct": 3.48,
+      "ev_adj_pct": 3.42,
       "stake_usd": 2.0,
       "shares": 5.0,
-      "depth_2c_usd": 29856.3,
+      "depth_2c_usd": 43405.7,
       "spread": 0.01,
       "market_id": "7906480",
       "token_id": "892513804229352253127435947949787272878555117737653159699081544695080288256",
