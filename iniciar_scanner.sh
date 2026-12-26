@@ -16,7 +16,7 @@ while true; do
   python3 daily_scanner.py || true
 
   if command -v git >/dev/null 2>&1; then
-    git add data/paper_trades_v3.csv results/daily_scan_latest.json >/dev/null 2>&1 || true
+    git add data/paper_trades_v3.csv data/shadow_log.csv results/daily_scan_latest.json >/dev/null 2>&1 || true
     if ! git diff --cached --quiet; then
       git commit -m "chore: pc scan $(date -u +'%Y-%m-%d %H:%M UTC')" >/dev/null 2>&1 || true
       git pull --rebase --autostash origin main >/dev/null 2>&1 || true

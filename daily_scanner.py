@@ -54,6 +54,7 @@ OUT_DIR = ROOT / "results"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 LEDGER_PATH = DATA_DIR / "paper_trades_v3.csv"
+SHADOW_PATH = DATA_DIR / "shadow_log.csv"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SportsEVLab/3.5)"}
 
@@ -93,11 +94,24 @@ LEDGER_COLS = [
     "adverse_flag", "status", "pnl_usd",
 ]
 
+SHADOW_COLS = [
+    "date_utc", "sport", "event", "pick", "market_kind", "line",
+    "exec_price", "fair_p_pct", "adj_p_pct", "ev_adj_pct", "blocked_by",
+    "depth_2c_usd", "spread", "market_id", "token_id",
+    "status", "outcome_win", "pnl_per_usd",
+]
+
 
 def ensure_ledger():
     if not LEDGER_PATH.exists():
         with open(LEDGER_PATH, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(LEDGER_COLS)
+
+
+def ensure_shadow_log():
+    if not SHADOW_PATH.exists():
+        with open(SHADOW_PATH, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(SHADOW_COLS)
 
 
 def send_telegram(msg: str):
@@ -222,6 +236,106 @@ def auto_settle_pending() -> int:
     if changed > 0:
         df.to_csv(LEDGER_PATH, index=False)
     return changed
+
+
+def auto_settle_shadow() -> tuple[int, int, int]:
+    """Automatically settle closed SHADOW_OPEN candidates in data/shadow_log.csv.
+    Returns (newly_settled, total_open, total_settled)."""
+    ensure_shadow_log()
+    df = pd.read_csv(SHADOW_PATH)
+    if df.empty or "market_id" not in df.columns:
+        return 0, 0, 0
+    changed = 0
+    for idx, row in df.iterrows():
+        if str(row.get("status", "")) != "SHADOW_OPEN":
+            continue
+        mid = str(row.get("market_id", "")).strip()
+        if not mid or mid.lower() == "nan":
+            continue
+        try:
+            r = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
+            if r.status_code != 200:
+                continue
+            m = r.json()
+            if not m.get("closed"):
+                continue
+            prices_raw = m.get("outcomePrices")
+            prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
+            if len(prices) < 2:
+                continue
+            p_yes = float(prices[0])
+            p_no = float(prices[1])
+            exec_px = float(row["exec_price"])
+            if p_yes >= 0.99 and p_no <= 0.01 and exec_px > 0:
+                df.at[idx, "status"] = "SHADOW_WIN"
+                df.at[idx, "outcome_win"] = 1
+                df.at[idx, "pnl_per_usd"] = round((1.0 / exec_px) - 1.0, 4)
+                changed += 1
+            elif p_yes <= 0.01 and p_no >= 0.99:
+                df.at[idx, "status"] = "SHADOW_LOSS"
+                df.at[idx, "outcome_win"] = 0
+                df.at[idx, "pnl_per_usd"] = -1.0
+                changed += 1
+        except Exception:
+            continue
+    if changed > 0:
+        df.to_csv(SHADOW_PATH, index=False)
+    n_open = int((df["status"] == "SHADOW_OPEN").sum())
+    n_setl = int(df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"]).sum())
+    return changed, n_open, n_setl
+
+
+def append_shadow_candidates(candidates: list[dict]) -> int:
+    """Append unique EV>0% shadow candidates (deduplicated by date_utc|event|pick)."""
+    ensure_shadow_log()
+    df = pd.read_csv(SHADOW_PATH)
+    existing = set()
+    if not df.empty:
+        existing = set((df["date_utc"].astype(str) + "|" + df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
+    added = 0
+    rows_to_add = []
+    for c in candidates:
+        key = f"{c['date_utc']}|{c['event']}|{c['pick']}"
+        if key in existing:
+            continue
+        existing.add(key)
+        rows_to_add.append([c.get(col, "") for col in SHADOW_COLS])
+        added += 1
+    if rows_to_add:
+        with open(SHADOW_PATH, "a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows(rows_to_add)
+    return added
+
+
+def print_shadow_summary():
+    """Print calibration breakdown of shadow_log.csv by filter bucket."""
+    ensure_shadow_log()
+    df = pd.read_csv(SHADOW_PATH)
+    print(f"\n=== Shadow Calibration Log ({SHADOW_PATH.name}) ===")
+    if df.empty:
+        print("Nenhum sinal shadow registrado ainda.")
+        return
+    n_open = int((df["status"] == "SHADOW_OPEN").sum())
+    setl = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])].copy()
+    print(f"Total: {len(df)} registrados | {n_open} aguardando resultado | {len(setl)} liquidados")
+    if setl.empty:
+        buckets = df["blocked_by"].fillna("PASS").value_counts().head(8)
+        print("Por filtro (aguardando liquidação):")
+        for b, cnt in buckets.items():
+            print(f"  {str(b):<24} {cnt:>4} sinais")
+        return
+    setl["outcome_win"] = pd.to_numeric(setl["outcome_win"], errors="coerce").fillna(0.0)
+    setl["exec_price"] = pd.to_numeric(setl["exec_price"], errors="coerce").fillna(0.0)
+    setl["fair_p"] = pd.to_numeric(setl["fair_p_pct"], errors="coerce").fillna(0.0) / 100.0
+    setl["pnl_per_usd"] = pd.to_numeric(setl["pnl_per_usd"], errors="coerce").fillna(0.0)
+    print(f"  {'Filtro':<22} {'N':>4} {'Win%':>7} {'Mkt%':>7} {'ROI/$1':>8} {'BrierMod':>9} {'BrierMkt':>9}")
+    for b, g in setl.groupby(setl["blocked_by"].fillna("PASS")):
+        wr = g["outcome_win"].mean() * 100.0
+        mp = g["exec_price"].mean() * 100.0
+        roi = g["pnl_per_usd"].mean() * 100.0
+        bm = ((g["fair_p"] - g["outcome_win"]) ** 2).mean()
+        bk = ((g["exec_price"] - g["outcome_win"]) ** 2).mean()
+        print(f"  {str(b)[:22]:<22} {len(g):>4} {wr:>6.1f}% {mp:>6.1f}% {roi:>+7.1f}% {bm:>9.4f} {bk:>9.4f}")
 
 
 def read_bankroll_state():
@@ -464,6 +578,7 @@ def scan_football_polymarket(state):
 
     approved = []
     flagged = []
+    shadow_candidates = []
     modeled_summary = []
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -487,50 +602,83 @@ def scan_football_polymarket(state):
         for x in linked:
             if x["spread"] > MAX_SPREAD or x["depth_2c"] < MIN_DEPTH_2C_USD:
                 continue
-            if x["kind"] in ("home_spread", "away_spread") and abs(float(x["param"])) > MAX_ABS_SPREAD_LINE:
-                continue
             fair_p = grid_prob(grid, x["kind"], x["param"])
             adj_p = max(0.01, fair_p - PROB_HAIRCUT)  # Conservative 1.0 pp haircut!
 
-            # Check Maker 0% fee first
+            # Check Maker 0% fee
             maker_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
-            if MIN_PRICE <= maker_px <= MAX_PRICE:
-                eff_odd_m = 1.0 / maker_px
-                ev_m = adj_p * eff_odd_m - 1.0
-                if ev_m >= MIN_EV_MAKER_ADJ:
-                    b_net = eff_odd_m - 1.0
-                    fk = (b_net * adj_p - (1.0 - adj_p)) / b_net
-                    stake = min(state["bankroll"] * MAX_BET_PCT, max(0.0, state["bankroll"] * fk * KELLY_FRACTION))
-                    # Enforce Polymarket 5-share maker minimum if still within 3.5% hard ceiling
-                    shares = max(5.0, round(stake / maker_px, 1)) if (5.0 * maker_px) <= state["bankroll"] * 0.035 else 0.0
-                    stake_final = round(shares * maker_px, 2)
-                    rec = {
-                        "date_utc": today_str,
-                        "venue": "Polymarket",
-                        "sport": f"Football ({match['tag']})",
-                        "event": ev_name,
-                        "pick": x["question"],
-                        "mode": "MAKER_0%",
-                        "exec_price": maker_px,
-                        "eff_odd": round(eff_odd_m, 3),
-                        "fair_p_pct": round(fair_p * 100.0, 1),
-                        "adj_p_pct": round(adj_p * 100.0, 1),
-                        "ev_adj_pct": round(ev_m * 100.0, 2),
-                        "stake_usd": stake_final,
-                        "shares": shares,
-                        "depth_2c_usd": x["depth_2c"],
-                        "spread": x["spread"],
-                        "market_id": x.get("market_id", ""),
-                        "token_id": x.get("token", ""),
-                        "adverse_flag": 0,
-                    }
-                    if ev_m > MAX_SANITY_EV:
-                        flagged.append(rec)
-                    elif stake_final > 0:
-                        approved.append(rec)
+            if maker_px <= 0:
+                continue
+            eff_odd_m = 1.0 / maker_px
+            ev_m = adj_p * eff_odd_m - 1.0
+
+            # Tag strict filters for shadow calibration log (non-bankroll)
+            blocked = []
+            if x["kind"] in ("home_spread", "away_spread") and abs(float(x["param"])) > MAX_ABS_SPREAD_LINE:
+                blocked.append(f"spread>{MAX_ABS_SPREAD_LINE}")
+            if maker_px < MIN_PRICE:
+                blocked.append(f"px<{MIN_PRICE}")
+            elif maker_px > MAX_PRICE:
+                blocked.append(f"px>{MAX_PRICE}")
+            if ev_m < MIN_EV_MAKER_ADJ:
+                blocked.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+
+            if 0.05 <= maker_px <= 0.95 and 0.0 < ev_m <= MAX_SANITY_EV:
+                shadow_candidates.append({
+                    "date_utc": today_str,
+                    "sport": f"Football ({match['tag']})",
+                    "event": ev_name,
+                    "pick": x["question"],
+                    "market_kind": x["kind"],
+                    "line": x["param"],
+                    "exec_price": maker_px,
+                    "fair_p_pct": round(fair_p * 100.0, 1),
+                    "adj_p_pct": round(adj_p * 100.0, 1),
+                    "ev_adj_pct": round(ev_m * 100.0, 2),
+                    "blocked_by": ",".join(blocked) if blocked else "PASS",
+                    "depth_2c_usd": x["depth_2c"],
+                    "spread": x["spread"],
+                    "market_id": x.get("market_id", ""),
+                    "token_id": x.get("token", ""),
+                    "status": "SHADOW_OPEN",
+                    "outcome_win": "",
+                    "pnl_per_usd": "",
+                })
+
+            if not blocked:
+                b_net = eff_odd_m - 1.0
+                fk = (b_net * adj_p - (1.0 - adj_p)) / b_net
+                stake = min(state["bankroll"] * MAX_BET_PCT, max(0.0, state["bankroll"] * fk * KELLY_FRACTION))
+                # Enforce Polymarket 5-share maker minimum if still within 3.5% hard ceiling
+                shares = max(5.0, round(stake / maker_px, 1)) if (5.0 * maker_px) <= state["bankroll"] * 0.035 else 0.0
+                stake_final = round(shares * maker_px, 2)
+                rec = {
+                    "date_utc": today_str,
+                    "venue": "Polymarket",
+                    "sport": f"Football ({match['tag']})",
+                    "event": ev_name,
+                    "pick": x["question"],
+                    "mode": "MAKER_0%",
+                    "exec_price": maker_px,
+                    "eff_odd": round(eff_odd_m, 3),
+                    "fair_p_pct": round(fair_p * 100.0, 1),
+                    "adj_p_pct": round(adj_p * 100.0, 1),
+                    "ev_adj_pct": round(ev_m * 100.0, 2),
+                    "stake_usd": stake_final,
+                    "shares": shares,
+                    "depth_2c_usd": x["depth_2c"],
+                    "spread": x["spread"],
+                    "market_id": x.get("market_id", ""),
+                    "token_id": x.get("token", ""),
+                    "adverse_flag": 0,
+                }
+                if ev_m > MAX_SANITY_EV:
+                    flagged.append(rec)
+                elif stake_final > 0:
+                    approved.append(rec)
 
     approved.sort(key=lambda r: r["ev_adj_pct"], reverse=True)
-    return modeled_summary, approved, flagged
+    return modeled_summary, approved, flagged, shadow_candidates
 
 
 def _nhl_prob(lh: float, la: float, kind: str, param: float) -> float:
@@ -828,6 +976,7 @@ def print_status():
                 f"  [{r['date_utc']}] {r['status']}{adv} | {r['event']} | {r['pick']} "
                 f"@ {float(r['exec_price']):.2f} | EV {ev:+.1f}% | Stake ${float(r['stake_usd']):.2f} | PnL ${pnl:+.2f}"
             )
+    print_shadow_summary()
 
 
 def main():
@@ -840,10 +989,11 @@ def main():
 
     n_filled, n_expired, n_adverse = check_open_maker_orders()
     n_settled_now = auto_settle_pending()
+    sh_settled_now, sh_open, sh_settled_total = auto_settle_shadow()
     st = read_bankroll_state()
     print(f"=== Sports EV Lab — Daily Real-World Scanner ({datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}) ===")
-    if n_filled or n_expired or n_settled_now:
-        print(f"Ciclo CLOB: {n_filled} filled ({n_adverse} adverse) | {n_expired} expired | {n_settled_now} liquidados")
+    if n_filled or n_expired or n_settled_now or sh_settled_now:
+        print(f"Ciclo CLOB: {n_filled} filled ({n_adverse} adverse) | {n_expired} expired | {n_settled_now} liquidados | shadow: {sh_settled_now} liquidados")
     print(f"Bankroll (net -4% FX): ${st['bankroll']:.2f} | DD: {st['dd_pct']:.2f}% | Stop-DD: {STOP_DD_PCT:.0f}% | FillRate: {st['fill_rate_pct']:.1f}% | Status: {'PAUSED' if st['paused'] else 'ACTIVE'}\n")
 
     if st["paused"]:
@@ -851,9 +1001,11 @@ def main():
         return
 
     # 1. Global Football Dixon-Coles Inversion on Polymarket
-    modeled, approved, flagged = scan_football_polymarket(st)
+    modeled, approved, flagged, shadow_candidates = scan_football_polymarket(st)
+    sh_added = append_shadow_candidates(shadow_candidates)
     print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 14 ligas principais, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
     print(f"    Jogos qualificados analisados: {len(modeled)}")
+    print(f"    Shadow Log (EV>0% sem afetar banca): +{sh_added} novos | {sh_open + sh_added} abertos | {sh_settled_total} liquidados")
     for m in modeled:
         print(f"      - {m['event']} [{m['tag']}] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
 
