@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 22:13 UTC",
+  "generated_at_utc": "2026-12-26 22:32 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -34,51 +34,44 @@
       "n_anchors": 10
     },
     {
-      "event": "Real Madrid CF vs. Getafe CF",
-      "tag": "la-liga",
-      "lh": 3.17,
-      "la": 0.54,
-      "n_anchors": 7
-    },
-    {
       "event": "Toulouse FC vs. Angers SCO",
       "tag": "ligue-1",
       "lh": 2.14,
-      "la": 0.95,
+      "la": 0.94,
       "n_anchors": 11
     },
     {
       "event": "FC Lorient vs. AJ Auxerre",
       "tag": "ligue-1",
       "lh": 1.68,
-      "la": 0.91,
+      "la": 0.9,
       "n_anchors": 10
     },
     {
       "event": "AS Monaco FC vs. OGC Nice",
       "tag": "ligue-1",
-      "lh": 1.7,
+      "lh": 1.71,
       "la": 1.2,
       "n_anchors": 11
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.21,
-      "la": 0.5,
+      "lh": 3.22,
+      "la": 0.51,
       "n_anchors": 11
     },
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.55,
-      "la": 0.97,
-      "n_anchors": 12
+      "la": 0.96,
+      "n_anchors": 11
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.91,
+      "lh": 1.92,
       "la": 1.41,
       "n_anchors": 10
     },
@@ -86,7 +79,7 @@
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
       "lh": 2.05,
-      "la": 1.0,
+      "la": 1.01,
       "n_anchors": 11
     },
     {
@@ -99,9 +92,16 @@
     {
       "event": "Aston Villa FC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.7,
-      "la": 1.75,
+      "lh": 1.72,
+      "la": 1.74,
       "n_anchors": 9
+    },
+    {
+      "event": "Real Madrid CF vs. Getafe CF",
+      "tag": "la-liga",
+      "lh": 3.17,
+      "la": 0.56,
+      "n_anchors": 6
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
@@ -114,24 +114,24 @@
   "football_approved_maker": [],
   "nhl_modeled": [
     {
+      "event": "Tampa Bay Lightning vs. Florida Panthers",
+      "tag": "nhl",
+      "lh": 3.02,
+      "la": 3.07,
+      "n_anchors": 11
+    },
+    {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.34,
+      "lh": 3.35,
       "la": 2.78,
       "n_anchors": 12
     },
     {
-      "event": "Tampa Bay Lightning vs. Florida Panthers",
-      "tag": "nhl",
-      "lh": 3.01,
-      "la": 3.06,
-      "n_anchors": 11
-    },
-    {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
-      "lh": 3.21,
-      "la": 2.98,
+      "lh": 3.22,
+      "la": 2.96,
       "n_anchors": 11
     },
     {
@@ -144,15 +144,15 @@
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.81,
+      "lh": 2.8,
       "la": 3.49,
       "n_anchors": 12
     },
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.91,
-      "la": 3.21,
+      "lh": 2.9,
+      "la": 3.2,
       "n_anchors": 11
     },
     {
@@ -173,7 +173,7 @@
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
       "tag": "nhl",
       "lh": 4.14,
-      "la": 2.24,
+      "la": 2.23,
       "n_anchors": 12
     },
     {
