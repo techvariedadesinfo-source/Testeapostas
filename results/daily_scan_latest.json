@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 01:34 UTC",
+  "generated_at_utc": "2026-12-26 01:52 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -93,7 +93,7 @@
       "event": "Charlton Athletic FC vs. Southampton FC",
       "tag": "efl-championship",
       "lh": 1.26,
-      "la": 1.81,
+      "la": 1.82,
       "n_anchors": 9
     },
     {
@@ -128,6 +128,13 @@
   "football_approved_maker": [],
   "nhl_modeled": [
     {
+      "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
+      "tag": "nhl",
+      "lh": 4.15,
+      "la": 2.34,
+      "n_anchors": 10
+    },
+    {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
       "lh": 3.58,
@@ -140,13 +147,6 @@
       "lh": 2.81,
       "la": 3.52,
       "n_anchors": 11
-    },
-    {
-      "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
-      "tag": "nhl",
-      "lh": 4.15,
-      "la": 2.34,
-      "n_anchors": 10
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
