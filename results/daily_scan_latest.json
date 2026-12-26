@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 03:03 UTC",
+  "generated_at_utc": "2026-12-26 03:20 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -78,8 +78,8 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.01,
-      "la": 0.79,
+      "lh": 3.02,
+      "la": 0.8,
       "n_anchors": 12
     },
     {
@@ -90,10 +90,17 @@
       "n_anchors": 11
     },
     {
+      "event": "Falkirk FC vs. Dundee United FC",
+      "tag": "scottish-premiership",
+      "lh": 1.54,
+      "la": 1.64,
+      "n_anchors": 12
+    },
+    {
       "event": "Charlton Athletic FC vs. Southampton FC",
       "tag": "efl-championship",
-      "lh": 1.26,
-      "la": 1.82,
+      "lh": 1.25,
+      "la": 1.83,
       "n_anchors": 9
     },
     {
@@ -104,25 +111,18 @@
       "n_anchors": 7
     },
     {
+      "event": "Queens Park Rangers FC vs. Bristol City FC",
+      "tag": "efl-championship",
+      "lh": 1.89,
+      "la": 1.0,
+      "n_anchors": 7
+    },
+    {
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.19,
       "la": 1.48,
       "n_anchors": 7
-    },
-    {
-      "event": "Portsmouth FC vs. Watford FC",
-      "tag": "efl-championship",
-      "lh": 1.5,
-      "la": 1.01,
-      "n_anchors": 8
-    },
-    {
-      "event": "St Johnstone FC vs. Aberdeen FC",
-      "tag": "scottish-premiership",
-      "lh": 1.56,
-      "la": 1.37,
-      "n_anchors": 8
     }
   ],
   "football_approved_maker": [],
@@ -135,13 +135,6 @@
       "n_anchors": 10
     },
     {
-      "event": "Vancouver Canucks vs. Calgary Flames",
-      "tag": "nhl",
-      "lh": 3.59,
-      "la": 2.79,
-      "n_anchors": 11
-    },
-    {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
       "lh": 2.81,
@@ -149,10 +142,10 @@
       "n_anchors": 11
     },
     {
-      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.49,
-      "la": 2.63,
+      "lh": 3.6,
+      "la": 2.8,
       "n_anchors": 11
     },
     {
@@ -167,6 +160,13 @@
       "tag": "nhl",
       "lh": 3.55,
       "la": 2.57,
+      "n_anchors": 11
+    },
+    {
+      "event": "Toronto Maple Leafs vs. Montreal Canadiens",
+      "tag": "nhl",
+      "lh": 3.49,
+      "la": 2.63,
       "n_anchors": 11
     },
     {
