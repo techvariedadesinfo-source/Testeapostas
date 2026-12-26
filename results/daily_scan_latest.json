@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 14:52 UTC",
+  "generated_at_utc": "2026-12-26 15:10 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,8 +22,8 @@
     {
       "event": "Hull City AFC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.1,
-      "la": 2.35,
+      "lh": 1.11,
+      "la": 2.34,
       "n_anchors": 12
     },
     {
@@ -36,57 +36,57 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 3.06,
-      "la": 0.82,
-      "n_anchors": 6
+      "lh": 3.07,
+      "la": 0.83,
+      "n_anchors": 7
     },
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
-      "lh": 2.0,
+      "lh": 1.99,
       "la": 1.04,
-      "n_anchors": 7
+      "n_anchors": 6
     },
     {
       "event": "Toulouse FC vs. Angers SCO",
       "tag": "ligue-1",
-      "lh": 2.16,
+      "lh": 2.15,
       "la": 0.95,
       "n_anchors": 7
     },
     {
       "event": "AS Monaco FC vs. OGC Nice",
       "tag": "ligue-1",
-      "lh": 1.72,
-      "la": 1.21,
+      "lh": 1.71,
+      "la": 1.2,
       "n_anchors": 6
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.21,
+      "lh": 3.2,
       "la": 0.5,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
-      "lh": 1.73,
-      "la": 1.61,
+      "lh": 1.74,
+      "la": 1.62,
       "n_anchors": 10
     },
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.53,
-      "la": 1.01,
+      "lh": 1.54,
+      "la": 0.99,
       "n_anchors": 12
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
       "lh": 0.83,
-      "la": 2.54,
+      "la": 2.55,
       "n_anchors": 12
     }
   ],
@@ -102,8 +102,8 @@
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
-      "lh": 3.61,
-      "la": 2.54,
+      "lh": 3.6,
+      "la": 2.53,
       "n_anchors": 12
     },
     {
@@ -139,7 +139,7 @@
       "tag": "nhl",
       "lh": 3.56,
       "la": 2.59,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
@@ -151,8 +151,8 @@
     {
       "event": "New York Islanders vs. Boston Bruins",
       "tag": "nhl",
-      "lh": 3.21,
-      "la": 2.94,
+      "lh": 3.23,
+      "la": 2.93,
       "n_anchors": 11
     },
     {
