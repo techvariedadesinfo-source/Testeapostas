@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 02:28 UTC",
+  "generated_at_utc": "2026-12-26 02:45 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -22,16 +22,9 @@
     {
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 1.58,
-      "la": 1.2,
+      "lh": 1.57,
+      "la": 1.21,
       "n_anchors": 11
-    },
-    {
-      "event": "Fulham FC vs. Brighton & Hove Albion FC",
-      "tag": "premier-league",
-      "lh": 1.06,
-      "la": 1.72,
-      "n_anchors": 10
     },
     {
       "event": "Hull City AFC vs. Liverpool FC",
@@ -58,7 +51,7 @@
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.54,
-      "la": 1.01,
+      "la": 1.0,
       "n_anchors": 11
     },
     {
@@ -114,7 +107,7 @@
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
       "lh": 1.19,
-      "la": 1.47,
+      "la": 1.48,
       "n_anchors": 7
     },
     {
@@ -122,6 +115,13 @@
       "tag": "efl-championship",
       "lh": 1.5,
       "la": 1.02,
+      "n_anchors": 8
+    },
+    {
+      "event": "St Johnstone FC vs. Aberdeen FC",
+      "tag": "scottish-premiership",
+      "lh": 1.56,
+      "la": 1.37,
       "n_anchors": 8
     }
   ],
@@ -137,8 +137,8 @@
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.57,
-      "la": 2.77,
+      "lh": 3.6,
+      "la": 2.8,
       "n_anchors": 11
     },
     {
@@ -158,8 +158,8 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.25,
-      "la": 2.75,
+      "lh": 3.24,
+      "la": 2.74,
       "n_anchors": 11
     },
     {
