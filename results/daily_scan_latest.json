@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 13:24 UTC",
+  "generated_at_utc": "2026-12-26 13:41 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -57,14 +57,14 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 3.07,
-      "la": 0.81,
+      "lh": 3.06,
+      "la": 0.83,
       "n_anchors": 7
     },
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
-      "lh": 1.99,
+      "lh": 2.0,
       "la": 1.04,
       "n_anchors": 6
     },
@@ -85,9 +85,9 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.2,
+      "lh": 3.21,
       "la": 0.51,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
@@ -106,16 +106,23 @@
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.05,
+      "lh": 3.06,
       "la": 0.79,
       "n_anchors": 12
     },
     {
       "event": "Kilmarnock FC vs. Rangers FC",
       "tag": "scottish-premiership",
-      "lh": 0.88,
-      "la": 2.49,
+      "lh": 0.87,
+      "la": 2.5,
       "n_anchors": 12
+    },
+    {
+      "event": "Falkirk FC vs. Dundee United FC",
+      "tag": "scottish-premiership",
+      "lh": 1.54,
+      "la": 1.51,
+      "n_anchors": 11
     },
     {
       "event": "Dundee FC vs. St Mirren FC",
@@ -130,13 +137,6 @@
       "lh": 1.57,
       "la": 1.31,
       "n_anchors": 11
-    },
-    {
-      "event": "Falkirk FC vs. Dundee United FC",
-      "tag": "scottish-premiership",
-      "lh": 1.64,
-      "la": 1.61,
-      "n_anchors": 11
     }
   ],
   "football_approved_maker": [],
@@ -144,9 +144,9 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.48,
+      "lh": 3.49,
       "la": 2.62,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
@@ -154,13 +154,6 @@
       "lh": 3.61,
       "la": 2.55,
       "n_anchors": 12
-    },
-    {
-      "event": "Vegas Golden Knights vs. San Jose Sharks",
-      "tag": "nhl",
-      "lh": 2.82,
-      "la": 3.51,
-      "n_anchors": 13
     },
     {
       "event": "Pittsburgh Penguins vs. Carolina Hurricanes",
@@ -172,16 +165,23 @@
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.57,
+      "lh": 3.56,
       "la": 2.58,
-      "n_anchors": 11
+      "n_anchors": 12
+    },
+    {
+      "event": "Vegas Golden Knights vs. San Jose Sharks",
+      "tag": "nhl",
+      "lh": 2.82,
+      "la": 3.51,
+      "n_anchors": 13
     },
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 2.98,
-      "la": 3.42,
-      "n_anchors": 13
+      "lh": 3.0,
+      "la": 3.44,
+      "n_anchors": 12
     },
     {
       "event": "New York Islanders vs. Boston Bruins",
@@ -193,7 +193,7 @@
     {
       "event": "Detroit Red Wings vs. Nashville Predators",
       "tag": "nhl",
-      "lh": 3.23,
+      "lh": 3.2,
       "la": 2.76,
       "n_anchors": 11
     },
@@ -205,11 +205,11 @@
       "n_anchors": 11
     },
     {
-      "event": "Vancouver Canucks vs. Calgary Flames",
+      "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 3.59,
-      "la": 2.79,
-      "n_anchors": 12
+      "lh": 2.99,
+      "la": 3.17,
+      "n_anchors": 11
     }
   ],
   "nhl_approved_maker": [],
