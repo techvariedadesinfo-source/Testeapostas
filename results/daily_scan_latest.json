@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 12:48 UTC",
+  "generated_at_utc": "2026-12-26 13:06 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -64,7 +64,7 @@
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
-      "lh": 2.0,
+      "lh": 1.99,
       "la": 1.04,
       "n_anchors": 6
     },
@@ -85,8 +85,8 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.2,
-      "la": 0.51,
+      "lh": 3.21,
+      "la": 0.5,
       "n_anchors": 10
     },
     {
@@ -120,22 +120,22 @@
     {
       "event": "Dundee FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.33,
-      "la": 1.36,
+      "lh": 1.32,
+      "la": 1.37,
       "n_anchors": 10
     },
     {
       "event": "St Johnstone FC vs. Aberdeen FC",
       "tag": "scottish-premiership",
-      "lh": 1.58,
-      "la": 1.32,
+      "lh": 1.57,
+      "la": 1.31,
       "n_anchors": 11
     },
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
       "lh": 1.64,
-      "la": 1.64,
+      "la": 1.63,
       "n_anchors": 11
     }
   ],
@@ -144,9 +144,9 @@
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
-      "lh": 3.46,
-      "la": 2.62,
-      "n_anchors": 12
+      "lh": 3.47,
+      "la": 2.63,
+      "n_anchors": 11
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
