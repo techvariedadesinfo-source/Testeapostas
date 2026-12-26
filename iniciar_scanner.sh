@@ -19,6 +19,7 @@ while true; do
     git add data/paper_trades_v3.csv results/daily_scan_latest.json >/dev/null 2>&1 || true
     if ! git diff --cached --quiet; then
       git commit -m "chore: pc scan $(date -u +'%Y-%m-%d %H:%M UTC')" >/dev/null 2>&1 || true
+      git pull --rebase --autostash origin main >/dev/null 2>&1 || true
       if git push origin main >/dev/null 2>&1; then
         echo "[SYNC] Resultados enviados para o GitHub com sucesso!"
       else

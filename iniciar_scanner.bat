@@ -44,6 +44,7 @@ if not errorlevel 1 (
     git diff --cached --quiet
     if errorlevel 1 (
         git commit -m "chore: pc scan %date% %time%" >nul 2>nul
+        git pull --rebase --autostash origin main >nul 2>nul
         git push origin main >nul 2>nul
         if errorlevel 1 (
             echo [AVISO] Falha no git push ^(verifique login/internet^). Tentara novamente na proxima rodada.

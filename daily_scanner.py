@@ -65,6 +65,8 @@ STOP_DD_PCT = 20.0            # Pause new entries if net bankroll drops >= 20% f
 MAX_BET_PCT = 0.025           # Max 2.5% per order
 MAX_DAILY_PCT = 0.075         # Max 7.5% total exposure per day (open + filled)
 MAX_DAILY_ORDERS = 3
+MAX_TOTAL_EXPOSURE_PCT = 0.15 # Global cap across ALL days (OPEN_ORDER + PENDING)
+MAX_TOTAL_OPEN_ORDERS = 6     # Max simultaneous active positions across ALL days
 MAX_ORDERS_PER_EVENT = 1      # Never stack correlated spreads on the same match (protects DD)
 KELLY_FRACTION = 0.25
 SPORTS_TAKER_COEFF = 0.05
@@ -72,8 +74,9 @@ SPORTS_TAKER_COEFF = 0.05
 MIN_ANCHORS = 6
 MAX_SPREAD = 0.03
 MIN_DEPTH_2C_USD = 50.0
-MIN_PRICE = 0.22
+MIN_PRICE = 0.32              # Raised from 0.22 to avoid high-variance longshot tail bias
 MAX_PRICE = 0.78
+MAX_ABS_SPREAD_LINE = 1.5     # Block stretched spreads (-2.5, -3.5) where Poisson tail error spikes
 PROB_HAIRCUT = 0.010          # Subtract 1.0 pp from model fair prob before EV calc!
 MIN_EV_MAKER_ADJ = 0.03       # >= +3% AFTER 1.0 pp haircut
 MIN_EV_TAKER_ADJ = 0.02       # >= +2% AFTER 1.0 pp haircut + exact fee
@@ -230,6 +233,7 @@ def read_bankroll_state():
             "n_settled": 0, "n_pending": 0, "n_open": 0, "n_expired": 0, "n_adverse": 0,
             "fill_rate_pct": 0.0, "roi_pct": 0.0, "paused": False,
             "existing_keys": set(), "today_exposure": 0.0, "today_orders": 0,
+            "open_exposure": 0.0, "open_orders_total": 0,
         }
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     settled = df[df["status"].isin(["WIN", "LOSS"])].copy()
@@ -262,6 +266,8 @@ def read_bankroll_state():
     keys = set((df["date_utc"].astype(str) + "|" + df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
     today_df = df[(df["date_utc"].astype(str) == today_str) & (df["status"].isin(["OPEN_ORDER", "PENDING", "WIN", "LOSS"]))]
     today_exp = float(pd.to_numeric(today_df["stake_usd"], errors="coerce").fillna(0.0).sum())
+    active_df = df[df["status"].isin(["OPEN_ORDER", "PENDING"])]
+    open_exp = float(pd.to_numeric(active_df["stake_usd"], errors="coerce").fillna(0.0).sum())
 
     return {
         "bankroll": round(bank, 2),
@@ -279,6 +285,8 @@ def read_bankroll_state():
         "existing_keys": keys,
         "today_exposure": round(today_exp, 2),
         "today_orders": int(len(today_df)),
+        "open_exposure": round(open_exp, 2),
+        "open_orders_total": int(n_open + n_pending),
     }
 
 
@@ -373,7 +381,7 @@ def _is_future_game(m: dict, min_minutes_before: int = 10) -> bool:
 
 def scan_football_polymarket(state):
     tags = [
-        "soccer", "premier-league", "la-liga", "serie-a", "bundesliga",
+        "premier-league", "la-liga", "serie-a", "bundesliga",
         "ligue-1", "champions-league", "europa-league", "primeira-liga",
         "efl-championship", "scottish-premiership", "mls", "copa-del-rey",
         "fa-cup", "brazil",
@@ -391,7 +399,8 @@ def scan_football_polymarket(state):
             evs = []
         for e in evs:
             title = e.get("title", "")
-            if " vs. " not in title or any(k in title.lower() for k in ["corner", "card", "halftime", "1st half"]):
+            tl = title.lower()
+            if " vs. " not in title or any(k in tl for k in ["corner", "card", "halftime", "1st half", "(uae)"]):
                 continue
             base = title.replace(" - More Markets", "").strip()
             parts = base.split(" vs. ")
@@ -448,6 +457,8 @@ def scan_football_polymarket(state):
         for x in linked:
             if x["spread"] > MAX_SPREAD or x["depth_2c"] < MIN_DEPTH_2C_USD:
                 continue
+            if x["kind"] in ("home_spread", "away_spread") and abs(float(x["param"])) > MAX_ABS_SPREAD_LINE:
+                continue
             fair_p = grid_prob(grid, x["kind"], x["param"])
             adj_p = max(0.01, fair_p - PROB_HAIRCUT)  # Conservative 1.0 pp haircut!
 
@@ -493,6 +504,7 @@ def scan_football_polymarket(state):
 
 
 def _nhl_prob(lh: float, la: float, kind: str, param: float) -> float:
+    """OT/SO-shifted independent Poisson (regulation ties i==j gain +1 goal -> odd total 2*i+1)."""
     ph = np.array([poisson.pmf(i, lh) for i in range(13)])
     pa = np.array([poisson.pmf(j, la) for j in range(13)])
     g = np.outer(ph, pa)
@@ -500,11 +512,34 @@ def _nhl_prob(lh: float, la: float, kind: str, param: float) -> float:
         # Away wins in regulation + 50% of ties (OT/shootout approximation)
         return float(np.triu(g, 1).sum() + 0.5 * np.trace(g))
     if kind == "over":
-        return float(sum(g[i, j] for i in range(13) for j in range(13) if i + j > param))
+        return float(
+            sum(
+                g[i, j]
+                for i in range(13)
+                for j in range(13)
+                if (i + j + (1 if i == j else 0)) > param
+            )
+        )
     if kind == "away_spread":
-        return float(sum(g[i, j] for i in range(13) for j in range(13) if j + param > i))
+        return float(
+            sum(
+                (0.5 * (1.0 if (j + 1 + param > i) else 0.0) + 0.5 * (1.0 if (j + param > i + 1) else 0.0)) * g[i, j]
+                if i == j
+                else (g[i, j] if j + param > i else 0.0)
+                for i in range(13)
+                for j in range(13)
+            )
+        )
     if kind == "home_spread":
-        return float(sum(g[i, j] for i in range(13) for j in range(13) if i + param > j))
+        return float(
+            sum(
+                (0.5 * (1.0 if (i + 1 + param > j) else 0.0) + 0.5 * (1.0 if (i + param > j + 1) else 0.0)) * g[i, j]
+                if i == j
+                else (g[i, j] if i + param > j else 0.0)
+                for i in range(13)
+                for j in range(13)
+            )
+        )
     return 0.5
 
 
@@ -733,6 +768,7 @@ def print_status():
     print(f"Open/Fill/Setl: {st['n_open']} open | {st['n_pending']} filled | {st['n_settled']} settled | {st['n_expired']} expired")
     print(f"Fill Rate:      {st['fill_rate_pct']:.1f}% | Adverse Fills: {st['n_adverse']} | Realized ROI: {st['roi_pct']:+.2f}%")
     print(f"Today exposure: ${st['today_exposure']:.2f} / ${st['bankroll']*MAX_DAILY_PCT:.2f} ({st['today_orders']}/{MAX_DAILY_ORDERS} orders)")
+    print(f"Open exposure:  ${st['open_exposure']:.2f} / ${st['bankroll']*MAX_TOTAL_EXPOSURE_PCT:.2f} ({st['open_orders_total']}/{MAX_TOTAL_OPEN_ORDERS} active across all days)")
     print(f"Status:         {'PAUSED (STOP-DD HIT)' if st['paused'] else 'ACTIVE'}")
 
     ensure_ledger()
@@ -786,7 +822,7 @@ def main():
 
     # 1. Global Football Dixon-Coles Inversion on Polymarket
     modeled, approved, flagged = scan_football_polymarket(st)
-    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 15 ligas/tags, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
+    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 14 ligas principais, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
     print(f"    Jogos qualificados analisados: {len(modeled)}")
     for m in modeled:
         print(f"      - {m['event']} [{m['tag']}] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
@@ -803,11 +839,19 @@ def main():
     # Log ONLY calibrated Global Football signals as OPEN_ORDER (must cross/fill on CLOB later!)
     rem_exp = max(0.0, st["bankroll"] * MAX_DAILY_PCT - st["today_exposure"])
     rem_orders = max(0, MAX_DAILY_ORDERS - st["today_orders"])
+    rem_total_exp = max(0.0, st["bankroll"] * MAX_TOTAL_EXPOSURE_PCT - st["open_exposure"])
+    rem_total_orders = max(0, MAX_TOTAL_OPEN_ORDERS - st["open_orders_total"])
     active_events = {k.split("|")[1] for k in st["existing_keys"] if "|" in k}
     logged = []
     for rec in approved:
         key = f"{rec['date_utc']}|{rec['event']}|{rec['pick']}"
-        if key in st["existing_keys"] or rem_orders <= 0 or rec["stake_usd"] > rem_exp:
+        if (
+            key in st["existing_keys"]
+            or rem_orders <= 0
+            or rem_total_orders <= 0
+            or rec["stake_usd"] > rem_exp
+            or rec["stake_usd"] > rem_total_exp
+        ):
             continue
         if rec["event"] in active_events:
             continue
@@ -817,6 +861,8 @@ def main():
         active_events.add(rec["event"])
         rem_exp -= rec["stake_usd"]
         rem_orders -= 1
+        rem_total_exp -= rec["stake_usd"]
+        rem_total_orders -= 1
         logged.append(rec)
         send_telegram(
             f"ORDEM ABERTA (MAKER 0%) [{rec['sport']}]\n"
