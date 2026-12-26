@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26 06:17 UTC",
+  "generated_at_utc": "2026-12-26 06:35 UTC",
   "bankroll_state": {
     "bankroll": 87.2,
     "peak": 96.0,
@@ -30,14 +30,14 @@
       "event": "Aston Villa FC vs. Leeds United FC",
       "tag": "premier-league",
       "lh": 1.59,
-      "la": 1.22,
+      "la": 1.23,
       "n_anchors": 11
     },
     {
       "event": "Fulham FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.05,
-      "la": 1.74,
+      "lh": 1.04,
+      "la": 1.75,
       "n_anchors": 10
     },
     {
@@ -50,14 +50,14 @@
     {
       "event": "Tottenham Hotspur FC vs. AFC Bournemouth",
       "tag": "premier-league",
-      "lh": 1.59,
+      "lh": 1.6,
       "la": 1.31,
       "n_anchors": 11
     },
     {
       "event": "Ipswich Town FC vs. Brentford FC",
       "tag": "premier-league",
-      "lh": 1.11,
+      "lh": 1.13,
       "la": 2.03,
       "n_anchors": 11
     },
@@ -97,17 +97,10 @@
       "n_anchors": 10
     },
     {
-      "event": "Charlton Athletic FC vs. Southampton FC",
-      "tag": "efl-championship",
-      "lh": 1.24,
-      "la": 1.83,
-      "n_anchors": 12
-    },
-    {
       "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
       "tag": "efl-championship",
       "lh": 2.08,
-      "la": 1.0,
+      "la": 1.01,
       "n_anchors": 11
     },
     {
@@ -120,14 +113,21 @@
     {
       "event": "Sheffield United FC vs. Middlesbrough FC",
       "tag": "efl-championship",
-      "lh": 1.17,
-      "la": 1.5,
+      "lh": 1.16,
+      "la": 1.49,
+      "n_anchors": 10
+    },
+    {
+      "event": "Queens Park Rangers FC vs. Bristol City FC",
+      "tag": "efl-championship",
+      "lh": 1.92,
+      "la": 0.98,
       "n_anchors": 10
     },
     {
       "event": "Celtic FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 3.0,
+      "lh": 3.01,
       "la": 0.8,
       "n_anchors": 12
     },
@@ -155,12 +155,32 @@
     {
       "event": "Falkirk FC vs. Dundee United FC",
       "tag": "scottish-premiership",
-      "lh": 1.55,
-      "la": 1.63,
-      "n_anchors": 12
+      "lh": 1.57,
+      "la": 1.61,
+      "n_anchors": 11
     }
   ],
   "football_approved_maker": [
+    {
+      "date_utc": "2026-12-26",
+      "venue": "Polymarket",
+      "sport": "Football (efl-championship)",
+      "event": "Wolverhampton Wanderers FC vs. Swansea City AFC",
+      "pick": "Spread: Wolverhampton Wanderers FC (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.36,
+      "eff_odd": 2.778,
+      "fair_p_pct": 38.3,
+      "adj_p_pct": 37.3,
+      "ev_adj_pct": 3.67,
+      "stake_usd": 1.8,
+      "shares": 5.0,
+      "depth_2c_usd": 1188.6,
+      "spread": 0.01,
+      "market_id": "8037184",
+      "token_id": "736386247701225292200610111442755485958947572419829240790046618338031828992",
+      "adverse_flag": 0
+    },
     {
       "date_utc": "2026-12-26",
       "venue": "Polymarket",
@@ -175,7 +195,7 @@
       "ev_adj_pct": 3.6,
       "stake_usd": 2.0,
       "shares": 5.0,
-      "depth_2c_usd": 33117.9,
+      "depth_2c_usd": 33839.9,
       "spread": 0.01,
       "market_id": "7906480",
       "token_id": "892513804229352253127435947949787272878555117737653159699081544695080288256",
@@ -195,21 +215,21 @@
       "tag": "nhl",
       "lh": 4.17,
       "la": 2.34,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "Toronto Maple Leafs vs. Montreal Canadiens",
       "tag": "nhl",
       "lh": 3.5,
-      "la": 2.6,
+      "la": 2.61,
       "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Minnesota Wild",
       "tag": "nhl",
       "lh": 3.55,
-      "la": 2.57,
-      "n_anchors": 12
+      "la": 2.58,
+      "n_anchors": 11
     },
     {
       "event": "Columbus Blue Jackets vs. Washington Capitals",
@@ -221,15 +241,15 @@
     {
       "event": "New Jersey Devils vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.0,
-      "la": 3.41,
+      "lh": 2.99,
+      "la": 3.42,
       "n_anchors": 12
     },
     {
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 3.61,
-      "la": 2.78,
+      "lh": 3.6,
+      "la": 2.8,
       "n_anchors": 12
     },
     {
