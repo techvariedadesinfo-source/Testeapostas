@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 22:44 UTC",
+  "generated_at_utc": "2026-12-27 23:05 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -23,7 +23,7 @@
       "event": "Manchester United FC vs. Sunderland AFC",
       "tag": "premier-league",
       "lh": 2.01,
-      "la": 0.98,
+      "la": 0.99,
       "n_anchors": 10
     },
     {
@@ -36,8 +36,8 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 0.85,
-      "la": 3.07,
+      "lh": 0.83,
+      "la": 3.09,
       "n_anchors": 12
     },
     {
@@ -97,24 +97,10 @@
       "n_anchors": 11
     },
     {
-      "event": "Sport Lisboa e Benfica vs. Sporting CP",
-      "tag": "primeira-liga",
-      "lh": 2.04,
-      "la": 1.16,
-      "n_anchors": 12
-    },
-    {
       "event": "Aberdeen FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 1.62,
       "la": 1.28,
-      "n_anchors": 11
-    },
-    {
-      "event": "Kilmarnock FC vs. Falkirk FC",
-      "tag": "scottish-premiership",
-      "lh": 1.81,
-      "la": 1.23,
       "n_anchors": 11
     },
     {
@@ -129,13 +115,27 @@
       "tag": "scottish-premiership",
       "lh": 1.15,
       "la": 2.58,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Exeter City FC vs. Manchester City FC",
       "tag": "fa-cup",
       "lh": 0.39,
       "la": 3.05,
+      "n_anchors": 7
+    },
+    {
+      "event": "Chelsea FC vs. Manchester United FC",
+      "tag": "fa-cup",
+      "lh": 1.96,
+      "la": 1.39,
+      "n_anchors": 6
+    },
+    {
+      "event": "Real Sociedad de Fútbol vs. CA Osasuna",
+      "tag": "la-liga",
+      "lh": 1.96,
+      "la": 1.07,
       "n_anchors": 7
     }
   ],
