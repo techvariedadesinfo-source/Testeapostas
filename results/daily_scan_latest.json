@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 12:11 UTC",
+  "generated_at_utc": "2026-12-27 12:30 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -22,15 +22,15 @@
     {
       "event": "Coventry City FC vs. Chelsea FC",
       "tag": "premier-league",
-      "lh": 1.08,
-      "la": 2.02,
+      "lh": 1.09,
+      "la": 1.99,
       "n_anchors": 11
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
-      "lh": 1.71,
-      "la": 1.29,
+      "lh": 1.72,
+      "la": 1.3,
       "n_anchors": 12
     },
     {
@@ -65,7 +65,7 @@
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.12,
-      "la": 0.52,
+      "la": 0.51,
       "n_anchors": 11
     },
     {
@@ -116,13 +116,6 @@
       "lh": 2.02,
       "la": 1.19,
       "n_anchors": 8
-    },
-    {
-      "event": "Dundee United FC vs. Celtic FC",
-      "tag": "scottish-premiership",
-      "lh": 1.16,
-      "la": 2.55,
-      "n_anchors": 7
     }
   ],
   "football_approved_maker": [],
