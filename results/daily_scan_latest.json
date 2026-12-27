@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 19:11 UTC",
+  "generated_at_utc": "2026-12-27 19:30 UTC",
   "bankroll_state": {
     "bankroll": 89.05,
     "peak": 96.0,
@@ -22,7 +22,7 @@
     {
       "event": "Manchester United FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 2.0,
+      "lh": 2.01,
       "la": 0.99,
       "n_anchors": 11
     },
@@ -76,18 +76,18 @@
       "n_anchors": 10
     },
     {
-      "event": "Gil Vicente FC vs. FC Arouca",
-      "tag": "primeira-liga",
-      "lh": 1.45,
-      "la": 1.03,
-      "n_anchors": 12
-    },
-    {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
       "lh": 2.04,
       "la": 1.16,
       "n_anchors": 11
+    },
+    {
+      "event": "Gil Vicente FC vs. FC Arouca",
+      "tag": "primeira-liga",
+      "lh": 1.45,
+      "la": 1.03,
+      "n_anchors": 12
     },
     {
       "event": "Aberdeen FC vs. Motherwell FC",
@@ -106,23 +106,16 @@
     {
       "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 3.15,
-      "la": 0.68,
+      "lh": 3.14,
+      "la": 0.67,
       "n_anchors": 9
     },
     {
       "event": "Casa Pia AC vs. FC Famalicão",
       "tag": "primeira-liga",
       "lh": 1.17,
-      "la": 1.35,
+      "la": 1.34,
       "n_anchors": 8
-    },
-    {
-      "event": "Hibernian FC vs. St Mirren FC",
-      "tag": "scottish-premiership",
-      "lh": 1.9,
-      "la": 1.06,
-      "n_anchors": 6
     },
     {
       "event": "St Johnstone FC vs. Heart of Midlothian FC",
@@ -130,13 +123,6 @@
       "lh": 1.08,
       "la": 2.12,
       "n_anchors": 6
-    },
-    {
-      "event": "Dundee United FC vs. Celtic FC",
-      "tag": "scottish-premiership",
-      "lh": 1.16,
-      "la": 2.56,
-      "n_anchors": 7
     }
   ],
   "football_approved_maker": [],
