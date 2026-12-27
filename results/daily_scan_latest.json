@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 22:24 UTC",
+  "generated_at_utc": "2026-12-27 22:44 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -36,8 +36,8 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 0.84,
-      "la": 3.08,
+      "lh": 0.85,
+      "la": 3.07,
       "n_anchors": 12
     },
     {
