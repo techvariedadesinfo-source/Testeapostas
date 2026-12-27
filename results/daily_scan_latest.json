@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 20:09 UTC",
+  "generated_at_utc": "2026-12-27 20:28 UTC",
   "bankroll_state": {
     "bankroll": 89.05,
     "peak": 96.0,
@@ -24,6 +24,13 @@
       "tag": "premier-league",
       "lh": 2.01,
       "la": 0.98,
+      "n_anchors": 10
+    },
+    {
+      "event": "Hull City AFC vs. Leeds United FC",
+      "tag": "premier-league",
+      "lh": 0.88,
+      "la": 1.61,
       "n_anchors": 11
     },
     {
@@ -62,6 +69,13 @@
       "n_anchors": 10
     },
     {
+      "event": "AS Monaco FC vs. OGC Nice",
+      "tag": "ligue-1",
+      "lh": 1.72,
+      "la": 1.19,
+      "n_anchors": 11
+    },
+    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.18,
@@ -71,8 +85,8 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.94,
-      "la": 1.77,
+      "lh": 0.95,
+      "la": 1.76,
       "n_anchors": 10
     },
     {
@@ -93,7 +107,7 @@
       "event": "Aberdeen FC vs. Motherwell FC",
       "tag": "scottish-premiership",
       "lh": 1.63,
-      "la": 1.27,
+      "la": 1.28,
       "n_anchors": 10
     },
     {
@@ -106,22 +120,22 @@
     {
       "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 3.15,
-      "la": 0.66,
+      "lh": 3.14,
+      "la": 0.67,
       "n_anchors": 10
     },
     {
-      "event": "Casa Pia AC vs. FC Famalicão",
-      "tag": "primeira-liga",
-      "lh": 1.17,
-      "la": 1.34,
-      "n_anchors": 8
+      "event": "Exeter City FC vs. Manchester City FC",
+      "tag": "fa-cup",
+      "lh": 0.39,
+      "la": 3.04,
+      "n_anchors": 7
     },
     {
-      "event": "Hibernian FC vs. St Mirren FC",
-      "tag": "scottish-premiership",
-      "lh": 1.88,
-      "la": 1.05,
+      "event": "Málaga CF vs. Elche CF",
+      "tag": "la-liga",
+      "lh": 1.46,
+      "la": 1.43,
       "n_anchors": 6
     }
   ],
