@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 12:30 UTC",
+  "generated_at_utc": "2026-12-27 12:49 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -23,7 +23,7 @@
       "event": "Coventry City FC vs. Chelsea FC",
       "tag": "premier-league",
       "lh": 1.09,
-      "la": 1.99,
+      "la": 2.01,
       "n_anchors": 11
     },
     {
@@ -58,7 +58,7 @@
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
       "lh": 1.98,
-      "la": 1.05,
+      "la": 1.06,
       "n_anchors": 10
     },
     {
@@ -72,7 +72,7 @@
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.52,
-      "la": 0.96,
+      "la": 0.95,
       "n_anchors": 11
     },
     {
@@ -116,6 +116,13 @@
       "lh": 2.02,
       "la": 1.19,
       "n_anchors": 8
+    },
+    {
+      "event": "St Johnstone FC vs. Heart of Midlothian FC",
+      "tag": "scottish-premiership",
+      "lh": 1.1,
+      "la": 2.09,
+      "n_anchors": 6
     }
   ],
   "football_approved_maker": [],
