@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 14:05 UTC",
+  "generated_at_utc": "2026-12-27 14:24 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -23,7 +23,7 @@
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
       "lh": 1.73,
-      "la": 1.31,
+      "la": 1.32,
       "n_anchors": 12
     },
     {
@@ -57,8 +57,8 @@
     {
       "event": "Stade Brestois 29 vs. Olympique de Marseille",
       "tag": "ligue-1",
-      "lh": 1.45,
-      "la": 1.49,
+      "lh": 1.46,
+      "la": 1.48,
       "n_anchors": 10
     },
     {
@@ -71,8 +71,8 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.52,
-      "la": 0.95,
+      "lh": 1.5,
+      "la": 0.99,
       "n_anchors": 11
     },
     {
@@ -88,13 +88,6 @@
       "lh": 1.41,
       "la": 1.44,
       "n_anchors": 7
-    },
-    {
-      "event": "Aston Villa FC vs. Liverpool FC",
-      "tag": "premier-league",
-      "lh": 1.7,
-      "la": 1.75,
-      "n_anchors": 9
     },
     {
       "event": "FC Lorient vs. AJ Auxerre",
@@ -129,6 +122,13 @@
       "tag": "scottish-premiership",
       "lh": 1.97,
       "la": 1.09,
+      "n_anchors": 6
+    },
+    {
+      "event": "St Johnstone FC vs. Heart of Midlothian FC",
+      "tag": "scottish-premiership",
+      "lh": 1.1,
+      "la": 2.1,
       "n_anchors": 6
     }
   ],
