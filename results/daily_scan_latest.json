@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 11:33 UTC",
+  "generated_at_utc": "2026-12-27 11:52 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -72,15 +72,15 @@
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
       "lh": 1.52,
-      "la": 0.96,
+      "la": 0.95,
       "n_anchors": 11
     },
     {
-      "event": "Heart of Midlothian FC vs. Hibernian FC",
+      "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 2.1,
-      "la": 0.99,
-      "n_anchors": 11
+      "lh": 3.11,
+      "la": 0.71,
+      "n_anchors": 9
     },
     {
       "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
@@ -104,13 +104,6 @@
       "n_anchors": 7
     },
     {
-      "event": "AS Monaco FC vs. OGC Nice",
-      "tag": "ligue-1",
-      "lh": 1.69,
-      "la": 1.21,
-      "n_anchors": 8
-    },
-    {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
       "lh": 1.44,
@@ -122,31 +115,17 @@
       "tag": "primeira-liga",
       "lh": 2.02,
       "la": 1.19,
-      "n_anchors": 8
-    }
-  ],
-  "football_approved_maker": [
+      "n_anchors": 6
+    },
     {
-      "date_utc": "2026-12-27",
-      "venue": "Polymarket",
-      "sport": "Football (scottish-premiership)",
-      "event": "Heart of Midlothian FC vs. Hibernian FC",
-      "pick": "Spread: Heart of Midlothian FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.37,
-      "eff_odd": 2.703,
-      "fair_p_pct": 39.2,
-      "adj_p_pct": 38.2,
-      "ev_adj_pct": 3.36,
-      "stake_usd": 1.85,
-      "shares": 5.0,
-      "depth_2c_usd": 3609.3,
-      "spread": 0.01,
-      "market_id": "8018041",
-      "token_id": "567664624330324398056087324660487300263879291794863626293336741383090733056",
-      "adverse_flag": 0
+      "event": "Dundee United FC vs. Celtic FC",
+      "tag": "scottish-premiership",
+      "lh": 1.16,
+      "la": 2.56,
+      "n_anchors": 7
     }
   ],
+  "football_approved_maker": [],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
