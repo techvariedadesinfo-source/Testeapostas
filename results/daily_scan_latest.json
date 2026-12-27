@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 01:01 UTC",
+  "generated_at_utc": "2026-12-27 01:20 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -30,7 +30,7 @@
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
       "lh": 1.74,
-      "la": 1.34,
+      "la": 1.35,
       "n_anchors": 12
     },
     {
@@ -43,8 +43,8 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 0.83,
-      "la": 3.08,
+      "lh": 0.84,
+      "la": 3.09,
       "n_anchors": 10
     },
     {
@@ -59,7 +59,7 @@
       "tag": "ligue-1",
       "lh": 2.14,
       "la": 0.95,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "FC Lorient vs. AJ Auxerre",
@@ -85,7 +85,7 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.53,
+      "lh": 1.54,
       "la": 0.95,
       "n_anchors": 11
     },
@@ -106,8 +106,8 @@
     {
       "event": "Aston Villa FC vs. Liverpool FC",
       "tag": "premier-league",
-      "lh": 1.72,
-      "la": 1.74,
+      "lh": 1.7,
+      "la": 1.75,
       "n_anchors": 9
     },
     {
@@ -115,7 +115,7 @@
       "tag": "primeira-liga",
       "lh": 1.44,
       "la": 1.06,
-      "n_anchors": 6
+      "n_anchors": 7
     },
     {
       "event": "Dundee United FC vs. Celtic FC",
@@ -137,7 +137,7 @@
       "eff_odd": 2.778,
       "fair_p_pct": 38.5,
       "adj_p_pct": 37.5,
-      "ev_adj_pct": 4.13,
+      "ev_adj_pct": 4.15,
       "stake_usd": 1.8,
       "shares": 5.0,
       "depth_2c_usd": 291.4,
