@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 22:05 UTC",
+  "generated_at_utc": "2026-12-27 22:24 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -80,7 +80,7 @@
       "tag": "primeira-liga",
       "lh": 3.18,
       "la": 0.51,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "CS Marítimo vs. SC Braga",
@@ -113,14 +113,14 @@
     {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
-      "lh": 1.82,
+      "lh": 1.81,
       "la": 1.23,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 3.18,
+      "lh": 3.19,
       "la": 0.66,
       "n_anchors": 11
     },
