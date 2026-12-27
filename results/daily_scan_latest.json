@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 11:14 UTC",
+  "generated_at_utc": "2026-12-27 11:33 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -23,7 +23,7 @@
       "event": "Coventry City FC vs. Chelsea FC",
       "tag": "premier-league",
       "lh": 1.08,
-      "la": 2.02,
+      "la": 2.01,
       "n_anchors": 11
     },
     {
@@ -58,14 +58,14 @@
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
       "lh": 1.98,
-      "la": 1.06,
+      "la": 1.05,
       "n_anchors": 10
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.12,
-      "la": 0.51,
+      "la": 0.52,
       "n_anchors": 11
     },
     {
@@ -78,15 +78,15 @@
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
-      "lh": 2.09,
-      "la": 1.0,
+      "lh": 2.1,
+      "la": 0.99,
       "n_anchors": 11
     },
     {
       "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
       "lh": 1.41,
-      "la": 1.45,
+      "la": 1.44,
       "n_anchors": 7
     },
     {
@@ -125,7 +125,28 @@
       "n_anchors": 8
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-27",
+      "venue": "Polymarket",
+      "sport": "Football (scottish-premiership)",
+      "event": "Heart of Midlothian FC vs. Hibernian FC",
+      "pick": "Spread: Heart of Midlothian FC (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.37,
+      "eff_odd": 2.703,
+      "fair_p_pct": 39.2,
+      "adj_p_pct": 38.2,
+      "ev_adj_pct": 3.36,
+      "stake_usd": 1.85,
+      "shares": 5.0,
+      "depth_2c_usd": 3609.3,
+      "spread": 0.01,
+      "market_id": "8018041",
+      "token_id": "567664624330324398056087324660487300263879291794863626293336741383090733056",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
