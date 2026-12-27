@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 13:27 UTC",
+  "generated_at_utc": "2026-12-27 13:46 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -22,8 +22,8 @@
     {
       "event": "Coventry City FC vs. Chelsea FC",
       "tag": "premier-league",
-      "lh": 1.03,
-      "la": 2.0,
+      "lh": 1.01,
+      "la": 2.03,
       "n_anchors": 11
     },
     {
@@ -59,6 +59,13 @@
       "tag": "la-liga",
       "lh": 1.98,
       "la": 1.05,
+      "n_anchors": 10
+    },
+    {
+      "event": "Stade Brestois 29 vs. Olympique de Marseille",
+      "tag": "ligue-1",
+      "lh": 1.46,
+      "la": 1.48,
       "n_anchors": 10
     },
     {
@@ -120,40 +127,12 @@
     {
       "event": "Hibernian FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.96,
-      "la": 1.08,
-      "n_anchors": 6
-    },
-    {
-      "event": "St Johnstone FC vs. Heart of Midlothian FC",
-      "tag": "scottish-premiership",
-      "lh": 1.1,
-      "la": 2.1,
+      "lh": 1.97,
+      "la": 1.09,
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [
-    {
-      "date_utc": "2026-12-27",
-      "venue": "Polymarket",
-      "sport": "Football (premier-league)",
-      "event": "Coventry City FC vs. Chelsea FC",
-      "pick": "Spread: Chelsea FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.34,
-      "eff_odd": 2.941,
-      "fair_p_pct": 36.2,
-      "adj_p_pct": 35.2,
-      "ev_adj_pct": 3.45,
-      "stake_usd": 1.7,
-      "shares": 5.0,
-      "depth_2c_usd": 35328.0,
-      "spread": 0.01,
-      "market_id": "7923748",
-      "token_id": "762445870617656357966071305297393191512551940854668643329732217263085322240",
-      "adverse_flag": 0
-    }
-  ],
+  "football_approved_maker": [],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
