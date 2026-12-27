@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 21:27 UTC",
+  "generated_at_utc": "2026-12-27 21:46 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -86,22 +86,15 @@
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
       "lh": 0.95,
-      "la": 1.78,
+      "la": 1.79,
       "n_anchors": 10
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
-      "lh": 1.43,
-      "la": 1.04,
+      "lh": 1.42,
+      "la": 1.05,
       "n_anchors": 11
-    },
-    {
-      "event": "Sport Lisboa e Benfica vs. Sporting CP",
-      "tag": "primeira-liga",
-      "lh": 2.04,
-      "la": 1.16,
-      "n_anchors": 12
     },
     {
       "event": "Aberdeen FC vs. Motherwell FC",
@@ -137,6 +130,13 @@
       "lh": 0.39,
       "la": 3.05,
       "n_anchors": 7
+    },
+    {
+      "event": "Aston Villa FC vs. Liverpool FC",
+      "tag": "premier-league",
+      "lh": 1.7,
+      "la": 1.76,
+      "n_anchors": 9
     }
   ],
   "football_approved_maker": [],
