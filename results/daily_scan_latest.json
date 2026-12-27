@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 23:05 UTC",
+  "generated_at_utc": "2026-12-27 23:24 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -92,7 +92,7 @@
     {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
-      "lh": 1.42,
+      "lh": 1.41,
       "la": 1.05,
       "n_anchors": 11
     },
@@ -114,7 +114,7 @@
       "event": "Dundee United FC vs. Celtic FC",
       "tag": "scottish-premiership",
       "lh": 1.15,
-      "la": 2.58,
+      "la": 2.59,
       "n_anchors": 12
     },
     {
