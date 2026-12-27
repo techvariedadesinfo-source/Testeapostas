@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 23:24 UTC",
+  "generated_at_utc": "2026-12-27 23:43 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -23,13 +23,13 @@
       "event": "Manchester United FC vs. Sunderland AFC",
       "tag": "premier-league",
       "lh": 2.01,
-      "la": 0.99,
+      "la": 0.98,
       "n_anchors": 10
     },
     {
       "event": "Hull City AFC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 0.9,
+      "lh": 0.89,
       "la": 1.6,
       "n_anchors": 11
     },
@@ -86,13 +86,13 @@
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
       "lh": 0.95,
-      "la": 1.79,
+      "la": 1.78,
       "n_anchors": 10
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
-      "lh": 1.41,
+      "lh": 1.42,
       "la": 1.05,
       "n_anchors": 11
     },
@@ -142,6 +142,54 @@
   "football_approved_maker": [],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
+  "nba_modeled": [
+    {
+      "event": "Hawks vs. Spurs",
+      "tag": "nba",
+      "mu_margin_home": 4.7,
+      "sigma_margin": 12.28,
+      "mu_total": 218.2,
+      "sigma_total": 16.33,
+      "n_anchors": 24
+    },
+    {
+      "event": "Pacers vs. Nuggets",
+      "tag": "nba",
+      "mu_margin_home": 12.09,
+      "sigma_margin": 11.62,
+      "mu_total": 231.83,
+      "sigma_total": 17.14,
+      "n_anchors": 24
+    },
+    {
+      "event": "76ers vs. Clippers",
+      "tag": "nba",
+      "mu_margin_home": -9.51,
+      "sigma_margin": 11.52,
+      "mu_total": 219.72,
+      "sigma_total": 16.75,
+      "n_anchors": 24
+    },
+    {
+      "event": "Trail Blazers vs. Pistons",
+      "tag": "nba",
+      "mu_margin_home": 0.92,
+      "sigma_margin": 13.68,
+      "mu_total": 219.77,
+      "sigma_total": 17.04,
+      "n_anchors": 24
+    },
+    {
+      "event": "Grizzlies vs. Lakers",
+      "tag": "nba",
+      "mu_margin_home": 1.11,
+      "sigma_margin": 13.81,
+      "mu_total": 223.13,
+      "sigma_total": 17.01,
+      "n_anchors": 24
+    }
+  ],
+  "nba_shadow_count": 13,
   "flagged_news": [],
   "nba_betbr_watchlist": [
     {
