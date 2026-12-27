@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 21:46 UTC",
+  "generated_at_utc": "2026-12-27 22:05 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -29,8 +29,8 @@
     {
       "event": "Hull City AFC vs. Leeds United FC",
       "tag": "premier-league",
-      "lh": 0.89,
-      "la": 1.61,
+      "lh": 0.9,
+      "la": 1.6,
       "n_anchors": 11
     },
     {
@@ -97,18 +97,25 @@
       "n_anchors": 11
     },
     {
+      "event": "Sport Lisboa e Benfica vs. Sporting CP",
+      "tag": "primeira-liga",
+      "lh": 2.04,
+      "la": 1.16,
+      "n_anchors": 12
+    },
+    {
       "event": "Aberdeen FC vs. Motherwell FC",
       "tag": "scottish-premiership",
-      "lh": 1.63,
+      "lh": 1.62,
       "la": 1.28,
-      "n_anchors": 10
+      "n_anchors": 11
     },
     {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
       "lh": 1.82,
       "la": 1.23,
-      "n_anchors": 9
+      "n_anchors": 10
     },
     {
       "event": "Rangers FC vs. Dundee FC",
@@ -121,7 +128,7 @@
       "event": "Dundee United FC vs. Celtic FC",
       "tag": "scottish-premiership",
       "lh": 1.15,
-      "la": 2.59,
+      "la": 2.58,
       "n_anchors": 11
     },
     {
@@ -130,13 +137,6 @@
       "lh": 0.39,
       "la": 3.05,
       "n_anchors": 7
-    },
-    {
-      "event": "Aston Villa FC vs. Liverpool FC",
-      "tag": "premier-league",
-      "lh": 1.7,
-      "la": 1.76,
-      "n_anchors": 9
     }
   ],
   "football_approved_maker": [],
