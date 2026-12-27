@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 18:32 UTC",
+  "generated_at_utc": "2026-12-27 18:51 UTC",
   "bankroll_state": {
     "bankroll": 89.05,
     "peak": 96.0,
@@ -23,8 +23,15 @@
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "premier-league",
       "lh": 0.87,
-      "la": 2.15,
+      "la": 2.17,
       "n_anchors": 12
+    },
+    {
+      "event": "Manchester United FC vs. Sunderland AFC",
+      "tag": "premier-league",
+      "lh": 2.0,
+      "la": 0.99,
+      "n_anchors": 11
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
@@ -90,6 +97,13 @@
       "n_anchors": 11
     },
     {
+      "event": "Aberdeen FC vs. Motherwell FC",
+      "tag": "scottish-premiership",
+      "lh": 1.62,
+      "la": 1.28,
+      "n_anchors": 8
+    },
+    {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
       "lh": 1.81,
@@ -101,20 +115,13 @@
       "tag": "scottish-premiership",
       "lh": 3.11,
       "la": 0.71,
-      "n_anchors": 8
-    },
-    {
-      "event": "Manchester United FC vs. Sunderland AFC",
-      "tag": "premier-league",
-      "lh": 1.97,
-      "la": 1.02,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Casa Pia AC vs. FC Famalicão",
       "tag": "primeira-liga",
       "lh": 1.17,
-      "la": 1.34,
+      "la": 1.35,
       "n_anchors": 8
     },
     {
@@ -132,7 +139,28 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-27",
+      "venue": "Polymarket",
+      "sport": "Football (premier-league)",
+      "event": "Crystal Palace FC vs. Arsenal FC",
+      "pick": "Spread: Arsenal FC (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.41,
+      "eff_odd": 2.439,
+      "fair_p_pct": 43.3,
+      "adj_p_pct": 42.3,
+      "ev_adj_pct": 3.11,
+      "stake_usd": 2.05,
+      "shares": 5.0,
+      "depth_2c_usd": 132318.6,
+      "spread": 0.01,
+      "market_id": "7929711",
+      "token_id": "639116231098912961024789606076993414736108744916475867753158206073025331200",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
