@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 15:02 UTC",
+  "generated_at_utc": "2026-12-27 15:21 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -62,13 +62,6 @@
       "n_anchors": 10
     },
     {
-      "event": "CD Santa Clara vs. CF Estrela da Amadora",
-      "tag": "primeira-liga",
-      "lh": 1.51,
-      "la": 0.99,
-      "n_anchors": 11
-    },
-    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.12,
@@ -78,8 +71,8 @@
     {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
-      "lh": 1.81,
-      "la": 1.24,
+      "lh": 1.82,
+      "la": 1.23,
       "n_anchors": 8
     },
     {
@@ -93,7 +86,7 @@
       "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
       "lh": 1.41,
-      "la": 1.44,
+      "la": 1.45,
       "n_anchors": 7
     },
     {
@@ -111,6 +104,13 @@
       "n_anchors": 9
     },
     {
+      "event": "CS Marítimo vs. SC Braga",
+      "tag": "primeira-liga",
+      "lh": 0.96,
+      "la": 1.77,
+      "n_anchors": 6
+    },
+    {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
       "tag": "primeira-liga",
       "lh": 2.02,
@@ -118,17 +118,17 @@
       "n_anchors": 8
     },
     {
-      "event": "CS Marítimo vs. SC Braga",
-      "tag": "primeira-liga",
-      "lh": 0.95,
-      "la": 1.78,
-      "n_anchors": 6
-    },
-    {
       "event": "Hibernian FC vs. St Mirren FC",
       "tag": "scottish-premiership",
       "lh": 1.97,
       "la": 1.09,
+      "n_anchors": 6
+    },
+    {
+      "event": "St Johnstone FC vs. Heart of Midlothian FC",
+      "tag": "scottish-premiership",
+      "lh": 1.09,
+      "la": 2.1,
       "n_anchors": 6
     }
   ],
