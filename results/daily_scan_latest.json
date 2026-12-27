@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 17:16 UTC",
+  "generated_at_utc": "2026-12-27 17:35 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -37,7 +37,7 @@
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
       "tag": "la-liga",
       "lh": 1.98,
-      "la": 1.05,
+      "la": 1.06,
       "n_anchors": 10
     },
     {
@@ -59,7 +59,7 @@
       "tag": "primeira-liga",
       "lh": 3.18,
       "la": 0.51,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "CS Marítimo vs. SC Braga",
@@ -83,11 +83,11 @@
       "n_anchors": 9
     },
     {
-      "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
+      "event": "Manchester United FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.4,
-      "la": 1.46,
-      "n_anchors": 7
+      "lh": 1.95,
+      "la": 1.05,
+      "n_anchors": 8
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
@@ -108,7 +108,7 @@
       "tag": "scottish-premiership",
       "lh": 1.96,
       "la": 1.09,
-      "n_anchors": 6
+      "n_anchors": 7
     },
     {
       "event": "St Johnstone FC vs. Heart of Midlothian FC",
@@ -120,9 +120,9 @@
     {
       "event": "Dundee United FC vs. Celtic FC",
       "tag": "scottish-premiership",
-      "lh": 1.16,
-      "la": 2.56,
-      "n_anchors": 7
+      "lh": 1.19,
+      "la": 2.55,
+      "n_anchors": 6
     }
   ],
   "football_approved_maker": [],
