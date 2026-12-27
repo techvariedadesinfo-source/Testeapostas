@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 13:46 UTC",
+  "generated_at_utc": "2026-12-27 14:05 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -20,13 +20,6 @@
   },
   "football_modeled": [
     {
-      "event": "Coventry City FC vs. Chelsea FC",
-      "tag": "premier-league",
-      "lh": 1.01,
-      "la": 2.03,
-      "n_anchors": 11
-    },
-    {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
       "lh": 1.73,
@@ -43,8 +36,8 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 0.84,
-      "la": 3.09,
+      "lh": 0.85,
+      "la": 3.08,
       "n_anchors": 12
     },
     {
@@ -52,7 +45,7 @@
       "tag": "la-liga",
       "lh": 3.2,
       "la": 0.53,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
@@ -64,8 +57,8 @@
     {
       "event": "Stade Brestois 29 vs. Olympique de Marseille",
       "tag": "ligue-1",
-      "lh": 1.46,
-      "la": 1.48,
+      "lh": 1.45,
+      "la": 1.49,
       "n_anchors": 10
     },
     {
@@ -123,6 +116,13 @@
       "lh": 2.02,
       "la": 1.19,
       "n_anchors": 8
+    },
+    {
+      "event": "CS Marítimo vs. SC Braga",
+      "tag": "primeira-liga",
+      "lh": 0.95,
+      "la": 1.78,
+      "n_anchors": 6
     },
     {
       "event": "Hibernian FC vs. St Mirren FC",
