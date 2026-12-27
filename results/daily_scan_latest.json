@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 14:43 UTC",
+  "generated_at_utc": "2026-12-27 15:02 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -62,17 +62,17 @@
       "n_anchors": 10
     },
     {
+      "event": "CD Santa Clara vs. CF Estrela da Amadora",
+      "tag": "primeira-liga",
+      "lh": 1.51,
+      "la": 0.99,
+      "n_anchors": 11
+    },
+    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
       "lh": 3.12,
       "la": 0.52,
-      "n_anchors": 11
-    },
-    {
-      "event": "CD Santa Clara vs. CF Estrela da Amadora",
-      "tag": "primeira-liga",
-      "lh": 1.5,
-      "la": 1.0,
       "n_anchors": 11
     },
     {
@@ -106,9 +106,9 @@
     {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
-      "lh": 1.44,
-      "la": 1.05,
-      "n_anchors": 8
+      "lh": 1.45,
+      "la": 1.03,
+      "n_anchors": 9
     },
     {
       "event": "Sport Lisboa e Benfica vs. Sporting CP",
