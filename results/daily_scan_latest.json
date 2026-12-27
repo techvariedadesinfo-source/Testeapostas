@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 16:18 UTC",
+  "generated_at_utc": "2026-12-27 16:38 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -20,13 +20,6 @@
   },
   "football_modeled": [
     {
-      "event": "Manchester United FC vs. Nottingham Forest FC",
-      "tag": "premier-league",
-      "lh": 1.84,
-      "la": 1.29,
-      "n_anchors": 12
-    },
-    {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "premier-league",
       "lh": 0.84,
@@ -39,13 +32,6 @@
       "lh": 0.84,
       "la": 3.08,
       "n_anchors": 12
-    },
-    {
-      "event": "Real Madrid CF vs. Getafe CF",
-      "tag": "la-liga",
-      "lh": 3.2,
-      "la": 0.53,
-      "n_anchors": 9
     },
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
@@ -71,22 +57,22 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.12,
-      "la": 0.52,
+      "lh": 3.18,
+      "la": 0.5,
       "n_anchors": 11
     },
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.94,
-      "la": 1.76,
+      "lh": 0.95,
+      "la": 1.75,
       "n_anchors": 10
     },
     {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
-      "lh": 1.81,
-      "la": 1.24,
+      "lh": 1.82,
+      "la": 1.23,
       "n_anchors": 8
     },
     {
@@ -113,8 +99,8 @@
     {
       "event": "Hibernian FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.95,
-      "la": 1.09,
+      "lh": 1.94,
+      "la": 1.1,
       "n_anchors": 6
     },
     {
