@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 20:28 UTC",
+  "generated_at_utc": "2026-12-27 20:48 UTC",
   "bankroll_state": {
     "bankroll": 89.05,
     "peak": 96.0,
@@ -86,7 +86,7 @@
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
       "lh": 0.95,
-      "la": 1.76,
+      "la": 1.78,
       "n_anchors": 10
     },
     {
@@ -129,14 +129,14 @@
       "tag": "fa-cup",
       "lh": 0.39,
       "la": 3.04,
-      "n_anchors": 7
+      "n_anchors": 8
     },
     {
       "event": "Málaga CF vs. Elche CF",
       "tag": "la-liga",
       "lh": 1.46,
       "la": 1.43,
-      "n_anchors": 6
+      "n_anchors": 7
     }
   ],
   "football_approved_maker": [],
