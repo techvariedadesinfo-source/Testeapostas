@@ -41,7 +41,7 @@ import numpy as np
 import pandas as pd
 import requests
 from scipy.optimize import minimize
-from scipy.stats import nbinom, poisson
+from scipy.stats import nbinom, poisson, t as student_t
 from sklearn.linear_model import PoissonRegressor, Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -834,6 +834,185 @@ def scan_nhl_polymarket(state):
     return modeled, approved, flagged
 
 
+NBA_MARGIN_DF = 8.0   # Heavy-tail Student-t for NBA point margins (captures OT & blowouts vs Normal)
+NBA_TOTAL_DF = 12.0   # Slightly heavy-tail Student-t for NBA full-game totals
+
+
+def _nba_prob(kind: str, param: float, mu_margin: float, mu_total: float, sm: float = 11.8, st: float = 18.5) -> float:
+    """Student-t NBA probability model where margin = home - away."""
+    if kind == "team0_ml":
+        return float(student_t.cdf(0.0, df=NBA_MARGIN_DF, loc=mu_margin, scale=sm))
+    if kind == "home_spread":
+        return float(1.0 - student_t.cdf(-param, df=NBA_MARGIN_DF, loc=mu_margin, scale=sm))
+    if kind == "away_spread":
+        return float(student_t.cdf(param, df=NBA_MARGIN_DF, loc=mu_margin, scale=sm))
+    if kind == "over":
+        return float(1.0 - student_t.cdf(param, df=NBA_TOTAL_DF, loc=mu_total, scale=st))
+    return 0.5
+
+
+def _parse_nba_market(question: str, team0: str, team1: str):
+    ql = question.lower().strip()
+    if any(k in ql for k in ["1h", "1q", "2h", "2q", "3q", "4q", "half", "quarter", "rebound", "assist", "point", "three", "block", "steal", "odd", "even"]):
+        return None
+    if ql == f"{team0.lower()} vs. {team1.lower()}":
+        return ("team0_ml", 0.0)
+    m_ou = re.search(r"vs\.?.+?:\s*o/u\s*([0-9]+(?:\.[0-9]+)?)$", ql)
+    if m_ou:
+        return ("over", float(m_ou.group(1)))
+    m_sp = re.search(r"spread:\s*(.+?)\s*\(([+-]?[0-9]+(?:\.[0-9]+)?)\)$", ql)
+    if m_sp:
+        side = _match_team_side(m_sp.group(1), team0, team1)
+        if side == "home":
+            return ("away_spread", float(m_sp.group(2)))
+        if side == "away":
+            return ("home_spread", float(m_sp.group(2)))
+    return None
+
+
+def scan_nba_polymarket_shadow(state):
+    """Scan liquid NBA main lines (Moneyline, Spreads, Totals) via Student-t inversion in SHADOW MODE.
+    Logs EV>0% candidates to data/shadow_log.csv only (never touches paper_trades_v3.csv)."""
+    try:
+        r = requests.get(
+            "https://gamma-api.polymarket.com/events",
+            params={"active": "true", "closed": "false", "tag_slug": "nba", "limit": 15, "order": "volume24hr", "ascending": "false"},
+            headers=HEADERS, timeout=8,
+        )
+        evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
+    except Exception:
+        evs = []
+
+    games = []
+    for ev in evs:
+        title = ev.get("title", "")
+        if " vs. " not in title:
+            continue
+        parts = title.split(" vs. ")
+        if len(parts) != 2:
+            continue
+        t0, t1 = parts[0].strip(), parts[1].strip()
+        mkts = []
+        for m in (ev.get("markets") or []):
+            if not _is_future_game(m):
+                continue
+            parsed = _parse_nba_market(m.get("question", ""), t0, t1)
+            if not parsed:
+                continue
+            try:
+                toks = json.loads(m.get("clobTokenIds") or "[]")
+            except Exception:
+                continue
+            if toks:
+                mkts.append({
+                    "question": m.get("question", ""),
+                    "kind": parsed[0],
+                    "param": parsed[1],
+                    "token": toks[0],
+                    "market_id": str(m.get("id", "")),
+                })
+            if len(mkts) >= 24:
+                break
+        if len(mkts) >= 4:
+            games.append({"event": title, "mkts": mkts})
+
+    if not games:
+        return [], []
+
+    all_toks = list({m["token"] for g in games for m in g["mkts"]})
+    books = {}
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futs = {ex.submit(fetch_book, t): t for t in all_toks}
+        for fut in as_completed(futs):
+            v = fut.result()
+            if v:
+                books[futs[fut]] = v
+
+    modeled = []
+    shadow_candidates = []
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    for g in games:
+        linked = [{**m, **books[m["token"]]} for m in g["mkts"] if m["token"] in books]
+        anchors = [x for x in linked if x["spread"] <= 0.04 and x["depth_2c"] >= 100.0 and 0.10 <= x["mid"] <= 0.90]
+        margin_anchors = [x for x in anchors if x["kind"] in ("team0_ml", "home_spread", "away_spread")]
+        total_anchors = [x for x in anchors if x["kind"] == "over"]
+        if len(margin_anchors) < 2 or len(total_anchors) < 1:
+            continue
+
+        def loss_m(params):
+            mm, sm = params
+            return sum(
+                (math.log1p(a["depth_2c"]) / max(a["spread"], 0.01))
+                * (_nba_prob(a["kind"], a["param"], mm, 225.0, sm=sm) - a["mid"]) ** 2
+                for a in margin_anchors
+            )
+
+        res_m = minimize(loss_m, x0=[0.0, 11.0], bounds=[(-25.0, 25.0), (7.5, 16.0)], method="L-BFGS-B")
+        mu_margin, sigma_margin = float(res_m.x[0]), float(res_m.x[1])
+
+        def loss_t(params):
+            mt, st = params
+            return sum(
+                (math.log1p(a["depth_2c"]) / max(a["spread"], 0.01))
+                * (_nba_prob(a["kind"], a["param"], mu_margin, mt, st=st) - a["mid"]) ** 2
+                for a in total_anchors
+            )
+
+        res_t = minimize(loss_t, x0=[225.0, 17.5], bounds=[(185.0, 265.0), (12.0, 24.0)], method="L-BFGS-B")
+        mu_total, sigma_total = float(res_t.x[0]), float(res_t.x[1])
+
+        modeled.append({
+            "event": g["event"],
+            "tag": "nba",
+            "mu_margin_home": round(mu_margin, 2),
+            "sigma_margin": round(sigma_margin, 2),
+            "mu_total": round(mu_total, 2),
+            "sigma_total": round(sigma_total, 2),
+            "n_anchors": len(anchors),
+        })
+
+        for x in linked:
+            if x["spread"] > MAX_SPREAD or x["depth_2c"] < MIN_DEPTH_2C_USD:
+                continue
+            fair_p = _nba_prob(x["kind"], x["param"], mu_margin, mu_total, sigma_margin, sigma_total)
+            adj_p = max(0.01, fair_p - PROB_HAIRCUT)
+            maker_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
+            if not (0.15 <= maker_px <= 0.85):
+                continue
+            ev_m = (adj_p / maker_px) - 1.0
+            if 0.0 < ev_m <= MAX_SANITY_EV:
+                tags = ["SHADOW_NBA"]
+                if maker_px < MIN_PRICE:
+                    tags.append(f"px<{MIN_PRICE}")
+                elif maker_px > MAX_PRICE:
+                    tags.append(f"px>{MAX_PRICE}")
+                if ev_m < MIN_EV_MAKER_ADJ:
+                    tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+                shadow_candidates.append({
+                    "date_utc": today_str,
+                    "sport": "NBA (shadow)",
+                    "event": g["event"],
+                    "pick": x["question"],
+                    "market_kind": x["kind"],
+                    "line": x["param"],
+                    "exec_price": maker_px,
+                    "fair_p_pct": round(fair_p * 100.0, 1),
+                    "adj_p_pct": round(adj_p * 100.0, 1),
+                    "ev_adj_pct": round(ev_m * 100.0, 2),
+                    "blocked_by": ",".join(tags),
+                    "depth_2c_usd": x["depth_2c"],
+                    "spread": x["spread"],
+                    "market_id": x.get("market_id", ""),
+                    "token_id": x.get("token", ""),
+                    "status": "SHADOW_OPEN",
+                    "outcome_win": "",
+                    "pnl_per_usd": "",
+                })
+
+    return modeled, shadow_candidates
+
+
 def scan_nba_rebounds_watchlist(bankroll: float):
     """Return top 6 NBA player rebound reference lines for manual .bet.br checking."""
     p_csv = DATA_DIR / "nba_player_rebounds.csv"
@@ -1016,6 +1195,14 @@ def main():
     for m in nhl_modeled:
         print(f"      - {m['event']} [nhl] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
 
+    # 2b. NBA Main Lines Student-t Inversion on Polymarket (SHADOW MODE -> shadow_log.csv only)
+    nba_modeled, nba_shadow_cands = scan_nba_polymarket_shadow(st)
+    nba_sh_added = append_shadow_candidates(nba_shadow_cands)
+    print(f"\n[2b] POLYMARKET NBA (linhas principais, Student-t df={NBA_MARGIN_DF:.0f}/{NBA_TOTAL_DF:.0f}) — MODO SHADOW (shadow_log.csv):")
+    print(f"    Jogos qualificados analisados: {len(nba_modeled)} | Candidatos EV>0%: {len(nba_shadow_cands)} (+{nba_sh_added} novos no shadow)")
+    for m in nba_modeled:
+        print(f"      - {m['event']} [nba] -> margin_home={m['mu_margin_home']:+.1f} (σ={m['sigma_margin']:.1f}) | total={m['mu_total']:.1f} (σ={m['sigma_total']:.1f}) ({m['n_anchors']} âncoras)")
+
     all_flagged = flagged + nhl_flagged
 
     # Log ONLY calibrated Global Football signals as OPEN_ORDER (must cross/fill on CLOB later!)
@@ -1075,6 +1262,8 @@ def main():
             "football_approved_maker": approved,
             "nhl_modeled": nhl_modeled,
             "nhl_approved_maker": nhl_approved,
+            "nba_modeled": nba_modeled,
+            "nba_shadow_count": len(nba_shadow_cands),
             "flagged_news": all_flagged,
             "nba_betbr_watchlist": nba_watch,
         }, f, indent=2, ensure_ascii=False)
