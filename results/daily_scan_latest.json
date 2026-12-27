@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 02:07 UTC",
+  "generated_at_utc": "2026-12-27 11:14 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -20,87 +20,73 @@
   },
   "football_modeled": [
     {
-      "event": "Crystal Palace FC vs. Arsenal FC",
+      "event": "Coventry City FC vs. Chelsea FC",
       "tag": "premier-league",
-      "lh": 0.83,
-      "la": 2.26,
-      "n_anchors": 12
+      "lh": 1.08,
+      "la": 2.02,
+      "n_anchors": 11
     },
     {
       "event": "Manchester United FC vs. Nottingham Forest FC",
       "tag": "premier-league",
-      "lh": 1.75,
-      "la": 1.35,
+      "lh": 1.71,
+      "la": 1.29,
       "n_anchors": 12
     },
     {
-      "event": "Coventry City FC vs. Chelsea FC",
+      "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "premier-league",
-      "lh": 1.11,
-      "la": 2.01,
-      "n_anchors": 11
+      "lh": 0.84,
+      "la": 2.26,
+      "n_anchors": 12
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 0.83,
-      "la": 3.1,
-      "n_anchors": 10
+      "lh": 0.84,
+      "la": 3.09,
+      "n_anchors": 12
     },
     {
       "event": "Real Madrid CF vs. Getafe CF",
       "tag": "la-liga",
       "lh": 3.2,
       "la": 0.53,
-      "n_anchors": 7
+      "n_anchors": 8
     },
     {
-      "event": "Toulouse FC vs. Angers SCO",
-      "tag": "ligue-1",
-      "lh": 2.15,
-      "la": 0.95,
-      "n_anchors": 11
-    },
-    {
-      "event": "FC Lorient vs. AJ Auxerre",
-      "tag": "ligue-1",
-      "lh": 1.68,
-      "la": 0.9,
+      "event": "Real Sociedad de Fútbol vs. CA Osasuna",
+      "tag": "la-liga",
+      "lh": 1.98,
+      "la": 1.06,
       "n_anchors": 10
-    },
-    {
-      "event": "AS Monaco FC vs. OGC Nice",
-      "tag": "ligue-1",
-      "lh": 1.7,
-      "la": 1.2,
-      "n_anchors": 11
     },
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.25,
-      "la": 0.52,
+      "lh": 3.12,
+      "la": 0.51,
       "n_anchors": 11
     },
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.53,
-      "la": 0.95,
+      "lh": 1.52,
+      "la": 0.96,
       "n_anchors": 11
     },
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
       "lh": 2.09,
-      "la": 0.98,
+      "la": 1.0,
       "n_anchors": 11
     },
     {
       "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
       "tag": "premier-league",
-      "lh": 1.36,
-      "la": 1.5,
+      "lh": 1.41,
+      "la": 1.45,
       "n_anchors": 7
     },
     {
@@ -111,44 +97,36 @@
       "n_anchors": 9
     },
     {
+      "event": "FC Lorient vs. AJ Auxerre",
+      "tag": "ligue-1",
+      "lh": 1.65,
+      "la": 0.93,
+      "n_anchors": 7
+    },
+    {
+      "event": "AS Monaco FC vs. OGC Nice",
+      "tag": "ligue-1",
+      "lh": 1.69,
+      "la": 1.21,
+      "n_anchors": 8
+    },
+    {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
       "lh": 1.44,
-      "la": 1.06,
-      "n_anchors": 7
+      "la": 1.05,
+      "n_anchors": 8
     },
     {
-      "event": "Dundee United FC vs. Celtic FC",
-      "tag": "scottish-premiership",
-      "lh": 1.16,
-      "la": 2.55,
-      "n_anchors": 7
+      "event": "Sport Lisboa e Benfica vs. Sporting CP",
+      "tag": "primeira-liga",
+      "lh": 2.02,
+      "la": 1.19,
+      "n_anchors": 8
     }
   ],
   "football_approved_maker": [],
-  "nhl_modeled": [
-    {
-      "event": "Vancouver Canucks vs. Calgary Flames",
-      "tag": "nhl",
-      "lh": 3.57,
-      "la": 2.8,
-      "n_anchors": 12
-    },
-    {
-      "event": "Vegas Golden Knights vs. San Jose Sharks",
-      "tag": "nhl",
-      "lh": 2.79,
-      "la": 3.53,
-      "n_anchors": 12
-    },
-    {
-      "event": "Utah vs. Los Angeles Kings",
-      "tag": "nhl",
-      "lh": 2.92,
-      "la": 3.2,
-      "n_anchors": 11
-    }
-  ],
+  "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
   "nba_betbr_watchlist": [
