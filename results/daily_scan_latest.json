@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 00:42 UTC",
+  "generated_at_utc": "2026-12-27 01:01 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -43,8 +43,8 @@
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
-      "lh": 0.82,
-      "la": 3.09,
+      "lh": 0.83,
+      "la": 3.08,
       "n_anchors": 10
     },
     {
@@ -59,19 +59,19 @@
       "tag": "ligue-1",
       "lh": 2.14,
       "la": 0.95,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "FC Lorient vs. AJ Auxerre",
       "tag": "ligue-1",
       "lh": 1.68,
       "la": 0.9,
-      "n_anchors": 9
+      "n_anchors": 10
     },
     {
       "event": "AS Monaco FC vs. OGC Nice",
       "tag": "ligue-1",
-      "lh": 1.7,
+      "lh": 1.71,
       "la": 1.2,
       "n_anchors": 11
     },
@@ -85,23 +85,16 @@
     {
       "event": "CD Santa Clara vs. CF Estrela da Amadora",
       "tag": "primeira-liga",
-      "lh": 1.54,
-      "la": 0.96,
+      "lh": 1.53,
+      "la": 0.95,
       "n_anchors": 11
-    },
-    {
-      "event": "Sport Lisboa e Benfica vs. Sporting CP",
-      "tag": "primeira-liga",
-      "lh": 2.1,
-      "la": 1.22,
-      "n_anchors": 10
     },
     {
       "event": "Heart of Midlothian FC vs. Hibernian FC",
       "tag": "scottish-premiership",
       "lh": 2.07,
       "la": 0.99,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Tottenham Hotspur FC vs. Brighton & Hove Albion FC",
@@ -115,7 +108,7 @@
       "tag": "premier-league",
       "lh": 1.72,
       "la": 1.74,
-      "n_anchors": 8
+      "n_anchors": 9
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
@@ -123,6 +116,13 @@
       "lh": 1.44,
       "la": 1.06,
       "n_anchors": 6
+    },
+    {
+      "event": "Dundee United FC vs. Celtic FC",
+      "tag": "scottish-premiership",
+      "lh": 1.15,
+      "la": 2.59,
+      "n_anchors": 7
     }
   ],
   "football_approved_maker": [
@@ -137,10 +137,10 @@
       "eff_odd": 2.778,
       "fair_p_pct": 38.5,
       "adj_p_pct": 37.5,
-      "ev_adj_pct": 4.18,
+      "ev_adj_pct": 4.13,
       "stake_usd": 1.8,
       "shares": 5.0,
-      "depth_2c_usd": 301.1,
+      "depth_2c_usd": 291.4,
       "spread": 0.01,
       "market_id": "8018041",
       "token_id": "567664624330324398056087324660487300263879291794863626293336741383090733056",
@@ -167,13 +167,6 @@
       "tag": "nhl",
       "lh": 3.57,
       "la": 2.81,
-      "n_anchors": 11
-    },
-    {
-      "event": "Columbus Blue Jackets vs. Washington Capitals",
-      "tag": "nhl",
-      "lh": 3.46,
-      "la": 2.63,
       "n_anchors": 11
     }
   ],
