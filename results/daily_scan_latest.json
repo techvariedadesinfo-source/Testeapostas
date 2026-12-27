@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 01:39 UTC",
+  "generated_at_utc": "2026-12-27 01:48 UTC",
   "bankroll_state": {
     "bankroll": 85.2,
     "peak": 96.0,
@@ -131,21 +131,21 @@
       "event": "Vancouver Canucks vs. Calgary Flames",
       "tag": "nhl",
       "lh": 3.57,
-      "la": 2.81,
+      "la": 2.8,
       "n_anchors": 11
     },
     {
       "event": "Vegas Golden Knights vs. San Jose Sharks",
       "tag": "nhl",
-      "lh": 2.79,
+      "lh": 2.78,
       "la": 3.53,
       "n_anchors": 12
     },
     {
       "event": "Utah vs. Los Angeles Kings",
       "tag": "nhl",
-      "lh": 2.93,
-      "la": 3.2,
+      "lh": 2.92,
+      "la": 3.19,
       "n_anchors": 11
     }
   ],
