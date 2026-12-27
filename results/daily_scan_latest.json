@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27 18:51 UTC",
+  "generated_at_utc": "2026-12-27 19:11 UTC",
   "bankroll_state": {
     "bankroll": 89.05,
     "peak": 96.0,
@@ -19,13 +19,6 @@
     "open_orders_total": 6
   },
   "football_modeled": [
-    {
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "tag": "premier-league",
-      "lh": 0.87,
-      "la": 2.17,
-      "n_anchors": 12
-    },
     {
       "event": "Manchester United FC vs. Sunderland AFC",
       "tag": "premier-league",
@@ -107,14 +100,14 @@
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
       "lh": 1.81,
-      "la": 1.23,
+      "la": 1.24,
       "n_anchors": 8
     },
     {
       "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 3.11,
-      "la": 0.71,
+      "lh": 3.15,
+      "la": 0.68,
       "n_anchors": 9
     },
     {
@@ -127,8 +120,8 @@
     {
       "event": "Hibernian FC vs. St Mirren FC",
       "tag": "scottish-premiership",
-      "lh": 1.92,
-      "la": 1.1,
+      "lh": 1.9,
+      "la": 1.06,
       "n_anchors": 6
     },
     {
@@ -137,30 +130,16 @@
       "lh": 1.08,
       "la": 2.12,
       "n_anchors": 6
-    }
-  ],
-  "football_approved_maker": [
+    },
     {
-      "date_utc": "2026-12-27",
-      "venue": "Polymarket",
-      "sport": "Football (premier-league)",
-      "event": "Crystal Palace FC vs. Arsenal FC",
-      "pick": "Spread: Arsenal FC (-1.5)",
-      "mode": "MAKER_0%",
-      "exec_price": 0.41,
-      "eff_odd": 2.439,
-      "fair_p_pct": 43.3,
-      "adj_p_pct": 42.3,
-      "ev_adj_pct": 3.11,
-      "stake_usd": 2.05,
-      "shares": 5.0,
-      "depth_2c_usd": 132318.6,
-      "spread": 0.01,
-      "market_id": "7929711",
-      "token_id": "639116231098912961024789606076993414736108744916475867753158206073025331200",
-      "adverse_flag": 0
+      "event": "Dundee United FC vs. Celtic FC",
+      "tag": "scottish-premiership",
+      "lh": 1.16,
+      "la": 2.56,
+      "n_anchors": 7
     }
   ],
+  "football_approved_maker": [],
   "nhl_modeled": [],
   "nhl_approved_maker": [],
   "flagged_news": [],
