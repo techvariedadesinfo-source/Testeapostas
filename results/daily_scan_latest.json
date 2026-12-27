@@ -1,29 +1,29 @@
 {
-  "generated_at_utc": "2026-12-27 17:54 UTC",
+  "generated_at_utc": "2026-12-27 18:13 UTC",
   "bankroll_state": {
-    "bankroll": 85.2,
+    "bankroll": 89.05,
     "peak": 96.0,
-    "dd_pct": 11.25,
-    "max_dd_pct": 11.25,
-    "n_settled": 7,
+    "dd_pct": 7.24,
+    "max_dd_pct": 8.65,
+    "n_settled": 8,
     "n_pending": 6,
-    "n_open": 1,
+    "n_open": 0,
     "n_expired": 2,
     "n_adverse": 1,
-    "fill_rate_pct": 86.7,
-    "roi_pct": -100.0,
+    "fill_rate_pct": 87.5,
+    "roi_pct": -58.16,
     "paused": false,
     "today_exposure": 0.0,
     "today_orders": 0,
-    "open_exposure": 10.45,
-    "open_orders_total": 7
+    "open_exposure": 9.3,
+    "open_orders_total": 6
   },
   "football_modeled": [
     {
       "event": "Crystal Palace FC vs. Arsenal FC",
       "tag": "premier-league",
-      "lh": 0.83,
-      "la": 2.18,
+      "lh": 0.86,
+      "la": 2.14,
       "n_anchors": 12
     },
     {
@@ -32,6 +32,13 @@
       "lh": 0.84,
       "la": 3.08,
       "n_anchors": 12
+    },
+    {
+      "event": "Rayo Vallecano de Madrid vs. Club Atlético de Madrid",
+      "tag": "la-liga",
+      "lh": 1.02,
+      "la": 1.85,
+      "n_anchors": 10
     },
     {
       "event": "Real Sociedad de Fútbol vs. CA Osasuna",
@@ -69,6 +76,20 @@
       "n_anchors": 10
     },
     {
+      "event": "Gil Vicente FC vs. FC Arouca",
+      "tag": "primeira-liga",
+      "lh": 1.45,
+      "la": 1.03,
+      "n_anchors": 12
+    },
+    {
+      "event": "Sport Lisboa e Benfica vs. Sporting CP",
+      "tag": "primeira-liga",
+      "lh": 2.04,
+      "la": 1.16,
+      "n_anchors": 11
+    },
+    {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
       "lh": 1.81,
@@ -85,22 +106,15 @@
     {
       "event": "Manchester United FC vs. Sunderland AFC",
       "tag": "premier-league",
-      "lh": 1.95,
-      "la": 1.04,
+      "lh": 1.97,
+      "la": 1.02,
       "n_anchors": 8
     },
     {
-      "event": "Gil Vicente FC vs. FC Arouca",
+      "event": "Casa Pia AC vs. FC Famalicão",
       "tag": "primeira-liga",
-      "lh": 1.45,
-      "la": 1.03,
-      "n_anchors": 9
-    },
-    {
-      "event": "Sport Lisboa e Benfica vs. Sporting CP",
-      "tag": "primeira-liga",
-      "lh": 2.02,
-      "la": 1.18,
+      "lh": 1.16,
+      "la": 1.34,
       "n_anchors": 8
     },
     {
@@ -115,13 +129,6 @@
       "tag": "scottish-premiership",
       "lh": 1.08,
       "la": 2.12,
-      "n_anchors": 6
-    },
-    {
-      "event": "Dundee United FC vs. Celtic FC",
-      "tag": "scottish-premiership",
-      "lh": 1.19,
-      "la": 2.55,
       "n_anchors": 6
     }
   ],
@@ -138,7 +145,7 @@
       "proj_v2": 9.4,
       "adj_p_pct": 68.5,
       "min_odd_ev4": 1.52,
-      "stake_usd": 1.7
+      "stake_usd": 1.78
     },
     {
       "player": "Chet Holmgren",
@@ -148,7 +155,7 @@
       "proj_v2": 9.0,
       "adj_p_pct": 71.4,
       "min_odd_ev4": 1.46,
-      "stake_usd": 1.7
+      "stake_usd": 1.78
     },
     {
       "player": "Kel'el Ware",
@@ -158,7 +165,7 @@
       "proj_v2": 7.8,
       "adj_p_pct": 68.3,
       "min_odd_ev4": 1.52,
-      "stake_usd": 1.7
+      "stake_usd": 1.78
     },
     {
       "player": "Anthony Davis",
@@ -168,7 +175,7 @@
       "proj_v2": 11.0,
       "adj_p_pct": 64.5,
       "min_odd_ev4": 1.61,
-      "stake_usd": 1.7
+      "stake_usd": 1.78
     },
     {
       "player": "Bam Adebayo",
@@ -178,7 +185,7 @@
       "proj_v2": 6.9,
       "adj_p_pct": 68.6,
       "min_odd_ev4": 1.52,
-      "stake_usd": 1.7
+      "stake_usd": 1.78
     },
     {
       "player": "Giannis Antetokounmpo",
@@ -188,7 +195,7 @@
       "proj_v2": 11.8,
       "adj_p_pct": 64.8,
       "min_odd_ev4": 1.61,
-      "stake_usd": 1.7
+      "stake_usd": 1.78
     }
   ]
 }
