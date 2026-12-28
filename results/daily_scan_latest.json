@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28 14:54 UTC",
+  "generated_at_utc": "2026-12-28 15:17 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -71,15 +71,15 @@
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.9,
-      "la": 1.87,
+      "lh": 0.92,
+      "la": 1.84,
       "n_anchors": 10
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
-      "lh": 1.44,
-      "la": 1.02,
+      "lh": 1.43,
+      "la": 1.03,
       "n_anchors": 11
     },
     {
@@ -125,7 +125,28 @@
       "n_anchors": 6
     }
   ],
-  "football_approved_maker": [],
+  "football_approved_maker": [
+    {
+      "date_utc": "2026-12-28",
+      "venue": "Polymarket",
+      "sport": "Football (primeira-liga)",
+      "event": "CS Marítimo vs. SC Braga",
+      "pick": "Spread: SC Braga (-1.5)",
+      "mode": "MAKER_0%",
+      "exec_price": 0.32,
+      "eff_odd": 3.125,
+      "fair_p_pct": 34.3,
+      "adj_p_pct": 33.3,
+      "ev_adj_pct": 4.19,
+      "stake_usd": 1.6,
+      "shares": 5.0,
+      "depth_2c_usd": 8525.1,
+      "spread": 0.01,
+      "market_id": "7961314",
+      "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
+      "adverse_flag": 0
+    }
+  ],
   "nhl_modeled": [
     {
       "event": "Edmonton Oilers vs. Washington Capitals",
@@ -151,22 +172,22 @@
     {
       "event": "Nashville Predators vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.5,
+      "lh": 3.51,
       "la": 2.75,
       "n_anchors": 13
     },
     {
       "event": "Vegas Golden Knights vs. Chicago Blackhawks",
       "tag": "nhl",
-      "lh": 2.69,
-      "la": 3.43,
+      "lh": 2.7,
+      "la": 3.44,
       "n_anchors": 5
     },
     {
       "event": "Tampa Bay Lightning vs. Carolina Hurricanes",
       "tag": "nhl",
       "lh": 3.64,
-      "la": 2.5,
+      "la": 2.51,
       "n_anchors": 12
     },
     {
@@ -179,23 +200,23 @@
     {
       "event": "Detroit Red Wings vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.3,
-      "la": 2.92,
+      "lh": 3.29,
+      "la": 2.91,
       "n_anchors": 12
     },
     {
       "event": "Carolina Hurricanes vs. Pittsburgh Penguins",
       "tag": "nhl",
-      "lh": 2.64,
-      "la": 3.74,
-      "n_anchors": 5
+      "lh": 2.63,
+      "la": 3.73,
+      "n_anchors": 4
     },
     {
       "event": "Philadelphia Flyers vs. Seattle Kraken",
       "tag": "nhl",
       "lh": 2.97,
       "la": 3.26,
-      "n_anchors": 5
+      "n_anchors": 4
     }
   ],
   "nhl_approved_maker": [],
@@ -203,41 +224,41 @@
     {
       "event": "Warriors vs. Suns",
       "tag": "nba",
-      "mu_margin_home": 9.39,
-      "sigma_margin": 12.13,
+      "mu_margin_home": 9.38,
+      "sigma_margin": 11.92,
       "mu_total": 219.66,
-      "sigma_total": 16.77,
-      "n_anchors": 23
-    },
-    {
-      "event": "Cavaliers vs. Celtics",
-      "tag": "nba",
-      "mu_margin_home": 10.25,
-      "sigma_margin": 12.32,
-      "mu_total": 222.68,
-      "sigma_total": 17.26,
+      "sigma_total": 16.86,
       "n_anchors": 24
     },
     {
       "event": "Timberwolves vs. Nuggets",
       "tag": "nba",
-      "mu_margin_home": 5.43,
-      "sigma_margin": 12.77,
-      "mu_total": 231.01,
-      "sigma_total": 16.98,
+      "mu_margin_home": 5.48,
+      "sigma_margin": 12.65,
+      "mu_total": 230.96,
+      "sigma_total": 17.23,
+      "n_anchors": 24
+    },
+    {
+      "event": "Cavaliers vs. Celtics",
+      "tag": "nba",
+      "mu_margin_home": 10.21,
+      "sigma_margin": 12.28,
+      "mu_total": 222.68,
+      "sigma_total": 17.26,
       "n_anchors": 24
     },
     {
       "event": "Pelicans vs. Raptors",
       "tag": "nba",
-      "mu_margin_home": 4.19,
-      "sigma_margin": 12.18,
-      "mu_total": 223.16,
-      "sigma_total": 16.88,
+      "mu_margin_home": 4.18,
+      "sigma_margin": 12.08,
+      "mu_total": 223.18,
+      "sigma_total": 16.89,
       "n_anchors": 24
     }
   ],
-  "nba_shadow_count": 9,
+  "nba_shadow_count": 8,
   "flagged_news": [],
   "nba_betbr_watchlist": [
     {
