@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28 15:17 UTC",
+  "generated_at_utc": "2026-12-28 15:40 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -31,7 +31,7 @@
       "tag": "premier-league",
       "lh": 1.7,
       "la": 1.72,
-      "n_anchors": 13
+      "n_anchors": 12
     },
     {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
@@ -43,7 +43,7 @@
     {
       "event": "Real Madrid CF vs. Getafe CF",
       "tag": "la-liga",
-      "lh": 3.19,
+      "lh": 3.2,
       "la": 0.53,
       "n_anchors": 10
     },
@@ -64,22 +64,22 @@
     {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.14,
-      "la": 0.52,
+      "lh": 3.15,
+      "la": 0.51,
       "n_anchors": 10
     },
     {
       "event": "CS Marítimo vs. SC Braga",
       "tag": "primeira-liga",
-      "lh": 0.92,
-      "la": 1.84,
+      "lh": 0.93,
+      "la": 1.85,
       "n_anchors": 10
     },
     {
       "event": "Gil Vicente FC vs. FC Arouca",
       "tag": "primeira-liga",
-      "lh": 1.43,
-      "la": 1.03,
+      "lh": 1.44,
+      "la": 1.02,
       "n_anchors": 11
     },
     {
@@ -137,10 +137,10 @@
       "eff_odd": 3.125,
       "fair_p_pct": 34.3,
       "adj_p_pct": 33.3,
-      "ev_adj_pct": 4.19,
+      "ev_adj_pct": 4.14,
       "stake_usd": 1.6,
       "shares": 5.0,
-      "depth_2c_usd": 8525.1,
+      "depth_2c_usd": 8561.9,
       "spread": 0.01,
       "market_id": "7961314",
       "token_id": "803960321628345964287265866842374364027357339189483434018982943363583442944",
@@ -149,10 +149,24 @@
   ],
   "nhl_modeled": [
     {
+      "event": "Vegas Golden Knights vs. Minnesota Wild",
+      "tag": "nhl",
+      "lh": 3.33,
+      "la": 2.81,
+      "n_anchors": 12
+    },
+    {
+      "event": "Nashville Predators vs. Florida Panthers",
+      "tag": "nhl",
+      "lh": 3.52,
+      "la": 2.74,
+      "n_anchors": 12
+    },
+    {
       "event": "Edmonton Oilers vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.37,
-      "la": 2.75,
+      "lh": 3.36,
+      "la": 2.74,
       "n_anchors": 12
     },
     {
@@ -163,24 +177,10 @@
       "n_anchors": 13
     },
     {
-      "event": "Vegas Golden Knights vs. Minnesota Wild",
-      "tag": "nhl",
-      "lh": 3.34,
-      "la": 2.8,
-      "n_anchors": 12
-    },
-    {
-      "event": "Nashville Predators vs. Florida Panthers",
-      "tag": "nhl",
-      "lh": 3.51,
-      "la": 2.75,
-      "n_anchors": 13
-    },
-    {
       "event": "Vegas Golden Knights vs. Chicago Blackhawks",
       "tag": "nhl",
       "lh": 2.7,
-      "la": 3.44,
+      "la": 3.43,
       "n_anchors": 5
     },
     {
@@ -201,22 +201,22 @@
       "event": "Detroit Red Wings vs. Buffalo Sabres",
       "tag": "nhl",
       "lh": 3.29,
-      "la": 2.91,
-      "n_anchors": 12
+      "la": 2.92,
+      "n_anchors": 11
     },
     {
       "event": "Carolina Hurricanes vs. Pittsburgh Penguins",
       "tag": "nhl",
-      "lh": 2.63,
-      "la": 3.73,
-      "n_anchors": 4
+      "lh": 2.64,
+      "la": 3.74,
+      "n_anchors": 5
     },
     {
       "event": "Philadelphia Flyers vs. Seattle Kraken",
       "tag": "nhl",
       "lh": 2.97,
       "la": 3.26,
-      "n_anchors": 4
+      "n_anchors": 5
     }
   ],
   "nhl_approved_maker": [],
@@ -224,37 +224,37 @@
     {
       "event": "Warriors vs. Suns",
       "tag": "nba",
-      "mu_margin_home": 9.38,
-      "sigma_margin": 11.92,
-      "mu_total": 219.66,
-      "sigma_total": 16.86,
+      "mu_margin_home": 9.39,
+      "sigma_margin": 11.88,
+      "mu_total": 219.74,
+      "sigma_total": 16.85,
       "n_anchors": 24
     },
     {
       "event": "Timberwolves vs. Nuggets",
       "tag": "nba",
-      "mu_margin_home": 5.48,
-      "sigma_margin": 12.65,
+      "mu_margin_home": 5.47,
+      "sigma_margin": 12.6,
       "mu_total": 230.96,
-      "sigma_total": 17.23,
+      "sigma_total": 17.28,
       "n_anchors": 24
     },
     {
       "event": "Cavaliers vs. Celtics",
       "tag": "nba",
-      "mu_margin_home": 10.21,
-      "sigma_margin": 12.28,
-      "mu_total": 222.68,
-      "sigma_total": 17.26,
+      "mu_margin_home": 10.2,
+      "sigma_margin": 12.27,
+      "mu_total": 222.65,
+      "sigma_total": 17.2,
       "n_anchors": 24
     },
     {
       "event": "Pelicans vs. Raptors",
       "tag": "nba",
       "mu_margin_home": 4.18,
-      "sigma_margin": 12.08,
-      "mu_total": 223.18,
-      "sigma_total": 16.89,
+      "sigma_margin": 12.05,
+      "mu_total": 223.07,
+      "sigma_total": 17.14,
       "n_anchors": 24
     }
   ],
