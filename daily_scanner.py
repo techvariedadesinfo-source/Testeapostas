@@ -576,7 +576,7 @@ def scan_football_polymarket(state, clv_mids=None):
         "premier-league", "la-liga", "serie-a", "bundesliga",
         "ligue-1", "champions-league", "europa-league", "primeira-liga",
         "efl-championship", "scottish-premiership", "mls", "copa-del-rey",
-        "fa-cup", "brazil",
+        "fa-cup", "brazil-serie-a",
     ]
     raw_matches = {}
     for tag in tags:
@@ -592,7 +592,7 @@ def scan_football_polymarket(state, clv_mids=None):
         for e in evs:
             title = e.get("title", "")
             tl = title.lower()
-            if " vs. " not in title or any(k in tl for k in ["corner", "card", "halftime", "1st half", "(uae)"]):
+            if " vs. " not in title or any(k in tl for k in ["corner", "card", "halftime", "1st half", "player prop", "(uae)"]):
                 continue
             base = title.replace(" - More Markets", "").strip()
             parts = base.split(" vs. ")
@@ -1299,6 +1299,192 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
     return modeled, shadow_cands
 
 
+MLB_RUNS_NB_R = 4.2   # Overdispersed runs per team (Var/Mean ~ 1 + mu/4.2)
+
+
+def _mlb_prob(lh: float, la: float, kind: str, param: float) -> float:
+    """Negative Binomial MLB runs model with extra-innings tie shift (i==j -> +1 run, 50/50)."""
+    ks = np.arange(0, 19)
+    ph = nbinom.pmf(ks, MLB_RUNS_NB_R, MLB_RUNS_NB_R / (MLB_RUNS_NB_R + max(lh, 0.5)))
+    pa = nbinom.pmf(ks, MLB_RUNS_NB_R, MLB_RUNS_NB_R / (MLB_RUNS_NB_R + max(la, 0.5)))
+    ph /= ph.sum()
+    pa /= pa.sum()
+    g = np.outer(ph, pa)
+    if kind == "team0_ml":
+        return float(np.triu(g, 1).sum() + 0.5 * np.trace(g))
+    if kind == "over":
+        return float(
+            sum(
+                g[i, j]
+                for i in range(19)
+                for j in range(19)
+                if (i + j + (1 if i == j else 0)) > param
+            )
+        )
+    if kind == "away_spread":
+        return float(
+            sum(
+                (0.5 * (1.0 if (j + 1 + param > i) else 0.0) + 0.5 * (1.0 if (j + param > i + 1) else 0.0)) * g[i, j]
+                if i == j
+                else (g[i, j] if j + param > i else 0.0)
+                for i in range(19)
+                for j in range(19)
+            )
+        )
+    if kind == "home_spread":
+        return float(
+            sum(
+                (0.5 * (1.0 if (i + 1 + param > j) else 0.0) + 0.5 * (1.0 if (i + param > j + 1) else 0.0)) * g[i, j]
+                if i == j
+                else (g[i, j] if i + param > j else 0.0)
+                for i in range(19)
+                for j in range(19)
+            )
+        )
+    return 0.5
+
+
+def _parse_mlb_market(question: str, team0: str, team1: str):
+    ql = question.lower().strip()
+    if any(k in ql for k in ["1st", "inning", "f5", "first 5", "nrfi", "yrfi", "strikeout", "home run", "total base", "pitcher", "player", "hit", "series", "champion"]):
+        return None
+    if ql == f"{team0.lower()} vs. {team1.lower()}":
+        return ("team0_ml", 0.0)
+    m_ou = re.search(r"vs\.?.+?:\s*o/u\s*([0-9]+(?:\.[0-9]+)?)$", ql)
+    if m_ou:
+        return ("over", float(m_ou.group(1)))
+    m_sp = re.search(r"spread:\s*(.+?)\s*\(([+-]?[0-9]+(?:\.[0-9]+)?)\)$", ql)
+    if m_sp:
+        side = _match_team_side(m_sp.group(1), team0, team1)
+        if side == "home":
+            return ("away_spread", float(m_sp.group(2)))
+        if side == "away":
+            return ("home_spread", float(m_sp.group(2)))
+    return None
+
+
+def scan_mlb_shadow(state, clv_mids=None):
+    """Scan MLB games (when in season) via overdispersed Negative Binomial + extra-innings shift in SHADOW MODE.
+    No-op in off-season (returns [], [] immediately when no future 'vs.' games exist)."""
+    try:
+        r = requests.get(
+            "https://gamma-api.polymarket.com/events",
+            params={"active": "true", "closed": "false", "tag_slug": "mlb", "limit": 20, "order": "volume24hr", "ascending": "false"},
+            headers=HEADERS, timeout=8,
+        )
+        evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
+    except Exception:
+        evs = []
+
+    games = []
+    for ev in evs:
+        title = ev.get("title", "")
+        if " vs. " not in title:
+            continue
+        parts = title.split(" vs. ")
+        if len(parts) != 2:
+            continue
+        t0, t1 = parts[0].strip(), parts[1].strip()
+        mkts = []
+        for m in (ev.get("markets") or []):
+            if not _is_future_game(m):
+                continue
+            parsed = _parse_mlb_market(m.get("question", ""), t0, t1)
+            if not parsed:
+                continue
+            try:
+                toks = json.loads(m.get("clobTokenIds") or "[]")
+            except Exception:
+                continue
+            if toks:
+                mkts.append({
+                    "question": m.get("question", ""),
+                    "kind": parsed[0],
+                    "param": parsed[1],
+                    "token": toks[0],
+                    "market_id": str(m.get("id", "")),
+                })
+            if len(mkts) >= 20:
+                break
+        if len(mkts) >= 3:
+            games.append({"event": title, "mkts": mkts})
+
+    if not games:
+        return [], []
+
+    all_toks = list({m["token"] for g in games for m in g["mkts"]})
+    books = {}
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        futs = {ex.submit(fetch_book, t): t for t in all_toks}
+        for fut in as_completed(futs):
+            v = fut.result()
+            if v:
+                books[futs[fut]] = v
+                if clv_mids is not None:
+                    clv_mids[futs[fut]] = v["mid"]
+
+    modeled, shadow_cands = [], []
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    for g in games:
+        linked = [{**m, **books[m["token"]]} for m in g["mkts"] if m["token"] in books]
+        anchors = [x for x in linked if x["spread"] <= 0.04 and x["depth_2c"] >= 100.0 and 0.10 <= x["mid"] <= 0.90]
+        if len(anchors) < 3:
+            continue
+
+        def loss(params):
+            lh, la = params
+            return sum(
+                (math.log1p(a["depth_2c"]) / max(a["spread"], 0.01))
+                * (_mlb_prob(lh, la, a["kind"], a["param"]) - a["mid"]) ** 2
+                for a in anchors
+            )
+
+        res = minimize(loss, x0=[4.3, 4.1], bounds=[(1.5, 8.5), (1.5, 8.5)], method="L-BFGS-B")
+        lh, la = float(res.x[0]), float(res.x[1])
+        modeled.append({"event": g["event"], "tag": "mlb", "lh": round(lh, 2), "la": round(la, 2), "n_anchors": len(anchors)})
+
+        for x in linked:
+            if x["spread"] > MAX_SPREAD or x["depth_2c"] < MIN_DEPTH_2C_USD:
+                continue
+            fair_p = _mlb_prob(lh, la, x["kind"], x["param"])
+            adj_p = max(0.01, fair_p - PROB_HAIRCUT)
+            maker_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
+            if not (0.15 <= maker_px <= 0.85):
+                continue
+            ev_m = (adj_p / maker_px) - 1.0
+            if 0.0 < ev_m <= MAX_SANITY_EV:
+                tags = ["SHADOW_MLB"]
+                if maker_px < MIN_PRICE:
+                    tags.append(f"px<{MIN_PRICE}")
+                elif maker_px > MAX_PRICE:
+                    tags.append(f"px>{MAX_PRICE}")
+                if ev_m < MIN_EV_MAKER_ADJ:
+                    tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+                shadow_cands.append({
+                    "date_utc": today_str,
+                    "sport": "MLB (shadow)",
+                    "event": g["event"],
+                    "pick": x["question"],
+                    "market_kind": x["kind"],
+                    "line": x["param"],
+                    "exec_price": maker_px,
+                    "fair_p_pct": round(fair_p * 100.0, 1),
+                    "adj_p_pct": round(adj_p * 100.0, 1),
+                    "ev_adj_pct": round(ev_m * 100.0, 2),
+                    "blocked_by": ",".join(tags),
+                    "depth_2c_usd": x["depth_2c"],
+                    "spread": x["spread"],
+                    "market_id": x.get("market_id", ""),
+                    "token_id": x.get("token", ""),
+                    "status": "SHADOW_OPEN",
+                    "outcome_win": "",
+                    "pnl_per_usd": "",
+                })
+
+    return modeled, shadow_cands
+
+
 def scan_nba_rebounds_watchlist(bankroll: float):
     """Return top 6 NBA player rebound reference lines for manual .bet.br checking."""
     p_csv = DATA_DIR / "nba_player_rebounds.csv"
@@ -1504,11 +1690,21 @@ def main():
     # 2d. CFB Main Lines Key-Number PMF on Polymarket (SHADOW MODE -> shadow_log.csv only)
     cfb_modeled, cfb_shadow_cands = scan_football_us_shadow("cfb", st, clv_mids=clv_mids)
     cfb_sh_added = append_shadow_candidates(cfb_shadow_cands)
-    clv_updated = update_shadow_clv(clv_mids)
     print(f"\n[2d] POLYMARKET CFB (key-numbers 3/7/10/14) — MODO SHADOW (shadow_log.csv):")
     print(f"    Jogos qualificados analisados: {len(cfb_modeled)} | Candidatos EV>0%: {len(cfb_shadow_cands)} (+{cfb_sh_added} novos)")
     for m in cfb_modeled:
         print(f"      - {m['event']} [cfb] -> margin_home={m['mu_margin_home']:+.1f} (σ={m['sigma_margin']:.1f}) | total={m['mu_total']:.1f} ({m['n_anchors']} âncoras)")
+
+    # 2e. MLB Runs Negative Binomial + extra-innings shift (auto-activates in 2027 season -> shadow_log.csv)
+    mlb_modeled, mlb_shadow_cands = scan_mlb_shadow(st, clv_mids=clv_mids)
+    mlb_sh_added = append_shadow_candidates(mlb_shadow_cands)
+    if mlb_modeled:
+        print(f"\n[2e] POLYMARKET MLB (NegBin + extra-innings) — MODO SHADOW (shadow_log.csv):")
+        print(f"    Jogos qualificados analisados: {len(mlb_modeled)} | Candidatos EV>0%: {len(mlb_shadow_cands)} (+{mlb_sh_added} novos)")
+    else:
+        print(f"\n[2e] POLYMARKET MLB — aguardando início da temporada (0 jogos futuros)")
+
+    clv_updated = update_shadow_clv(clv_mids)
     print(f"    CLV atualizado em {clv_updated} linhas pré-jogo no shadow_log.csv")
 
     all_flagged = flagged + nhl_flagged
@@ -1577,6 +1773,8 @@ def main():
             "nfl_shadow_count": len(nfl_shadow_cands),
             "cfb_modeled": cfb_modeled,
             "cfb_shadow_count": len(cfb_shadow_cands),
+            "mlb_modeled": mlb_modeled,
+            "mlb_shadow_count": len(mlb_shadow_cands),
             "flagged_news": all_flagged,
             "nba_betbr_watchlist": nba_watch,
         }, f, indent=2, ensure_ascii=False)
