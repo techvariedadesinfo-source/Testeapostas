@@ -252,32 +252,56 @@ def auto_settle_pending() -> int:
 
 def auto_settle_shadow() -> tuple[int, int, int]:
     """Automatically settle closed SHADOW_OPEN candidates in data/shadow_log.csv.
+    Deduplicates market_ids and queries Gamma API concurrently (much faster than sequential).
     Returns (newly_settled, total_open, total_settled)."""
     ensure_shadow_log()
     df = pd.read_csv(SHADOW_PATH)
     if df.empty or "market_id" not in df.columns:
         return 0, 0, 0
-    changed = 0
-    for idx, row in df.iterrows():
-        if str(row.get("status", "")) != "SHADOW_OPEN":
-            continue
-        mid = str(row.get("market_id", "")).strip()
-        if not mid or mid.lower() == "nan":
-            continue
+    open_mask = df["status"].astype(str) == "SHADOW_OPEN"
+    unique_mids = sorted({
+        str(m).strip()
+        for m in df.loc[open_mask, "market_id"].tolist()
+        if str(m).strip() and str(m).strip().lower() != "nan"
+    })
+    if not unique_mids:
+        n_setl = int(df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"]).sum())
+        return 0, 0, n_setl
+
+    def _fetch_market_resolution(mid: str):
         try:
             r = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
             if r.status_code != 200:
-                continue
+                return mid, None
             m = r.json()
             if not m.get("closed"):
-                continue
+                return mid, None
             prices_raw = m.get("outcomePrices")
             prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
             if len(prices) < 2:
+                return mid, None
+            return mid, (float(prices[0]), float(prices[1]))
+        except Exception:
+            return mid, None
+
+    resolutions = {}
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for mid, res in ex.map(_fetch_market_resolution, unique_mids):
+            if res is not None:
+                resolutions[mid] = res
+
+    changed = 0
+    if resolutions:
+        for idx, row in df[open_mask].iterrows():
+            mid = str(row.get("market_id", "")).strip()
+            res = resolutions.get(mid)
+            if res is None:
                 continue
-            p_yes = float(prices[0])
-            p_no = float(prices[1])
-            exec_px = float(row["exec_price"])
+            p_yes, p_no = res
+            try:
+                exec_px = float(row["exec_price"])
+            except Exception:
+                continue
             if p_yes >= 0.99 and p_no <= 0.01 and exec_px > 0:
                 df.at[idx, "status"] = "SHADOW_WIN"
                 df.at[idx, "outcome_win"] = 1
@@ -288,8 +312,7 @@ def auto_settle_shadow() -> tuple[int, int, int]:
                 df.at[idx, "outcome_win"] = 0
                 df.at[idx, "pnl_per_usd"] = -1.0
                 changed += 1
-        except Exception:
-            continue
+
     if changed > 0:
         df.to_csv(SHADOW_PATH, index=False)
     n_open = int((df["status"] == "SHADOW_OPEN").sum())
