@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28 09:37 UTC",
+  "generated_at_utc": "2026-12-28 09:58 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -27,13 +27,6 @@
       "n_anchors": 11
     },
     {
-      "event": "Hull City AFC vs. Leeds United FC",
-      "tag": "premier-league",
-      "lh": 0.92,
-      "la": 1.56,
-      "n_anchors": 11
-    },
-    {
       "event": "RCD Espanyol de Barcelona vs. FC Barcelona",
       "tag": "la-liga",
       "lh": 0.83,
@@ -51,7 +44,14 @@
       "event": "Real Madrid CF vs. Getafe CF",
       "tag": "la-liga",
       "lh": 3.19,
-      "la": 0.52,
+      "la": 0.53,
+      "n_anchors": 10
+    },
+    {
+      "event": "FC Lorient vs. AJ Auxerre",
+      "tag": "ligue-1",
+      "lh": 1.63,
+      "la": 0.88,
       "n_anchors": 10
     },
     {
@@ -62,17 +62,10 @@
       "n_anchors": 10
     },
     {
-      "event": "FC Lorient vs. AJ Auxerre",
-      "tag": "ligue-1",
-      "lh": 1.68,
-      "la": 0.91,
-      "n_anchors": 10
-    },
-    {
       "event": "FC Porto vs. CD Nacional",
       "tag": "primeira-liga",
-      "lh": 3.21,
-      "la": 0.5,
+      "lh": 3.23,
+      "la": 0.51,
       "n_anchors": 10
     },
     {
@@ -106,8 +99,8 @@
     {
       "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 3.19,
-      "la": 0.66,
+      "lh": 3.2,
+      "la": 0.67,
       "n_anchors": 11
     },
     {
@@ -130,21 +123,28 @@
       "lh": 1.72,
       "la": 1.73,
       "n_anchors": 10
+    },
+    {
+      "event": "Real Sociedad de Fútbol vs. CA Osasuna",
+      "tag": "la-liga",
+      "lh": 1.96,
+      "la": 1.07,
+      "n_anchors": 7
     }
   ],
   "football_approved_maker": [],
   "nhl_modeled": [
     {
-      "event": "Vegas Golden Knights vs. Minnesota Wild",
-      "tag": "nhl",
-      "lh": 3.35,
-      "la": 2.83,
-      "n_anchors": 11
-    },
-    {
       "event": "Edmonton Oilers vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.36,
+      "lh": 3.39,
+      "la": 2.83,
+      "n_anchors": 12
+    },
+    {
+      "event": "Vegas Golden Knights vs. Minnesota Wild",
+      "tag": "nhl",
+      "lh": 3.34,
       "la": 2.82,
       "n_anchors": 12
     },
@@ -153,33 +153,33 @@
       "tag": "nhl",
       "lh": 3.64,
       "la": 2.51,
-      "n_anchors": 13
+      "n_anchors": 12
     },
     {
       "event": "Los Angeles Kings vs. Vancouver Canucks",
       "tag": "nhl",
-      "lh": 2.45,
+      "lh": 2.46,
       "la": 3.72,
-      "n_anchors": 11
+      "n_anchors": 12
     },
     {
       "event": "Nashville Predators vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.48,
-      "la": 2.75,
+      "lh": 3.49,
+      "la": 2.74,
       "n_anchors": 13
     },
     {
       "event": "San Jose Sharks vs. Winnipeg Jets",
       "tag": "nhl",
-      "lh": 3.4,
-      "la": 2.99,
-      "n_anchors": 10
+      "lh": 3.43,
+      "la": 2.98,
+      "n_anchors": 11
     },
     {
       "event": "Detroit Red Wings vs. Buffalo Sabres",
       "tag": "nhl",
-      "lh": 3.32,
+      "lh": 3.31,
       "la": 2.93,
       "n_anchors": 12
     }
@@ -189,38 +189,38 @@
     {
       "event": "Warriors vs. Suns",
       "tag": "nba",
-      "mu_margin_home": 9.72,
-      "sigma_margin": 11.92,
-      "mu_total": 219.24,
-      "sigma_total": 16.77,
+      "mu_margin_home": 9.89,
+      "sigma_margin": 12.2,
+      "mu_total": 219.23,
+      "sigma_total": 16.64,
       "n_anchors": 24
     },
     {
       "event": "Cavaliers vs. Celtics",
       "tag": "nba",
       "mu_margin_home": 10.06,
-      "sigma_margin": 12.15,
-      "mu_total": 222.57,
-      "sigma_total": 16.8,
+      "sigma_margin": 12.16,
+      "mu_total": 222.55,
+      "sigma_total": 16.9,
       "n_anchors": 24
-    },
-    {
-      "event": "Timberwolves vs. Nuggets",
-      "tag": "nba",
-      "mu_margin_home": 5.23,
-      "sigma_margin": 12.27,
-      "mu_total": 229.83,
-      "sigma_total": 17.32,
-      "n_anchors": 23
     },
     {
       "event": "Pelicans vs. Raptors",
       "tag": "nba",
       "mu_margin_home": 4.44,
-      "sigma_margin": 12.25,
-      "mu_total": 223.23,
-      "sigma_total": 16.66,
+      "sigma_margin": 12.3,
+      "mu_total": 223.16,
+      "sigma_total": 16.72,
       "n_anchors": 24
+    },
+    {
+      "event": "Timberwolves vs. Nuggets",
+      "tag": "nba",
+      "mu_margin_home": 5.24,
+      "sigma_margin": 12.32,
+      "mu_total": 229.93,
+      "sigma_total": 17.43,
+      "n_anchors": 23
     }
   ],
   "nba_shadow_count": 6,
