@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28 09:14 UTC",
+  "generated_at_utc": "2026-12-28 09:37 UTC",
   "bankroll_state": {
     "bankroll": 86.95,
     "peak": 96.0,
@@ -51,7 +51,7 @@
       "event": "Real Madrid CF vs. Getafe CF",
       "tag": "la-liga",
       "lh": 3.19,
-      "la": 0.53,
+      "la": 0.52,
       "n_anchors": 10
     },
     {
@@ -66,7 +66,7 @@
       "tag": "ligue-1",
       "lh": 1.68,
       "la": 0.91,
-      "n_anchors": 11
+      "n_anchors": 10
     },
     {
       "event": "FC Porto vs. CD Nacional",
@@ -99,14 +99,14 @@
     {
       "event": "Kilmarnock FC vs. Falkirk FC",
       "tag": "scottish-premiership",
-      "lh": 1.68,
-      "la": 1.34,
-      "n_anchors": 11
+      "lh": 1.67,
+      "la": 1.33,
+      "n_anchors": 10
     },
     {
       "event": "Rangers FC vs. Dundee FC",
       "tag": "scottish-premiership",
-      "lh": 3.2,
+      "lh": 3.19,
       "la": 0.66,
       "n_anchors": 11
     },
@@ -142,10 +142,17 @@
       "n_anchors": 11
     },
     {
+      "event": "Edmonton Oilers vs. Washington Capitals",
+      "tag": "nhl",
+      "lh": 3.36,
+      "la": 2.82,
+      "n_anchors": 12
+    },
+    {
       "event": "Tampa Bay Lightning vs. Carolina Hurricanes",
       "tag": "nhl",
-      "lh": 3.65,
-      "la": 2.5,
+      "lh": 3.64,
+      "la": 2.51,
       "n_anchors": 13
     },
     {
@@ -153,35 +160,28 @@
       "tag": "nhl",
       "lh": 2.45,
       "la": 3.72,
-      "n_anchors": 12
-    },
-    {
-      "event": "Edmonton Oilers vs. Washington Capitals",
-      "tag": "nhl",
-      "lh": 3.37,
-      "la": 2.8,
-      "n_anchors": 12
+      "n_anchors": 11
     },
     {
       "event": "Nashville Predators vs. Florida Panthers",
       "tag": "nhl",
-      "lh": 3.49,
-      "la": 2.74,
-      "n_anchors": 12
+      "lh": 3.48,
+      "la": 2.75,
+      "n_anchors": 13
     },
     {
       "event": "San Jose Sharks vs. Winnipeg Jets",
       "tag": "nhl",
-      "lh": 3.43,
-      "la": 2.98,
-      "n_anchors": 11
+      "lh": 3.4,
+      "la": 2.99,
+      "n_anchors": 10
     },
     {
       "event": "Detroit Red Wings vs. Buffalo Sabres",
       "tag": "nhl",
       "lh": 3.32,
       "la": 2.93,
-      "n_anchors": 11
+      "n_anchors": 12
     }
   ],
   "nhl_approved_maker": [],
@@ -189,41 +189,41 @@
     {
       "event": "Warriors vs. Suns",
       "tag": "nba",
-      "mu_margin_home": 9.71,
-      "sigma_margin": 11.99,
-      "mu_total": 219.0,
-      "sigma_total": 16.84,
+      "mu_margin_home": 9.72,
+      "sigma_margin": 11.92,
+      "mu_total": 219.24,
+      "sigma_total": 16.77,
       "n_anchors": 24
     },
     {
       "event": "Cavaliers vs. Celtics",
       "tag": "nba",
-      "mu_margin_home": 10.04,
-      "sigma_margin": 12.2,
-      "mu_total": 222.56,
-      "sigma_total": 16.97,
-      "n_anchors": 23
+      "mu_margin_home": 10.06,
+      "sigma_margin": 12.15,
+      "mu_total": 222.57,
+      "sigma_total": 16.8,
+      "n_anchors": 24
     },
     {
       "event": "Timberwolves vs. Nuggets",
       "tag": "nba",
-      "mu_margin_home": 5.15,
-      "sigma_margin": 12.1,
-      "mu_total": 229.86,
-      "sigma_total": 17.38,
+      "mu_margin_home": 5.23,
+      "sigma_margin": 12.27,
+      "mu_total": 229.83,
+      "sigma_total": 17.32,
       "n_anchors": 23
     },
     {
       "event": "Pelicans vs. Raptors",
       "tag": "nba",
-      "mu_margin_home": 4.47,
-      "sigma_margin": 12.35,
-      "mu_total": 223.37,
-      "sigma_total": 16.65,
+      "mu_margin_home": 4.44,
+      "sigma_margin": 12.25,
+      "mu_total": 223.23,
+      "sigma_total": 16.66,
       "n_anchors": 24
     }
   ],
-  "nba_shadow_count": 7,
+  "nba_shadow_count": 6,
   "flagged_news": [],
   "nba_betbr_watchlist": [
     {
