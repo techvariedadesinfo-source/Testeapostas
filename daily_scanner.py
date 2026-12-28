@@ -576,7 +576,7 @@ def scan_football_polymarket(state, clv_mids=None):
         "premier-league", "la-liga", "serie-a", "bundesliga",
         "ligue-1", "champions-league", "europa-league", "primeira-liga",
         "efl-championship", "scottish-premiership", "mls", "copa-del-rey",
-        "fa-cup", "brazil-serie-a",
+        "fa-cup", "brazil-serie-a", "lib", "sud",
     ]
     raw_matches = {}
     for tag in tags:
@@ -1657,7 +1657,7 @@ def main():
     # 1. Global Football Dixon-Coles Inversion on Polymarket
     modeled, approved, flagged, shadow_candidates = scan_football_polymarket(st, clv_mids=clv_mids)
     sh_added = append_shadow_candidates(shadow_candidates)
-    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 14 ligas principais, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
+    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 16 ligas/copas principais, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
     print(f"    Jogos qualificados analisados: {len(modeled)}")
     print(f"    Shadow Log (EV>0% sem afetar banca): +{sh_added} novos | {sh_open + sh_added} abertos | {sh_settled_total} liquidados")
     for m in modeled:
