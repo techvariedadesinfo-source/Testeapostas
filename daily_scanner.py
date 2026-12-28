@@ -99,6 +99,7 @@ SHADOW_COLS = [
     "exec_price", "fair_p_pct", "adj_p_pct", "ev_adj_pct", "blocked_by",
     "depth_2c_usd", "spread", "market_id", "token_id",
     "status", "outcome_win", "pnl_per_usd",
+    "closing_price", "clv_pp",
 ]
 
 
@@ -112,6 +113,17 @@ def ensure_shadow_log():
     if not SHADOW_PATH.exists():
         with open(SHADOW_PATH, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(SHADOW_COLS)
+        return
+    try:
+        df = pd.read_csv(SHADOW_PATH)
+        missing = [c for c in SHADOW_COLS if c not in df.columns]
+        if missing:
+            for c in missing:
+                df[c] = ""
+            df = df[SHADOW_COLS]
+            df.to_csv(SHADOW_PATH, index=False)
+    except Exception:
+        pass
 
 
 def send_telegram(msg: str):
@@ -307,8 +319,38 @@ def append_shadow_candidates(candidates: list[dict]) -> int:
     return added
 
 
+def update_shadow_clv(live_mids: dict[str, float]) -> int:
+    """Update closing_price and clv_pp for SHADOW_OPEN rows using pre-kickoff CLOB mid prices.
+    Once a match kicks off, _is_future_game() excludes it from live_mids, naturally freezing CLV at kickoff."""
+    if not live_mids:
+        return 0
+    ensure_shadow_log()
+    df = pd.read_csv(SHADOW_PATH)
+    if df.empty or "token_id" not in df.columns:
+        return 0
+    updated = 0
+    for idx, row in df.iterrows():
+        if str(row.get("status", "")) != "SHADOW_OPEN":
+            continue
+        tid = str(row.get("token_id", "")).strip()
+        if tid not in live_mids:
+            continue
+        try:
+            exec_px = float(row["exec_price"])
+            mid = float(live_mids[tid])
+            if exec_px > 0 and 0.0 < mid < 1.0:
+                df.at[idx, "closing_price"] = round(mid, 4)
+                df.at[idx, "clv_pp"] = round((mid - exec_px) * 100.0, 2)
+                updated += 1
+        except Exception:
+            continue
+    if updated > 0:
+        df.to_csv(SHADOW_PATH, index=False)
+    return updated
+
+
 def print_shadow_summary():
-    """Print calibration breakdown of shadow_log.csv by filter bucket."""
+    """Print calibration breakdown of shadow_log.csv by filter bucket (with unique games & CLV)."""
     ensure_shadow_log()
     df = pd.read_csv(SHADOW_PATH)
     print(f"\n=== Shadow Calibration Log ({SHADOW_PATH.name}) ===")
@@ -316,8 +358,10 @@ def print_shadow_summary():
         print("Nenhum sinal shadow registrado ainda.")
         return
     n_open = int((df["status"] == "SHADOW_OPEN").sum())
+    n_games_all = int(df["event"].nunique()) if "event" in df.columns else 0
     setl = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])].copy()
-    print(f"Total: {len(df)} registrados | {n_open} aguardando resultado | {len(setl)} liquidados")
+    n_games_setl = int(setl["event"].nunique()) if not setl.empty and "event" in setl.columns else 0
+    print(f"Total: {len(df)} linhas ({n_games_all} jogos únicos) | {n_open} abertos | {len(setl)} liquidados ({n_games_setl} jogos únicos)")
     if setl.empty:
         buckets = df["blocked_by"].fillna("PASS").value_counts().head(8)
         print("Por filtro (aguardando liquidação):")
@@ -328,14 +372,18 @@ def print_shadow_summary():
     setl["exec_price"] = pd.to_numeric(setl["exec_price"], errors="coerce").fillna(0.0)
     setl["fair_p"] = pd.to_numeric(setl["fair_p_pct"], errors="coerce").fillna(0.0) / 100.0
     setl["pnl_per_usd"] = pd.to_numeric(setl["pnl_per_usd"], errors="coerce").fillna(0.0)
-    print(f"  {'Filtro':<22} {'N':>4} {'Win%':>7} {'Mkt%':>7} {'ROI/$1':>8} {'BrierMod':>9} {'BrierMkt':>9}")
+    setl["clv_num"] = pd.to_numeric(setl.get("clv_pp"), errors="coerce") if "clv_pp" in setl.columns else float("nan")
+    print(f"  {'Filtro':<22} {'N':>4} {'G':>3} {'Win%':>6} {'Mkt%':>6} {'CLVpp':>7} {'ROI/$1':>8} {'BrierM':>7} {'BrierK':>7}")
     for b, g in setl.groupby(setl["blocked_by"].fillna("PASS")):
         wr = g["outcome_win"].mean() * 100.0
         mp = g["exec_price"].mean() * 100.0
         roi = g["pnl_per_usd"].mean() * 100.0
         bm = ((g["fair_p"] - g["outcome_win"]) ** 2).mean()
         bk = ((g["exec_price"] - g["outcome_win"]) ** 2).mean()
-        print(f"  {str(b)[:22]:<22} {len(g):>4} {wr:>6.1f}% {mp:>6.1f}% {roi:>+7.1f}% {bm:>9.4f} {bk:>9.4f}")
+        ng = int(g["event"].nunique()) if "event" in g.columns else 0
+        clv_valid = g["clv_num"].dropna()
+        clv_str = f"{clv_valid.mean():>+6.2f}" if not clv_valid.empty else f"{'--':>6}"
+        print(f"  {str(b)[:22]:<22} {len(g):>4} {ng:>3} {wr:>5.1f}% {mp:>5.1f}% {clv_str:>7} {roi:>+7.1f}% {bm:>7.4f} {bk:>7.4f}")
 
 
 def read_bankroll_state():
@@ -523,7 +571,7 @@ def _is_future_game(m: dict, min_minutes_before: int = 10) -> bool:
         return True
 
 
-def scan_football_polymarket(state):
+def scan_football_polymarket(state, clv_mids=None):
     tags = [
         "premier-league", "la-liga", "serie-a", "bundesliga",
         "ligue-1", "champions-league", "europa-league", "primeira-liga",
@@ -575,6 +623,8 @@ def scan_football_polymarket(state):
             v = fut.result()
             if v:
                 books[futs[fut]] = v
+                if clv_mids is not None:
+                    clv_mids[futs[fut]] = v["mid"]
 
     approved = []
     flagged = []
@@ -870,7 +920,7 @@ def _parse_nba_market(question: str, team0: str, team1: str):
     return None
 
 
-def scan_nba_polymarket_shadow(state):
+def scan_nba_polymarket_shadow(state, clv_mids=None):
     """Scan liquid NBA main lines (Moneyline, Spreads, Totals) via Student-t inversion in SHADOW MODE.
     Logs EV>0% candidates to data/shadow_log.csv only (never touches paper_trades_v3.csv)."""
     try:
@@ -927,6 +977,8 @@ def scan_nba_polymarket_shadow(state):
             v = fut.result()
             if v:
                 books[futs[fut]] = v
+                if clv_mids is not None:
+                    clv_mids[futs[fut]] = v["mid"]
 
     modeled = []
     shadow_candidates = []
@@ -1179,8 +1231,11 @@ def main():
         print("STOP-DRAWDOWN TRIGGERED — No new entries allowed until manual model review.")
         return
 
+    # Collect live pre-kickoff mid prices (zero extra API calls) to track CLV in shadow_log.csv
+    clv_mids = {}
+
     # 1. Global Football Dixon-Coles Inversion on Polymarket
-    modeled, approved, flagged, shadow_candidates = scan_football_polymarket(st)
+    modeled, approved, flagged, shadow_candidates = scan_football_polymarket(st, clv_mids=clv_mids)
     sh_added = append_shadow_candidates(shadow_candidates)
     print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 14 ligas principais, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
     print(f"    Jogos qualificados analisados: {len(modeled)}")
@@ -1196,10 +1251,11 @@ def main():
         print(f"      - {m['event']} [nhl] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
 
     # 2b. NBA Main Lines Student-t Inversion on Polymarket (SHADOW MODE -> shadow_log.csv only)
-    nba_modeled, nba_shadow_cands = scan_nba_polymarket_shadow(st)
+    nba_modeled, nba_shadow_cands = scan_nba_polymarket_shadow(st, clv_mids=clv_mids)
     nba_sh_added = append_shadow_candidates(nba_shadow_cands)
+    clv_updated = update_shadow_clv(clv_mids)
     print(f"\n[2b] POLYMARKET NBA (linhas principais, Student-t df={NBA_MARGIN_DF:.0f}/{NBA_TOTAL_DF:.0f}) — MODO SHADOW (shadow_log.csv):")
-    print(f"    Jogos qualificados analisados: {len(nba_modeled)} | Candidatos EV>0%: {len(nba_shadow_cands)} (+{nba_sh_added} novos no shadow)")
+    print(f"    Jogos qualificados analisados: {len(nba_modeled)} | Candidatos EV>0%: {len(nba_shadow_cands)} (+{nba_sh_added} novos | CLV atualizado em {clv_updated} linhas pré-jogo)")
     for m in nba_modeled:
         print(f"      - {m['event']} [nba] -> margin_home={m['mu_margin_home']:+.1f} (σ={m['sigma_margin']:.1f}) | total={m['mu_total']:.1f} (σ={m['sigma_total']:.1f}) ({m['n_anchors']} âncoras)")
 
