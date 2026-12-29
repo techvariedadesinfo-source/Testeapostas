@@ -35,11 +35,14 @@ import csv
 import json
 import math
 import re
+import threading
+import time
 import warnings
 
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
 from scipy.optimize import minimize
 from scipy.stats import nbinom, norm, poisson, t as student_t
 from sklearn.linear_model import PoissonRegressor, Ridge
@@ -57,6 +60,21 @@ LEDGER_PATH = DATA_DIR / "paper_trades_v3.csv"
 SHADOW_PATH = DATA_DIR / "shadow_log.csv"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SportsEVLab/3.5)"}
+
+_THREAD_LOCAL = threading.local()
+
+
+def _http_session() -> requests.Session:
+    """Thread-local keep-alive Session so TLS connections are reused across calls (no quality loss)."""
+    sess = getattr(_THREAD_LOCAL, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.headers.update(HEADERS)
+        adapter = HTTPAdapter(pool_connections=32, pool_maxsize=32)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+        _THREAD_LOCAL.session = sess
+    return sess
 
 # === REAL-WORLD RISK PARAMETERS ===
 GROSS_DEPOSIT_USD = 100.0
@@ -270,7 +288,7 @@ def auto_settle_shadow() -> tuple[int, int, int]:
 
     def _fetch_market_resolution(mid: str):
         try:
-            r = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
+            r = _http_session().get(f"https://gamma-api.polymarket.com/markets/{mid}", timeout=8)
             if r.status_code != 200:
                 return mid, None
             m = r.json()
@@ -285,7 +303,7 @@ def auto_settle_shadow() -> tuple[int, int, int]:
             return mid, None
 
     resolutions = {}
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=20) as ex:
         for mid, res in ex.map(_fetch_market_resolution, unique_mids):
             if res is not None:
                 resolutions[mid] = res
@@ -566,7 +584,7 @@ def parse_football_market(question: str, home_hint: str, away_hint: str):
 
 def fetch_book(token_id: str):
     try:
-        r = requests.get("https://clob.polymarket.com/book", params={"token_id": token_id}, headers=HEADERS, timeout=7)
+        r = _http_session().get("https://clob.polymarket.com/book", params={"token_id": token_id}, timeout=7)
         if r.status_code != 200:
             return None
         b = r.json()
@@ -602,16 +620,22 @@ def scan_football_polymarket(state, clv_mids=None):
         "fa-cup", "brazil-serie-a", "brazil-serie-b", "lib", "sud",
     ]
     raw_matches = {}
-    for tag in tags:
+
+    def _fetch_tag_events(tag: str):
         try:
-            r = requests.get(
+            r = _http_session().get(
                 "https://gamma-api.polymarket.com/events",
                 params={"active": "true", "closed": "false", "tag_slug": tag, "limit": 15, "order": "volume24hr", "ascending": "false"},
-                headers=HEADERS, timeout=8,
+                timeout=8,
             )
-            evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
+            return tag, (r.json() if r.status_code == 200 and isinstance(r.json(), list) else [])
         except Exception:
-            evs = []
+            return tag, []
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        tag_results = list(ex.map(_fetch_tag_events, tags))
+
+    for tag, evs in tag_results:
         for e in evs:
             title = e.get("title", "")
             tl = title.lower()
@@ -640,7 +664,7 @@ def scan_football_polymarket(state, clv_mids=None):
     matches = sorted(raw_matches.values(), key=lambda x: len(x["markets"]), reverse=True)[:20]
     all_toks = list({m["token"] for mt in matches for m in mt["markets"]})
     books = {}
-    with ThreadPoolExecutor(max_workers=14) as ex:
+    with ThreadPoolExecutor(max_workers=24) as ex:
         futs = {ex.submit(fetch_book, t): t for t in all_toks}
         for fut in as_completed(futs):
             v = fut.result()
@@ -851,7 +875,7 @@ def scan_nhl_polymarket(state, clv_mids=None):
 
     all_toks = list({m["token"] for g in games for m in g["mkts"]})
     books = {}
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=18) as ex:
         futs = {ex.submit(fetch_book, t): t for t in all_toks}
         for fut in as_completed(futs):
             v = fut.result()
@@ -1027,7 +1051,7 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
 
     all_toks = list({m["token"] for g in games for m in g["mkts"]})
     books = {}
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=18) as ex:
         futs = {ex.submit(fetch_book, t): t for t in all_toks}
         for fut in as_completed(futs):
             v = fut.result()
@@ -1223,7 +1247,7 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
 
     all_toks = list({m["token"] for g in games for m in g["mkts"]})
     books = {}
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=18) as ex:
         futs = {ex.submit(fetch_book, t): t for t in all_toks}
         for fut in as_completed(futs):
             v = fut.result()
@@ -1437,7 +1461,7 @@ def scan_mlb_shadow(state, clv_mids=None):
 
     all_toks = list({m["token"] for g in games for m in g["mkts"]})
     books = {}
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=18) as ex:
         futs = {ex.submit(fetch_book, t): t for t in all_toks}
         for fut in as_completed(futs):
             v = fut.result()
@@ -1661,6 +1685,7 @@ def main():
         print_status()
         return
 
+    t_start = time.time()
     n_filled, n_expired, n_adverse = check_open_maker_orders()
     n_settled_now = auto_settle_pending()
     sh_settled_now, sh_open, sh_settled_total = auto_settle_shadow()
@@ -1801,7 +1826,7 @@ def main():
             "flagged_news": all_flagged,
             "nba_betbr_watchlist": nba_watch,
         }, f, indent=2, ensure_ascii=False)
-    print(f"\nSaved: {out_path}\nLedger: {LEDGER_PATH}")
+    print(f"\nSaved: {out_path}\nLedger: {LEDGER_PATH}\nTempo total da rodada: {time.time() - t_start:.1f}s")
 
 
 if __name__ == "__main__":
