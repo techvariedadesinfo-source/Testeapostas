@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29 11:18 UTC",
+  "generated_at_utc": "2026-12-29 11:40 UTC",
   "bankroll_state": {
     "bankroll": 90.4,
     "peak": 96.0,
@@ -32,66 +32,5 @@
   "mlb_modeled": [],
   "mlb_shadow_count": 0,
   "flagged_news": [],
-  "nba_betbr_watchlist": [
-    {
-      "player": "Walker Kessler",
-      "match": "HOU @ LAL",
-      "lean": "Under 11.5",
-      "avg_l10": 11.7,
-      "proj_v2": 9.4,
-      "adj_p_pct": 69.0,
-      "min_odd_ev4": 1.51,
-      "stake_usd": 1.81
-    },
-    {
-      "player": "Aday Mara",
-      "match": "MIL @ OKC",
-      "lean": "Under 9.5",
-      "avg_l10": 9.6,
-      "proj_v2": 7.4,
-      "adj_p_pct": 71.3,
-      "min_odd_ev4": 1.46,
-      "stake_usd": 1.81
-    },
-    {
-      "player": "Naz Reid",
-      "match": "ORL @ CHA",
-      "lean": "Under 8.5",
-      "avg_l10": 8.4,
-      "proj_v2": 6.5,
-      "adj_p_pct": 71.9,
-      "min_odd_ev4": 1.45,
-      "stake_usd": 1.81
-    },
-    {
-      "player": "Deni Avdija",
-      "match": "BKN @ POR",
-      "lean": "Under 8.5",
-      "avg_l10": 8.8,
-      "proj_v2": 6.9,
-      "adj_p_pct": 68.7,
-      "min_odd_ev4": 1.51,
-      "stake_usd": 1.81
-    },
-    {
-      "player": "Paolo Banchero",
-      "match": "ORL @ CHA",
-      "lean": "Under 8.5",
-      "avg_l10": 8.7,
-      "proj_v2": 6.8,
-      "adj_p_pct": 69.2,
-      "min_odd_ev4": 1.5,
-      "stake_usd": 1.81
-    },
-    {
-      "player": "Cooper Flagg",
-      "match": "MIA @ DAL",
-      "lean": "Under 7.5",
-      "avg_l10": 7.7,
-      "proj_v2": 6.0,
-      "adj_p_pct": 69.3,
-      "min_odd_ev4": 1.5,
-      "stake_usd": 1.81
-    }
-  ]
+  "nba_betbr_watchlist": []
 }
