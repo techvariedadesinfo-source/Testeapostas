@@ -118,6 +118,8 @@ SHADOW_COLS = [
     "depth_2c_usd", "spread", "market_id", "token_id",
     "status", "outcome_win", "pnl_per_usd",
     "closing_price", "clv_pp",
+    "p_model_b_pct", "p_model_c_pct", "p_model_d_pct",
+    "model_b_name", "model_c_name", "model_d_name",
 ]
 
 
@@ -427,6 +429,60 @@ def print_shadow_summary():
         print(f"  {str(b)[:22]:<22} {len(g):>4} {ng:>3} {wr:>5.1f}% {mp:>5.1f}% {clv_str:>7} {roi:>+7.1f}% {bm:>7.4f} {bk:>7.4f}")
 
 
+def print_ab_scoreboard():
+    """Paired A/B/C/D challenger model scoreboard per sport (exact same settled games)."""
+    ensure_shadow_log()
+    df = pd.read_csv(SHADOW_PATH)
+    print(f"\n=== Torneio A/B/C/D de Modelos ({SHADOW_PATH.name}) ===")
+    if df.empty or "p_model_b_pct" not in df.columns:
+        print("Aguardando dados A/B/C/D serem coletados.")
+        return
+
+    def _grp(s: str) -> str:
+        s = str(s)
+        if s.startswith("Football"):
+            return "Futebol"
+        for k in ("NBA", "NHL", "NFL", "CFB", "MLB"):
+            if s.startswith(k):
+                return k
+        return s
+
+    setl = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])].copy()
+    if setl.empty:
+        print("Nenhum jogo liquidado ainda com probabilidades A/B/C/D.")
+        return
+    setl["p_b"] = pd.to_numeric(setl["p_model_b_pct"], errors="coerce") / 100.0
+    setl["p_c"] = pd.to_numeric(setl["p_model_c_pct"], errors="coerce") / 100.0
+    setl["p_d"] = pd.to_numeric(setl["p_model_d_pct"], errors="coerce") / 100.0
+    setl = setl.dropna(subset=["p_b", "p_c", "p_d"])
+    if setl.empty:
+        n_open_ab = int(pd.to_numeric(df.loc[df["status"] == "SHADOW_OPEN", "p_model_b_pct"], errors="coerce").notna().sum())
+        print(f"Aguardando liquidação ({n_open_ab} linhas abertas já possuem previsões A/B/C/D).")
+        return
+
+    setl["y"] = pd.to_numeric(setl["outcome_win"], errors="coerce").fillna(0.0)
+    setl["p_mkt"] = pd.to_numeric(setl["exec_price"], errors="coerce").fillna(0.0)
+    setl["p_a"] = pd.to_numeric(setl["fair_p_pct"], errors="coerce").fillna(0.0) / 100.0
+    setl["sp"] = setl["sport"].apply(_grp)
+
+    print(f"  {'Esporte':<9} {'N':>4} {'G':>3} {'Mkt':>7} {'A(atual)':>9} {'B':>8} {'C':>8} {'D':>8}  Melhor")
+    for sp, g in setl.groupby("sp"):
+        b_mkt = float(((g["p_mkt"] - g["y"]) ** 2).mean())
+        b_a = float(((g["p_a"] - g["y"]) ** 2).mean())
+        b_b = float(((g["p_b"] - g["y"]) ** 2).mean())
+        b_c = float(((g["p_c"] - g["y"]) ** 2).mean())
+        b_d = float(((g["p_d"] - g["y"]) ** 2).mean())
+        nb = str(g["model_b_name"].dropna().iloc[0]) if g["model_b_name"].dropna().any() else "B"
+        nc = str(g["model_c_name"].dropna().iloc[0]) if g["model_c_name"].dropna().any() else "C"
+        nd = str(g["model_d_name"].dropna().iloc[0]) if g["model_d_name"].dropna().any() else "D"
+        scores = [("A(atual)", b_a), (f"B:{nb}", b_b), (f"C:{nc}", b_c), (f"D:{nd}", b_d)]
+        best_lbl, best_val = min(scores, key=lambda kv: kv[1])
+        beat = "*" if best_val < b_mkt else ""
+        ng = int(g["event"].nunique())
+        print(f"  {sp:<9} {len(g):>4} {ng:>3} {b_mkt:>7.4f} {b_a:>9.4f} {b_b:>8.4f} {b_c:>8.4f} {b_d:>8.4f}  {best_lbl}{beat}")
+    print("  (* = menor Brier Score que o próprio mercado nos mesmos jogos)")
+
+
 def read_bankroll_state():
     ensure_ledger()
     df = pd.read_csv(LEDGER_PATH)
@@ -721,6 +777,14 @@ def scan_football_polymarket(state, clv_mids=None):
                 blocked.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
 
             if 0.05 <= maker_px <= 0.95 and 0.0 < ev_m <= MAX_SANITY_EV:
+                _rho_lg_map = {
+                    "serie-a": -0.11, "la-liga": -0.11, "primeira-liga": -0.11,
+                    "brazil-serie-a": -0.11, "brazil-serie-b": -0.11, "lib": -0.11, "sud": -0.11,
+                    "premier-league": -0.05, "bundesliga": -0.05, "mls": -0.05, "efl-championship": -0.05,
+                }
+                p_b = grid_prob(dixon_coles_grid(lh, la, rho=0.0), x["kind"], x["param"])
+                p_c = grid_prob(dixon_coles_grid(lh, la, rho=_rho_lg_map.get(match["tag"], DIXON_COLES_RHO)), x["kind"], x["param"])
+                p_d = grid_prob(dixon_coles_grid(lh, la, rho=-0.14), x["kind"], x["param"])
                 shadow_candidates.append({
                     "date_utc": today_str,
                     "sport": f"Football ({match['tag']})",
@@ -740,6 +804,12 @@ def scan_football_polymarket(state, clv_mids=None):
                     "status": "SHADOW_OPEN",
                     "outcome_win": "",
                     "pnl_per_usd": "",
+                    "p_model_b_pct": round(p_b * 100.0, 1),
+                    "p_model_c_pct": round(p_c * 100.0, 1),
+                    "p_model_d_pct": round(p_d * 100.0, 1),
+                    "model_b_name": "Pois0",
+                    "model_c_name": "DC_lg",
+                    "model_d_name": "DC_14",
                 })
 
             if not blocked:
@@ -913,6 +983,51 @@ def scan_nhl_polymarket(state, clv_mids=None):
             ev_m = adj_p * eff_odd - 1.0
 
             if 0.10 <= maker_px <= 0.90 and 0.0 < ev_m <= MAX_SANITY_EV:
+                def _nhl_alt(mode: str) -> float:
+                    ph = np.array([poisson.pmf(i, lh) for i in range(13)])
+                    pa = np.array([poisson.pmf(j, la) for j in range(13)])
+                    gg = np.outer(ph, pa)
+                    en = 0.08 if mode == "en8" else (0.16 if mode == "en16" else 0.0)
+                    use_ot = mode != "pois"
+                    tot = 0.0
+                    for ii in range(13):
+                        for jj in range(13):
+                            w = gg[ii, jj]
+                            if not use_ot:
+                                if x["kind"] == "team0_ml":
+                                    tot += w if jj > ii else (0.5 * w if ii == jj else 0.0)
+                                elif x["kind"] == "over":
+                                    tot += w if (ii + jj) > x["param"] else 0.0
+                                elif x["kind"] == "away_spread":
+                                    tot += w if (jj + x["param"]) > ii else 0.0
+                                elif x["kind"] == "home_spread":
+                                    tot += w if (ii + x["param"]) > jj else 0.0
+                            else:
+                                # Apply OT (+1 goal on ties) and optional empty-net (1-goal margin -> 2-goal margin)
+                                outcomes = []
+                                if ii == jj:
+                                    outcomes = [(ii + 1, jj, 0.5 * w), (ii, jj + 1, 0.5 * w)]
+                                elif abs(ii - jj) == 1 and en > 0:
+                                    if ii > jj:
+                                        outcomes = [(ii, jj, (1.0 - en) * w), (ii + 1, jj, en * w)]
+                                    else:
+                                        outcomes = [(ii, jj, (1.0 - en) * w), (ii, jj + 1, en * w)]
+                                else:
+                                    outcomes = [(ii, jj, w)]
+                                for hi, aj, pw in outcomes:
+                                    if x["kind"] == "team0_ml":
+                                        tot += pw if aj > hi else 0.0
+                                    elif x["kind"] == "over":
+                                        tot += pw if (hi + aj) > x["param"] else 0.0
+                                    elif x["kind"] == "away_spread":
+                                        tot += pw if (aj + x["param"]) > hi else 0.0
+                                    elif x["kind"] == "home_spread":
+                                        tot += pw if (hi + x["param"]) > aj else 0.0
+                    return float(tot)
+
+                p_b = _nhl_alt("pois")
+                p_c = _nhl_alt("en8")
+                p_d = _nhl_alt("en16")
                 tags = ["SHADOW_NHL"]
                 if maker_px < MIN_PRICE:
                     tags.append(f"px<{MIN_PRICE}")
@@ -939,6 +1054,12 @@ def scan_nhl_polymarket(state, clv_mids=None):
                     "status": "SHADOW_OPEN",
                     "outcome_win": "",
                     "pnl_per_usd": "",
+                    "p_model_b_pct": round(p_b * 100.0, 1),
+                    "p_model_c_pct": round(p_c * 100.0, 1),
+                    "p_model_d_pct": round(p_d * 100.0, 1),
+                    "model_b_name": "PoisP",
+                    "model_c_name": "EN8",
+                    "model_d_name": "EN16",
                 })
 
             if MIN_PRICE <= maker_px <= MAX_PRICE and ev_m >= MIN_EV_MAKER_ADJ:
@@ -1121,6 +1242,30 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+                def _nba_alt(use_norm: bool, df_m: float, df_t: float) -> float:
+                    if use_norm:
+                        if x["kind"] == "team0_ml":
+                            return float(norm.cdf(0.0, loc=mu_margin, scale=sigma_margin))
+                        if x["kind"] == "home_spread":
+                            return float(1.0 - norm.cdf(-x["param"], loc=mu_margin, scale=sigma_margin))
+                        if x["kind"] == "away_spread":
+                            return float(norm.cdf(x["param"], loc=mu_margin, scale=sigma_margin))
+                        if x["kind"] == "over":
+                            return float(1.0 - norm.cdf(x["param"], loc=mu_total, scale=sigma_total))
+                        return 0.5
+                    if x["kind"] == "team0_ml":
+                        return float(student_t.cdf(0.0, df=df_m, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "home_spread":
+                        return float(1.0 - student_t.cdf(-x["param"], df=df_m, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "away_spread":
+                        return float(student_t.cdf(x["param"], df=df_m, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "over":
+                        return float(1.0 - student_t.cdf(x["param"], df=df_t, loc=mu_total, scale=sigma_total))
+                    return 0.5
+
+                p_b = _nba_alt(True, 0.0, 0.0)
+                p_c = _nba_alt(False, 5.0, 8.0)
+                p_d = _nba_alt(False, 15.0, 20.0)
                 shadow_candidates.append({
                     "date_utc": today_str,
                     "sport": "NBA (shadow)",
@@ -1140,6 +1285,12 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
                     "status": "SHADOW_OPEN",
                     "outcome_win": "",
                     "pnl_per_usd": "",
+                    "p_model_b_pct": round(p_b * 100.0, 1),
+                    "p_model_c_pct": round(p_c * 100.0, 1),
+                    "p_model_d_pct": round(p_d * 100.0, 1),
+                    "model_b_name": "Norm",
+                    "model_c_name": "T5_8",
+                    "model_d_name": "T15",
                 })
 
     return modeled, shadow_candidates
@@ -1322,6 +1473,41 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+                def _fbus_norm() -> float:
+                    if x["kind"] == "team0_ml":
+                        return float(norm.cdf(0.0, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "home_spread":
+                        return float(1.0 - norm.cdf(-x["param"], loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "away_spread":
+                        return float(norm.cdf(x["param"], loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "over":
+                        return float(1.0 - norm.cdf(x["param"], loc=mu_total, scale=sigma_total))
+                    return 0.5
+
+                def _fbus_t8() -> float:
+                    if x["kind"] == "team0_ml":
+                        return float(student_t.cdf(0.0, df=8.0, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "home_spread":
+                        return float(1.0 - student_t.cdf(-x["param"], df=8.0, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "away_spread":
+                        return float(student_t.cdf(x["param"], df=8.0, loc=mu_margin, scale=sigma_margin))
+                    if x["kind"] == "over":
+                        return float(1.0 - student_t.cdf(x["param"], df=8.0, loc=mu_total, scale=sigma_total))
+                    return 0.5
+
+                w_hi = norm.pdf(_FB_US_GRID, loc=mu_margin, scale=max(sigma_margin, 6.0))
+                hi_mult = {3: 3.2, 7: 2.4, 10: 1.6, 14: 1.4} if tag == "nfl" else {3: 2.1, 7: 1.8, 10: 1.4, 14: 1.3}
+                for _i, _v in enumerate(_FB_US_GRID):
+                    _av = int(abs(_v))
+                    if _av == 0:
+                        w_hi[_i] = 0.0
+                    elif _av in hi_mult:
+                        w_hi[_i] *= hi_mult[_av]
+                pmf_hi = (w_hi / w_hi.sum()) if w_hi.sum() > 0 else pmf
+
+                p_b = _fbus_norm()
+                p_c = _fb_us_prob(x["kind"], x["param"], pmf_hi, mu_total, sigma_total)
+                p_d = _fbus_t8()
                 shadow_cands.append({
                     "date_utc": today_str,
                     "sport": sport_name,
@@ -1341,6 +1527,12 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
                     "status": "SHADOW_OPEN",
                     "outcome_win": "",
                     "pnl_per_usd": "",
+                    "p_model_b_pct": round(p_b * 100.0, 1),
+                    "p_model_c_pct": round(p_c * 100.0, 1),
+                    "p_model_d_pct": round(p_d * 100.0, 1),
+                    "model_b_name": "Norm",
+                    "model_c_name": "KeyHi",
+                    "model_d_name": "T8",
                 })
 
     return modeled, shadow_cands
@@ -1508,6 +1700,32 @@ def scan_mlb_shadow(state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+                def _mlb_alt(mode: str) -> float:
+                    ks = np.arange(0, 19)
+                    if mode == "nb28":
+                        r_nb = 2.8
+                        ph = nbinom.pmf(ks, r_nb, r_nb / (r_nb + max(lh, 0.5)))
+                        pa = nbinom.pmf(ks, r_nb, r_nb / (r_nb + max(la, 0.5)))
+                    else:
+                        ph = poisson.pmf(ks, max(lh, 0.5))
+                        pa = poisson.pmf(ks, max(la, 0.5))
+                    ph /= ph.sum()
+                    pa /= pa.sum()
+                    gg = np.outer(ph, pa)
+                    use_ei = mode != "pois"
+                    if x["kind"] == "team0_ml":
+                        return float(np.triu(gg, 1).sum() + 0.5 * np.trace(gg))
+                    if x["kind"] == "over":
+                        return float(sum(gg[i, j] for i in range(19) for j in range(19) if (i + j + (1 if (use_ei and i == j) else 0)) > x["param"]))
+                    if x["kind"] == "away_spread":
+                        return float(sum((0.5 * (1.0 if (j + 1 + x["param"] > i) else 0.0) + 0.5 * (1.0 if (j + x["param"] > i + 1) else 0.0)) * gg[i, j] if (use_ei and i == j) else (gg[i, j] if j + x["param"] > i else 0.0) for i in range(19) for j in range(19)))
+                    if x["kind"] == "home_spread":
+                        return float(sum((0.5 * (1.0 if (i + 1 + x["param"] > j) else 0.0) + 0.5 * (1.0 if (i + x["param"] > j + 1) else 0.0)) * gg[i, j] if (use_ei and i == j) else (gg[i, j] if i + x["param"] > j else 0.0) for i in range(19) for j in range(19)))
+                    return 0.5
+
+                p_b = _mlb_alt("pois_ei")
+                p_c = _mlb_alt("nb28")
+                p_d = _mlb_alt("pois")
                 shadow_cands.append({
                     "date_utc": today_str,
                     "sport": "MLB (shadow)",
@@ -1527,6 +1745,12 @@ def scan_mlb_shadow(state, clv_mids=None):
                     "status": "SHADOW_OPEN",
                     "outcome_win": "",
                     "pnl_per_usd": "",
+                    "p_model_b_pct": round(p_b * 100.0, 1),
+                    "p_model_c_pct": round(p_c * 100.0, 1),
+                    "p_model_d_pct": round(p_d * 100.0, 1),
+                    "model_b_name": "PoisEI",
+                    "model_c_name": "NB28",
+                    "model_d_name": "PoisP",
                 })
 
     return modeled, shadow_cands
@@ -1675,14 +1899,19 @@ def print_status():
                 f"@ {float(r['exec_price']):.2f} | EV {ev:+.1f}% | Stake ${float(r['stake_usd']):.2f} | PnL ${pnl:+.2f}"
             )
     print_shadow_summary()
+    print_ab_scoreboard()
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--status", action="store_true", help="Show paper-trade ledger & drawdown status")
+    parser.add_argument("--ab", action="store_true", help="Show paired A/B/C/D model tournament scoreboard")
     args = parser.parse_args()
     if args.status:
         print_status()
+        return
+    if args.ab:
+        print_ab_scoreboard()
         return
 
     t_start = time.time()
