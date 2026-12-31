@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31 22:27 UTC",
+  "generated_at_utc": "2026-12-31 22:46 UTC",
   "schema_version": "v2_realistic_gtd",
   "bankroll_state": {
     "bankroll": 96.0,
@@ -193,9 +193,9 @@
     {
       "event": "Vitória SC vs. Rio Ave FC",
       "tag": "primeira-liga",
-      "lh": 1.98,
+      "lh": 1.99,
       "la": 0.92,
-      "n_anchors": 10
+      "n_anchors": 9
     },
     {
       "event": "Middlesbrough FC vs. Preston North End FC",
@@ -207,8 +207,8 @@
     {
       "event": "Millwall FC vs. Wolverhampton Wanderers FC",
       "tag": "efl-championship",
-      "lh": 1.16,
-      "la": 1.55,
+      "lh": 1.17,
+      "la": 1.56,
       "n_anchors": 11
     },
     {
@@ -221,9 +221,9 @@
     {
       "event": "Rangers FC vs. Celtic FC",
       "tag": "scottish-premiership",
-      "lh": 1.97,
+      "lh": 1.98,
       "la": 1.22,
-      "n_anchors": 12
+      "n_anchors": 10
     },
     {
       "event": "Dundee FC vs. Dundee United FC",
@@ -267,28 +267,28 @@
       "event": "Colorado Avalanche vs. Utah",
       "tag": "nhl",
       "lh": 3.07,
-      "la": 3.38,
-      "n_anchors": 11
+      "la": 3.39,
+      "n_anchors": 12
     },
     {
       "event": "New York Rangers vs. Dallas Stars",
       "tag": "nhl",
-      "lh": 3.21,
-      "la": 2.8,
+      "lh": 3.23,
+      "la": 2.82,
       "n_anchors": 12
     },
     {
       "event": "Winnipeg Jets vs. Calgary Flames",
       "tag": "nhl",
-      "lh": 2.91,
-      "la": 3.28,
+      "lh": 2.9,
+      "la": 3.27,
       "n_anchors": 11
     },
     {
       "event": "Boston Bruins vs. Chicago Blackhawks",
       "tag": "nhl",
-      "lh": 2.81,
-      "la": 3.33,
+      "lh": 2.82,
+      "la": 3.32,
       "n_anchors": 11
     },
     {
@@ -301,9 +301,9 @@
     {
       "event": "Minnesota Wild vs. Pittsburgh Penguins",
       "tag": "nhl",
-      "lh": 2.66,
-      "la": 3.69,
-      "n_anchors": 11
+      "lh": 2.65,
+      "la": 3.7,
+      "n_anchors": 10
     },
     {
       "event": "Edmonton Oilers vs. Detroit Red Wings",
@@ -334,60 +334,60 @@
       "n_anchors": 5
     },
     {
-      "event": "Colorado Avalanche vs. Vegas Golden Knights",
+      "event": "Ottawa Senators vs. Washington Capitals",
       "tag": "nhl",
-      "lh": 3.0,
-      "la": 3.29,
+      "lh": 3.2,
+      "la": 2.85,
       "n_anchors": 4
     }
   ],
   "nhl_approved_maker": [],
-  "nhl_shadow_count": 19,
+  "nhl_shadow_count": 20,
   "nba_modeled": [
     {
       "event": "Knicks vs. Suns",
       "tag": "nba",
       "mu_margin_home": 1.67,
       "sigma_margin": 14.11,
-      "mu_total": 212.04,
-      "sigma_total": 16.01,
+      "mu_total": 212.02,
+      "sigma_total": 16.2,
       "n_anchors": 24
     },
     {
       "event": "Lakers vs. Pelicans",
       "tag": "nba",
-      "mu_margin_home": -11.08,
-      "sigma_margin": 11.04,
-      "mu_total": 226.07,
-      "sigma_total": 16.88,
+      "mu_margin_home": -11.12,
+      "sigma_margin": 10.98,
+      "mu_total": 226.14,
+      "sigma_total": 17.01,
       "n_anchors": 24
     },
     {
       "event": "Nets vs. Kings",
       "tag": "nba",
-      "mu_margin_home": -5.19,
-      "sigma_margin": 12.15,
-      "mu_total": 224.96,
-      "sigma_total": 16.8,
+      "mu_margin_home": -5.21,
+      "sigma_margin": 12.23,
+      "mu_total": 224.86,
+      "sigma_total": 16.38,
       "n_anchors": 24
     },
     {
       "event": "Heat vs. Thunder",
       "tag": "nba",
-      "mu_margin_home": 1.82,
-      "sigma_margin": 13.73,
-      "mu_total": 226.38,
-      "sigma_total": 17.14,
+      "mu_margin_home": 1.86,
+      "sigma_margin": 13.67,
+      "mu_total": 226.43,
+      "sigma_total": 17.17,
       "n_anchors": 24
     }
   ],
-  "nba_shadow_count": 18,
+  "nba_shadow_count": 17,
   "nfl_modeled": [
     {
       "event": "Ravens vs. Bengals",
       "tag": "nfl",
-      "mu_margin_home": 11.05,
-      "sigma_margin": 11.38,
+      "mu_margin_home": 11.59,
+      "sigma_margin": 11.89,
       "mu_total": 45.0,
       "n_anchors": 9
     },
@@ -395,15 +395,15 @@
       "event": "Lions vs. Bears",
       "tag": "nfl",
       "mu_margin_home": 5.21,
-      "sigma_margin": 10.5,
+      "sigma_margin": 10.49,
       "mu_total": 45.0,
       "n_anchors": 14
     },
     {
       "event": "Chiefs vs. Chargers",
       "tag": "nfl",
-      "mu_margin_home": -8.38,
-      "sigma_margin": 11.75,
+      "mu_margin_home": -8.35,
+      "sigma_margin": 11.72,
       "mu_total": 45.0,
       "n_anchors": 21
     },
@@ -411,58 +411,58 @@
       "event": "Commanders vs. Jaguars",
       "tag": "nfl",
       "mu_margin_home": 6.13,
-      "sigma_margin": 9.8,
+      "sigma_margin": 9.78,
       "mu_total": 45.0,
       "n_anchors": 13
     },
     {
       "event": "Colts vs. Browns",
       "tag": "nfl",
-      "mu_margin_home": 6.41,
-      "sigma_margin": 11.02,
+      "mu_margin_home": 6.58,
+      "sigma_margin": 11.23,
       "mu_total": 45.0,
       "n_anchors": 13
     },
     {
       "event": "Giants vs. Cowboys",
       "tag": "nfl",
-      "mu_margin_home": 2.16,
-      "sigma_margin": 10.4,
+      "mu_margin_home": 2.17,
+      "sigma_margin": 10.3,
       "mu_total": 45.0,
       "n_anchors": 16
     }
   ],
-  "nfl_shadow_count": 18,
+  "nfl_shadow_count": 16,
   "cfb_modeled": [
     {
       "event": "Iowa vs. Notre Dame",
       "tag": "cfb",
       "mu_margin_home": 10.94,
-      "sigma_margin": 14.53,
+      "sigma_margin": 14.54,
       "mu_total": 52.0,
-      "n_anchors": 20
+      "n_anchors": 21
     },
     {
       "event": "BYU vs. Georgia",
       "tag": "cfb",
       "mu_margin_home": 18.15,
-      "sigma_margin": 15.75,
+      "sigma_margin": 15.72,
       "mu_total": 52.0,
-      "n_anchors": 20
+      "n_anchors": 21
     },
     {
       "event": "Baylor vs. Missouri",
       "tag": "cfb",
-      "mu_margin_home": 3.5,
-      "sigma_margin": 13.14,
+      "mu_margin_home": 3.57,
+      "sigma_margin": 13.33,
       "mu_total": 52.0,
-      "n_anchors": 19
+      "n_anchors": 20
     },
     {
       "event": "Texas vs. Wake Forest",
       "tag": "cfb",
-      "mu_margin_home": -3.83,
-      "sigma_margin": 13.67,
+      "mu_margin_home": -3.82,
+      "sigma_margin": 13.68,
       "mu_total": 52.0,
       "n_anchors": 17
     },
@@ -470,20 +470,20 @@
       "event": "Memphis vs. Louisiana Tech",
       "tag": "cfb",
       "mu_margin_home": -11.83,
-      "sigma_margin": 14.21,
+      "sigma_margin": 14.29,
       "mu_total": 52.0,
-      "n_anchors": 15
+      "n_anchors": 16
     },
     {
       "event": "Oklahoma vs. Wisconsin",
       "tag": "cfb",
-      "mu_margin_home": -1.41,
-      "sigma_margin": 12.3,
+      "mu_margin_home": -1.4,
+      "sigma_margin": 12.38,
       "mu_total": 52.0,
       "n_anchors": 16
     }
   ],
-  "cfb_shadow_count": 31,
+  "cfb_shadow_count": 30,
   "mlb_modeled": [],
   "mlb_shadow_count": 0,
   "pinnacle_matched_count": 45,
