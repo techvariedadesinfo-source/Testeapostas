@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 pinnfeed_key.txt
 .env
+data/archive_v1/

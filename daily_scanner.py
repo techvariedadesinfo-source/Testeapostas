@@ -35,6 +35,7 @@ import csv
 import json
 import math
 import re
+import shutil
 import threading
 import time
 import warnings
@@ -50,6 +51,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from pinnacle_bridge import (
+    PINN_SHADOW_PATH,
+    compute_taker_eff_px,
+    ensure_pinn_shadow,
     print_pinn_summary,
     scan_pinnacle_shadow,
     update_and_settle_pinn_shadow,
@@ -59,13 +63,14 @@ warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).parent
 DATA_DIR = ROOT / "data"
+ARCHIVE_DIR = DATA_DIR / "archive_v1"
 OUT_DIR = ROOT / "results"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 LEDGER_PATH = DATA_DIR / "paper_trades_v3.csv"
 SHADOW_PATH = DATA_DIR / "shadow_log.csv"
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SportsEVLab/3.5)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SportsEVLab/3.6)"}
 
 _THREAD_LOCAL = threading.local()
 
@@ -81,6 +86,7 @@ def _http_session() -> requests.Session:
         sess.mount("http://", adapter)
         _THREAD_LOCAL.session = sess
     return sess
+
 
 # === REAL-WORLD RISK PARAMETERS ===
 GROSS_DEPOSIT_USD = 100.0
@@ -99,57 +105,93 @@ SPORTS_TAKER_COEFF = 0.05
 MIN_ANCHORS = 6
 MAX_SPREAD = 0.03
 MIN_DEPTH_2C_USD = 50.0
-MIN_PRICE = 0.32              # Raised from 0.22 to avoid high-variance longshot tail bias
+MIN_PRICE = 0.32              # Blocks high-variance lottery longshot tail bias
 MAX_PRICE = 0.78
-MAX_ABS_SPREAD_LINE = 1.5     # Block stretched spreads (-2.5, -3.5) where Poisson tail error spikes
+MAX_ABS_SPREAD_LINE = 1.5     # Blocks stretched spreads (-2.5, -3.5) where Poisson tail error spikes
 PROB_HAIRCUT = 0.010          # Subtract 1.0 pp from model fair prob before EV calc!
 MIN_EV_MAKER_ADJ = 0.03       # >= +3% AFTER 1.0 pp haircut
 MIN_EV_TAKER_ADJ = 0.02       # >= +2% AFTER 1.0 pp haircut + exact fee
 MAX_SANITY_EV = 0.25          # > +25% flagged as FLAG_NEWS_CHECK
-ADVERSE_DROP_THRESHOLD = 0.05 # Ask dropping >= 5c past limit signals likely adverse selection
+ADVERSE_DROP_THRESHOLD = 0.04 # Pre-kickoff ask dropping >= 4c past limit signals lineup/news adverse selection
 
 DIXON_COLES_RHO = -0.08
 MAX_GOALS = 9
 
 LEDGER_COLS = [
-    "date_utc", "venue", "sport", "event", "pick", "mode",
-    "exec_price", "eff_odd", "fair_p_pct", "adj_p_pct", "ev_adj_pct",
+    "date_utc", "game_start_utc", "venue", "sport", "event", "pick", "mode",
+    "entry_mid", "exec_price", "eff_odd", "fair_p_pct", "adj_p_pct", "ev_adj_pct",
     "stake_usd", "shares", "depth_2c_usd", "spread", "market_id", "token_id",
-    "adverse_flag", "status", "pnl_usd",
+    "closing_price", "clv_pp", "adverse_flag", "status", "pnl_usd",
 ]
 
 SHADOW_COLS = [
-    "date_utc", "sport", "event", "pick", "market_kind", "line",
-    "exec_price", "fair_p_pct", "adj_p_pct", "ev_adj_pct", "blocked_by",
-    "depth_2c_usd", "spread", "market_id", "token_id",
-    "status", "outcome_win", "pnl_per_usd",
-    "closing_price", "clv_pp",
+    "date_utc", "game_start_utc", "sport", "event", "pick", "market_kind", "line",
+    "entry_bid", "entry_mid", "entry_ask", "exec_price", "taker_eff_px",
+    "fair_p_pct", "adj_p_pct", "ev_adj_pct", "ev_taker_pct", "blocked_by",
+    "depth_2c_usd", "spread", "market_id", "token_id", "adverse_flag",
+    "status", "outcome_win", "pnl_per_usd", "taker_pnl_per_usd",
+    "closing_price", "clv_pp", "clv_exec_pp",
     "p_model_b_pct", "p_model_c_pct", "p_model_d_pct",
     "model_b_name", "model_c_name", "model_d_name",
 ]
 
 
-def ensure_ledger():
+def _extract_game_start(m: dict, ev: dict | None = None) -> str:
+    """Extract true match kickoff UTC timestamp (never event creation startDate)."""
+    return str(m.get("gameStartTime") or (ev.get("startTime") if ev else "") or m.get("endDate") or "")
+
+
+def _is_pre_kickoff_str(game_start_utc: str, buffer_minutes: float = 2.0) -> bool:
+    """Return True strictly before kickoff - buffer_minutes (enforces GTD order cancel before in-play)."""
+    if not game_start_utc or str(game_start_utc).strip().lower() in ("", "nan", "none"):
+        return True
+    try:
+        ts = pd.to_datetime(game_start_utc, utc=True)
+        now = pd.Timestamp.now(tz="UTC")
+        return bool(ts > now + pd.Timedelta(minutes=buffer_minutes))
+    except Exception:
+        return True
+
+
+def ensure_ledger(allow_v2_reset: bool = False):
     if not LEDGER_PATH.exists():
         with open(LEDGER_PATH, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(LEDGER_COLS)
+        return
+    if allow_v2_reset:
+        try:
+            cols = list(pd.read_csv(LEDGER_PATH, nrows=0).columns)
+        except Exception:
+            cols = []
+        if "game_start_utc" not in cols:
+            ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(LEDGER_PATH, ARCHIVE_DIR / "paper_trades_v3_v1.csv")
+            with open(LEDGER_PATH, "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerow(LEDGER_COLS)
 
 
-def ensure_shadow_log():
+def ensure_shadow_log(allow_v2_reset: bool = False):
     if not SHADOW_PATH.exists():
         with open(SHADOW_PATH, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(SHADOW_COLS)
         return
-    try:
-        df = pd.read_csv(SHADOW_PATH)
-        missing = [c for c in SHADOW_COLS if c not in df.columns]
-        if missing:
-            for c in missing:
-                df[c] = ""
-            df = df[SHADOW_COLS]
-            df.to_csv(SHADOW_PATH, index=False)
-    except Exception:
-        pass
+    if allow_v2_reset:
+        try:
+            cols = list(pd.read_csv(SHADOW_PATH, nrows=0).columns)
+        except Exception:
+            cols = []
+        if "game_start_utc" not in cols:
+            ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(SHADOW_PATH, ARCHIVE_DIR / "shadow_log_v1.csv")
+            with open(SHADOW_PATH, "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerow(SHADOW_COLS)
+
+
+def ensure_v2_realistic_reset():
+    """One-time archive of v1 logs to data/archive_v1/ and clean reset to v2 realistic schema."""
+    ensure_ledger(allow_v2_reset=True)
+    ensure_shadow_log(allow_v2_reset=True)
+    ensure_pinn_shadow(allow_v2_reset=True)
 
 
 def send_telegram(msg: str):
@@ -169,132 +211,111 @@ def send_telegram(msg: str):
         pass
 
 
-def check_open_maker_orders() -> tuple[int, int, int]:
-    """Conservatively simulate Maker fill probability on OPEN_ORDER rows using live CLOB books.
+def check_open_maker_orders(live_books: dict | None = None) -> tuple[int, int, int]:
+    """Queue-conservative pre-kickoff Maker fill check with strict GTD cancel at kickoff - 2 min.
 
     Rules:
-      - Promote OPEN_ORDER -> PENDING (filled) ONLY if live best_ask <= exec_price
-        (market crossed through our order) OR best_bid < exec_price (level was hit through).
-      - If filled while best_ask <= exec_price - 0.05, mark adverse_flag = 1 (news/adverse selection).
-      - If market closed without filling, mark EXPIRED_UNFILLED (PnL = $0.00).
+      - NEVER fill in-play: once now >= game_start_utc - 2 min, cancel any remaining OPEN_ORDER as EXPIRED_UNFILLED.
+      - Strictly pre-kickoff: fill OPEN_ORDER -> PENDING only if live_ask <= exec_price OR live_bid < exec_price.
+      - If filled while live_ask <= exec_price - 0.04, mark adverse_flag = 1 (pre-match lineup/injury news).
+      - Update honest mid-to-mid CLV (closing_mid - entry_mid) while pre-kickoff.
     """
-    ensure_ledger()
+    ensure_ledger(allow_v2_reset=True)
     df = pd.read_csv(LEDGER_PATH)
     if df.empty or "status" not in df.columns:
         return 0, 0, 0
-    if "token_id" not in df.columns:
-        df["token_id"] = ""
-    if "adverse_flag" not in df.columns:
-        df["adverse_flag"] = 0
 
+    live_books = live_books or {}
     filled = 0
     expired = 0
     adverse = 0
-    for idx, row in df.iterrows():
-        if str(row.get("status", "")) != "OPEN_ORDER":
-            continue
-        mid = str(row.get("market_id", "")).strip()
-        tid = str(row.get("token_id", "")).strip()
+    changed = 0
+
+    # Collect tokens for pre-kickoff active orders not yet in live_books
+    active_mask = df["status"].astype(str).isin(["OPEN_ORDER", "PENDING"])
+    missing_tids = []
+    for idx, row in df[active_mask].iterrows():
+        g_start = str(row.get("game_start_utc", "") or "")
+        if _is_pre_kickoff_str(g_start, buffer_minutes=2.0):
+            tid = str(row.get("token_id", "")).strip()
+            if tid and tid.lower() != "nan" and tid not in live_books:
+                missing_tids.append(tid)
+
+    books = dict(live_books)
+    if missing_tids:
+        uniq = sorted(set(missing_tids))
+        with ThreadPoolExecutor(max_workers=12) as ex:
+            for tid, bk in zip(uniq, ex.map(fetch_book, uniq)):
+                if bk:
+                    books[tid] = bk
+
+    for idx, row in df[active_mask].iterrows():
+        st_cur = str(row.get("status", ""))
+        g_start = str(row.get("game_start_utc", "") or "")
         exec_px = float(row["exec_price"])
-        # Check if market already closed without filling
-        if mid and mid.lower() != "nan":
+        e_mid = float(row["entry_mid"]) if pd.notna(row.get("entry_mid")) and str(row.get("entry_mid")) != "" else exec_px
+
+        if not _is_pre_kickoff_str(g_start, buffer_minutes=2.0):
+            if st_cur == "OPEN_ORDER":
+                df.at[idx, "status"] = "EXPIRED_UNFILLED"
+                df.at[idx, "pnl_usd"] = 0.0
+                expired += 1
+                changed += 1
+            continue
+
+        # Pre-kickoff: check if market closed early
+        mid_id = str(row.get("market_id", "")).strip()
+        if st_cur == "OPEN_ORDER" and mid_id and mid_id.lower() != "nan":
             try:
-                rm = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
+                rm = _http_session().get(f"https://gamma-api.polymarket.com/markets/{mid_id}", timeout=6)
                 if rm.status_code == 200 and rm.json().get("closed"):
                     df.at[idx, "status"] = "EXPIRED_UNFILLED"
                     df.at[idx, "pnl_usd"] = 0.0
                     expired += 1
+                    changed += 1
                     continue
             except Exception:
                 pass
-        if not tid or tid.lower() == "nan":
-            continue
-        bk = fetch_book(tid)
+
+        tid = str(row.get("token_id", "")).strip()
+        bk = books.get(tid)
         if not bk:
             continue
-        # Strict fill condition: crossed through or bid pushed strictly below our resting limit
-        if bk["ask"] <= exec_px + 1e-9 or bk["bid"] < exec_px - 1e-9:
-            df.at[idx, "status"] = "PENDING"
-            filled += 1
-            if bk["ask"] <= exec_px - ADVERSE_DROP_THRESHOLD:
-                df.at[idx, "adverse_flag"] = 1
-                adverse += 1
-                send_telegram(f"FILLED (ADVERSE ⚠️) {row['event']} | {row['pick']} @ {exec_px:.2f} (ask caiu p/ {bk['ask']:.2f})")
-            else:
-                send_telegram(f"FILLED ✅ {row['event']} | {row['pick']} @ {exec_px:.2f}")
+        df.at[idx, "closing_price"] = round(float(bk["mid"]), 4)
+        df.at[idx, "clv_pp"] = round((float(bk["mid"]) - e_mid) * 100.0, 2)
+        changed += 1
 
-    if filled > 0 or expired > 0:
+        if st_cur == "OPEN_ORDER":
+            if bk["ask"] <= exec_px + 1e-9 or bk["bid"] < exec_px - 1e-9:
+                df.at[idx, "status"] = "PENDING"
+                filled += 1
+                if bk["ask"] <= exec_px - ADVERSE_DROP_THRESHOLD:
+                    df.at[idx, "adverse_flag"] = 1
+                    adverse += 1
+                    send_telegram(f"FILLED (ADVERSE ⚠️) {row['event']} | {row['pick']} @ {exec_px:.2f} (ask pré-jogo caiu p/ {bk['ask']:.2f})")
+                else:
+                    send_telegram(f"FILLED ✅ {row['event']} | {row['pick']} @ {exec_px:.2f}")
+
+    if changed > 0:
         df.to_csv(LEDGER_PATH, index=False)
     return filled, expired, adverse
 
 
 def auto_settle_pending() -> int:
-    """Query Polymarket Gamma API to automatically settle closed PENDING (filled) markets."""
-    ensure_ledger()
+    """Query Polymarket Gamma API concurrently to settle closed PENDING (filled) markets."""
+    ensure_ledger(allow_v2_reset=True)
     df = pd.read_csv(LEDGER_PATH)
     if df.empty or "market_id" not in df.columns:
         return 0
-    changed = 0
-    for idx, row in df.iterrows():
-        if str(row.get("status", "")) != "PENDING":
-            continue
-        mid = str(row.get("market_id", "")).strip()
-        if not mid or mid.lower() == "nan":
-            continue
-        try:
-            r = requests.get(f"https://gamma-api.polymarket.com/markets/{mid}", headers=HEADERS, timeout=8)
-            if r.status_code != 200:
-                continue
-            m = r.json()
-            if not m.get("closed"):
-                continue
-            prices_raw = m.get("outcomePrices")
-            prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
-            if len(prices) < 2:
-                continue
-            p_yes = float(prices[0])
-            p_no = float(prices[1])
-            exec_px = float(row["exec_price"])
-            shares = float(row["shares"])
-            stake = float(row["stake_usd"])
-            if p_yes >= 0.99 and p_no <= 0.01:
-                df.at[idx, "status"] = "WIN"
-                pnl = round(shares * (1.0 - exec_px), 2)
-                df.at[idx, "pnl_usd"] = pnl
-                changed += 1
-                send_telegram(f"WIN ✅ {row['event']} | {row['pick']} | PnL: +${pnl:.2f}")
-            elif p_yes <= 0.01 and p_no >= 0.99:
-                df.at[idx, "status"] = "LOSS"
-                pnl = round(-stake, 2)
-                df.at[idx, "pnl_usd"] = pnl
-                changed += 1
-                send_telegram(f"LOSS ❌ {row['event']} | {row['pick']} | PnL: -${abs(pnl):.2f}")
-        except Exception:
-            continue
-    if changed > 0:
-        df.to_csv(LEDGER_PATH, index=False)
-    return changed
-
-
-def auto_settle_shadow() -> tuple[int, int, int]:
-    """Automatically settle closed SHADOW_OPEN candidates in data/shadow_log.csv.
-    Deduplicates market_ids and queries Gamma API concurrently (much faster than sequential).
-    Returns (newly_settled, total_open, total_settled)."""
-    ensure_shadow_log()
-    df = pd.read_csv(SHADOW_PATH)
-    if df.empty or "market_id" not in df.columns:
-        return 0, 0, 0
-    open_mask = df["status"].astype(str) == "SHADOW_OPEN"
-    unique_mids = sorted({
-        str(m).strip()
-        for m in df.loc[open_mask, "market_id"].tolist()
+    pend_mask = df["status"].astype(str) == "PENDING"
+    uniq_mids = sorted({
+        str(m).strip() for m in df.loc[pend_mask, "market_id"].tolist()
         if str(m).strip() and str(m).strip().lower() != "nan"
     })
-    if not unique_mids:
-        n_setl = int(df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"]).sum())
-        return 0, 0, n_setl
+    if not uniq_mids:
+        return 0
 
-    def _fetch_market_resolution(mid: str):
+    def _res(mid: str):
         try:
             r = _http_session().get(f"https://gamma-api.polymarket.com/markets/{mid}", timeout=8)
             if r.status_code != 200:
@@ -302,64 +323,196 @@ def auto_settle_shadow() -> tuple[int, int, int]:
             m = r.json()
             if not m.get("closed"):
                 return mid, None
-            prices_raw = m.get("outcomePrices")
-            prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
+            pr = m.get("outcomePrices")
+            prices = json.loads(pr) if isinstance(pr, str) else (pr or [])
             if len(prices) < 2:
                 return mid, None
             return mid, (float(prices[0]), float(prices[1]))
         except Exception:
             return mid, None
 
-    resolutions = {}
-    with ThreadPoolExecutor(max_workers=20) as ex:
-        for mid, res in ex.map(_fetch_market_resolution, unique_mids):
+    res_map = {}
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        for mid, res in ex.map(_res, uniq_mids):
             if res is not None:
-                resolutions[mid] = res
+                res_map[mid] = res
 
     changed = 0
-    if resolutions:
-        for idx, row in df[open_mask].iterrows():
+    for idx, row in df[pend_mask].iterrows():
+        mid = str(row.get("market_id", "")).strip()
+        res = res_map.get(mid)
+        if res is None:
+            continue
+        p_yes, p_no = res
+        exec_px = float(row["exec_price"])
+        shares = float(row["shares"])
+        stake = float(row["stake_usd"])
+        if p_yes >= 0.99 and p_no <= 0.01:
+            df.at[idx, "status"] = "WIN"
+            pnl = round(shares * (1.0 - exec_px), 2)
+            df.at[idx, "pnl_usd"] = pnl
+            changed += 1
+            send_telegram(f"WIN ✅ {row['event']} | {row['pick']} | PnL: +${pnl:.2f}")
+        elif p_yes <= 0.01 and p_no >= 0.99:
+            df.at[idx, "status"] = "LOSS"
+            pnl = round(-stake, 2)
+            df.at[idx, "pnl_usd"] = pnl
+            changed += 1
+            send_telegram(f"LOSS ❌ {row['event']} | {row['pick']} | PnL: -${abs(pnl):.2f}")
+
+    if changed > 0:
+        df.to_csv(LEDGER_PATH, index=False)
+    return changed
+
+
+def update_and_settle_shadow(clv_mids: dict | None = None, live_books: dict | None = None) -> tuple[int, int, int, int]:
+    """Realistic shadow lifecycle:
+      1. SHADOW_ORDER -> SHADOW_FILLED strictly pre-kickoff when CLOB crosses our Maker limit.
+      2. SHADOW_ORDER -> SHADOW_EXPIRED at kickoff - 2 min (GTD cancel, zero in-play fills, Maker PnL = $0).
+      3. Honest mid-to-mid CLV (closing_mid - entry_mid) updated strictly pre-kickoff.
+      4. Closed markets resolve SHADOW_FILLED -> SHADOW_WIN/LOSS (Maker PnL) and SHADOW_EXPIRED -> SHADOW_EXPIRED_DONE
+         (Maker PnL = $0, while recording outcome_win and taker_pnl_per_usd for unbiased Brier & Taker comparison).
+    Returns (newly_settled_maker, active_orders_or_filled, settled_maker_total, clv_updated_count)."""
+    ensure_shadow_log(allow_v2_reset=True)
+    df = pd.read_csv(SHADOW_PATH)
+    if df.empty or "market_id" not in df.columns:
+        return 0, 0, 0, 0
+
+    live_books = live_books or {}
+    changed = 0
+    clv_updated = 0
+
+    # 1. Pre-kickoff CLOB fill check & GTD kickoff cancel
+    pre_mask = df["status"].astype(str).isin(["SHADOW_ORDER", "SHADOW_FILLED"])
+    missing_tids = []
+    for idx, row in df[pre_mask].iterrows():
+        g_start = str(row.get("game_start_utc", "") or "")
+        if not _is_pre_kickoff_str(g_start, buffer_minutes=2.0):
+            if str(row["status"]) == "SHADOW_ORDER":
+                df.at[idx, "status"] = "SHADOW_EXPIRED"
+                df.at[idx, "pnl_per_usd"] = 0.0
+                changed += 1
+        else:
+            tid = str(row.get("token_id", "")).strip()
+            if tid and tid.lower() != "nan" and tid not in live_books:
+                missing_tids.append(tid)
+
+    books = dict(live_books)
+    if missing_tids:
+        uniq_tids = sorted(set(missing_tids))
+        with ThreadPoolExecutor(max_workers=20) as ex:
+            for tid, bk in zip(uniq_tids, ex.map(fetch_book, uniq_tids)):
+                if bk:
+                    books[tid] = bk
+
+    for idx, row in df[df["status"].astype(str).isin(["SHADOW_ORDER", "SHADOW_FILLED"])].iterrows():
+        g_start = str(row.get("game_start_utc", "") or "")
+        if not _is_pre_kickoff_str(g_start, buffer_minutes=2.0):
+            if str(row["status"]) == "SHADOW_ORDER":
+                df.at[idx, "status"] = "SHADOW_EXPIRED"
+                df.at[idx, "pnl_per_usd"] = 0.0
+                changed += 1
+            continue
+        tid = str(row.get("token_id", "")).strip()
+        bk = books.get(tid)
+        mid_px = bk["mid"] if bk else (clv_mids.get(tid) if clv_mids else None)
+        exec_px = float(row["exec_price"])
+        e_mid = float(row["entry_mid"]) if pd.notna(row.get("entry_mid")) and str(row.get("entry_mid")) != "" else exec_px
+        if mid_px is not None and 0.0 < float(mid_px) < 1.0:
+            df.at[idx, "closing_price"] = round(float(mid_px), 4)
+            df.at[idx, "clv_pp"] = round((float(mid_px) - e_mid) * 100.0, 2)
+            df.at[idx, "clv_exec_pp"] = round((float(mid_px) - exec_px) * 100.0, 2)
+            clv_updated += 1
+            changed += 1
+        if str(row["status"]) == "SHADOW_ORDER" and bk is not None:
+            if bk["ask"] <= exec_px + 1e-9 or bk["bid"] < exec_px - 1e-9:
+                df.at[idx, "status"] = "SHADOW_FILLED"
+                if bk["ask"] <= exec_px - ADVERSE_DROP_THRESHOLD:
+                    df.at[idx, "adverse_flag"] = 1
+                changed += 1
+
+    # 2. Settle closed markets (both SHADOW_FILLED and SHADOW_EXPIRED / early-closed SHADOW_ORDER)
+    res_mask = df["status"].astype(str).isin(["SHADOW_FILLED", "SHADOW_EXPIRED", "SHADOW_ORDER"])
+    unique_mids = sorted({
+        str(m).strip() for m in df.loc[res_mask, "market_id"].tolist()
+        if str(m).strip() and str(m).strip().lower() != "nan"
+    })
+    settled_maker_now = 0
+    if unique_mids:
+        def _fetch_market_resolution(mid: str):
+            try:
+                r = _http_session().get(f"https://gamma-api.polymarket.com/markets/{mid}", timeout=8)
+                if r.status_code != 200:
+                    return mid, None
+                m = r.json()
+                if not m.get("closed"):
+                    return mid, None
+                prices_raw = m.get("outcomePrices")
+                prices = json.loads(prices_raw) if isinstance(prices_raw, str) else (prices_raw or [])
+                if len(prices) < 2:
+                    return mid, None
+                return mid, (float(prices[0]), float(prices[1]))
+            except Exception:
+                return mid, None
+
+        resolutions = {}
+        with ThreadPoolExecutor(max_workers=20) as ex:
+            for mid, res in ex.map(_fetch_market_resolution, unique_mids):
+                if res is not None:
+                    resolutions[mid] = res
+
+        for idx, row in df[res_mask].iterrows():
             mid = str(row.get("market_id", "")).strip()
             res = resolutions.get(mid)
             if res is None:
                 continue
             p_yes, p_no = res
-            try:
-                exec_px = float(row["exec_price"])
-            except Exception:
+            if not ((p_yes >= 0.99 and p_no <= 0.01) or (p_yes <= 0.01 and p_no >= 0.99)):
                 continue
-            if p_yes >= 0.99 and p_no <= 0.01 and exec_px > 0:
-                df.at[idx, "status"] = "SHADOW_WIN"
-                df.at[idx, "outcome_win"] = 1
-                df.at[idx, "pnl_per_usd"] = round((1.0 / exec_px) - 1.0, 4)
-                changed += 1
-            elif p_yes <= 0.01 and p_no >= 0.99:
-                df.at[idx, "status"] = "SHADOW_LOSS"
-                df.at[idx, "outcome_win"] = 0
-                df.at[idx, "pnl_per_usd"] = -1.0
-                changed += 1
+            won = 1 if p_yes >= 0.99 else 0
+            exec_px = float(row["exec_price"])
+            tk_px = float(row["taker_eff_px"]) if pd.notna(row.get("taker_eff_px")) and str(row.get("taker_eff_px")) != "" else exec_px
+            tk_pnl = round((1.0 / tk_px) - 1.0, 4) if (won and tk_px > 0) else -1.0
+            df.at[idx, "outcome_win"] = won
+            df.at[idx, "taker_pnl_per_usd"] = tk_pnl
+
+            cur_st = str(row["status"])
+            if cur_st == "SHADOW_FILLED":
+                df.at[idx, "status"] = "SHADOW_WIN" if won else "SHADOW_LOSS"
+                df.at[idx, "pnl_per_usd"] = round((1.0 / exec_px) - 1.0, 4) if (won and exec_px > 0) else -1.0
+                settled_maker_now += 1
+            else:
+                df.at[idx, "status"] = "SHADOW_EXPIRED_DONE"
+                df.at[idx, "pnl_per_usd"] = 0.0
+            changed += 1
 
     if changed > 0:
         df.to_csv(SHADOW_PATH, index=False)
-    n_open = int((df["status"] == "SHADOW_OPEN").sum())
+    n_active = int(df["status"].isin(["SHADOW_ORDER", "SHADOW_FILLED"]).sum())
     n_setl = int(df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"]).sum())
-    return changed, n_open, n_setl
+    return settled_maker_now, n_active, n_setl, clv_updated
 
 
 def append_shadow_candidates(candidates: list[dict]) -> int:
-    """Append unique EV>0% shadow candidates (deduplicated by date_utc|event|pick)."""
-    ensure_shadow_log()
+    """Append unique EV>0% shadow candidates (deduplicated across ALL days by market_id & event|pick)."""
+    ensure_shadow_log(allow_v2_reset=True)
     df = pd.read_csv(SHADOW_PATH)
-    existing = set()
+    existing_mids = set()
+    existing_ep = set()
     if not df.empty:
-        existing = set((df["date_utc"].astype(str) + "|" + df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
+        if "market_id" in df.columns:
+            existing_mids = {str(x).strip() for x in df["market_id"].tolist() if str(x).strip() and str(x).strip().lower() != "nan"}
+        existing_ep = set((df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
     added = 0
     rows_to_add = []
     for c in candidates:
-        key = f"{c['date_utc']}|{c['event']}|{c['pick']}"
-        if key in existing:
+        mid_str = str(c.get("market_id", "")).strip()
+        ep_key = f"{c['event']}|{c['pick']}"
+        if (mid_str and mid_str in existing_mids) or ep_key in existing_ep:
             continue
-        existing.add(key)
+        if mid_str:
+            existing_mids.add(mid_str)
+        existing_ep.add(ep_key)
         rows_to_add.append([c.get(col, "") for col in SHADOW_COLS])
         added += 1
     if rows_to_add:
@@ -368,80 +521,264 @@ def append_shadow_candidates(candidates: list[dict]) -> int:
     return added
 
 
-def update_shadow_clv(live_mids: dict[str, float]) -> int:
-    """Update closing_price and clv_pp for SHADOW_OPEN rows using pre-kickoff CLOB mid prices.
-    Once a match kicks off, _is_future_game() excludes it from live_mids, naturally freezing CLV at kickoff."""
-    if not live_mids:
-        return 0
-    ensure_shadow_log()
-    df = pd.read_csv(SHADOW_PATH)
-    if df.empty or "token_id" not in df.columns:
-        return 0
-    updated = 0
-    for idx, row in df.iterrows():
-        if str(row.get("status", "")) != "SHADOW_OPEN":
+def _simulate_single_100_portfolio(
+    rows_df: pd.DataFrame,
+    name: str,
+    px_col: str = "exec_price",
+    p_adj_col: str = "adj_p_pct",
+    ev_col: str = "ev_adj_pct",
+    min_ev_pct: float = 3.0,
+    win_status: str = "SHADOW_WIN",
+    loss_status: str = "SHADOW_LOSS",
+    filled_status: str = "SHADOW_FILLED",
+    order_status: str = "SHADOW_ORDER",
+    exp_statuses: tuple[str, ...] = ("SHADOW_EXPIRED", "SHADOW_EXPIRED_DONE"),
+    is_football: bool = False,
+) -> dict:
+    """Simulate a dedicated $100 gross ($96.00 net -4% FX) realistic paper bankroll:
+      - Band 0.32 <= px <= 0.78, EV >= min_ev_pct, |spread| <= 1.5 (football), max 1 order per fixture
+      - 1/4 Kelly capped at 2.5% ($2.40), >= 5.0 shares minimum, Stop-DD 20%
+      - Maker PnL counts ONLY real pre-kickoff CLOB fills; unfilled expire at kickoff ($0 PnL)
+      - Also tracks side-by-side Taker VWAP+fee PnL on the exact same chosen fixtures.
+    """
+    res = {
+        "test": name, "start_net": START_BANKROLL, "bankroll": START_BANKROLL,
+        "pnl_maker_usd": 0.0, "pnl_taker_usd": 0.0, "staked_filled_usd": 0.0,
+        "roi_maker_pct": 0.0, "max_dd_pct": 0.0,
+        "orders_total": 0, "open_orders": 0, "filled_pending": 0,
+        "settled_fills": 0, "wins": 0, "losses": 0, "expired_unfilled": 0,
+        "fill_rate_pct": 0.0, "adverse_fills": 0,
+    }
+    if rows_df.empty or "game_start_utc" not in rows_df.columns:
+        return res
+
+    d = rows_df.copy()
+    d["_px"] = pd.to_numeric(d[px_col], errors="coerce").fillna(0.0)
+    d["_ev"] = pd.to_numeric(d[ev_col], errors="coerce").fillna(0.0)
+    d["_padj"] = pd.to_numeric(d[p_adj_col], errors="coerce").fillna(0.0) / 100.0
+    d["_line"] = pd.to_numeric(d.get("line", 0.0), errors="coerce").fillna(0.0)
+
+    # Realistic tradeable filters (no lottery longshots <0.32, no stretched football spreads >1.5)
+    mask = (d["_px"] >= MIN_PRICE) & (d["_px"] <= MAX_PRICE) & (d["_ev"] >= min_ev_pct) & (d["_ev"] <= MAX_SANITY_EV * 100.0)
+    if is_football and "market_kind" in d.columns:
+        sp_mask = d["market_kind"].astype(str).isin(["home_spread", "away_spread"])
+        mask = mask & (~sp_mask | (d["_line"].abs() <= MAX_ABS_SPREAD_LINE))
+    d = d[mask].copy()
+    if d.empty:
+        return res
+
+    # Strict max 1 bet per fixture (kickoff_day|event), picking highest EV signal on that fixture
+    d["_kday"] = d["game_start_utc"].astype(str).str.slice(0, 10)
+    d["_fix"] = np.where(d["_kday"].str.len() == 10, d["_kday"] + "|" + d["event"].astype(str), d["date_utc"].astype(str) + "|" + d["event"].astype(str))
+    d = d.sort_values("_ev", ascending=False).drop_duplicates(subset=["_fix"], keep="first").sort_values("date_utc")
+
+    bank = START_BANKROLL
+    peak = START_BANKROLL
+    max_dd = 0.0
+
+    for _, r in d.iterrows():
+        cur_dd = ((peak - bank) / peak * 100.0) if peak > 0 else 0.0
+        if cur_dd >= STOP_DD_PCT:
+            break
+        px = float(r["_px"])
+        padj = float(r["_padj"])
+        b_net = (1.0 / px) - 1.0
+        fk = (b_net * padj - (1.0 - padj)) / b_net if b_net > 0 else 0.0
+        raw_stake = min(bank * MAX_BET_PCT, max(0.0, bank * fk * KELLY_FRACTION))
+        if (5.0 * px) > bank * 0.035 or raw_stake <= 0:
             continue
-        tid = str(row.get("token_id", "")).strip()
-        if tid not in live_mids:
-            continue
-        try:
-            exec_px = float(row["exec_price"])
-            mid = float(live_mids[tid])
-            if exec_px > 0 and 0.0 < mid < 1.0:
-                df.at[idx, "closing_price"] = round(mid, 4)
-                df.at[idx, "clv_pp"] = round((mid - exec_px) * 100.0, 2)
-                updated += 1
-        except Exception:
-            continue
-    if updated > 0:
-        df.to_csv(SHADOW_PATH, index=False)
-    return updated
+        shares = max(5.0, round(raw_stake / px, 1))
+        stake = round(shares * px, 2)
+
+        st_val = str(r.get("status", ""))
+        res["orders_total"] += 1
+        adv = 1 if str(r.get("adverse_flag", "0")) in ("1", "1.0") else 0
+
+        # Taker counterfactual on the exact same chosen signal (if resolved)
+        tk_mult = pd.to_numeric(r.get("taker_pnl_per_usd"), errors="coerce")
+        if pd.notna(tk_mult):
+            res["pnl_taker_usd"] = round(res["pnl_taker_usd"] + stake * float(tk_mult), 2)
+
+        if st_val == order_status:
+            res["open_orders"] += 1
+        elif st_val == filled_status:
+            res["filled_pending"] += 1
+            res["adverse_fills"] += adv
+        elif st_val in exp_statuses:
+            res["expired_unfilled"] += 1
+        elif st_val in (win_status, loss_status):
+            res["settled_fills"] += 1
+            res["adverse_fills"] += adv
+            res["staked_filled_usd"] = round(res["staked_filled_usd"] + stake, 2)
+            if st_val == win_status:
+                pnl = round(shares * (1.0 - px), 2)
+                res["wins"] += 1
+            else:
+                pnl = round(-stake, 2)
+                res["losses"] += 1
+            bank = round(bank + pnl, 2)
+            if bank > peak:
+                peak = bank
+            dd = ((peak - bank) / peak * 100.0) if peak > 0 else 0.0
+            if dd > max_dd:
+                max_dd = dd
+
+    res["bankroll"] = round(bank, 2)
+    res["pnl_maker_usd"] = round(bank - START_BANKROLL, 2)
+    res["max_dd_pct"] = round(max_dd, 2)
+    if res["staked_filled_usd"] > 0:
+        res["roi_maker_pct"] = round(res["pnl_maker_usd"] / res["staked_filled_usd"] * 100.0, 2)
+    denom = res["settled_fills"] + res["filled_pending"] + res["expired_unfilled"]
+    if denom > 0:
+        res["fill_rate_pct"] = round((res["settled_fills"] + res["filled_pending"]) / denom * 100.0, 1)
+    return res
+
+
+def simulate_and_print_paper_portfolios(print_out: bool = True) -> list[dict]:
+    """Build 7 isolated $100 ($96.00 net -4% FX) realistic paper portfolios (1 per test)."""
+    ensure_ledger(allow_v2_reset=False)
+    ensure_shadow_log(allow_v2_reset=False)
+    ensure_pinn_shadow(allow_v2_reset=False)
+
+    sh = pd.read_csv(SHADOW_PATH)
+    pinn = pd.read_csv(PINN_SHADOW_PATH)
+    st_main = read_bankroll_state()
+    led = pd.read_csv(LEDGER_PATH)
+
+    # 1. Main Football ledger ($96.00 net)
+    fb_staked = 0.0
+    fb_wins, fb_losses = 0, 0
+    if not led.empty and "status" in led.columns:
+        ls = led[led["status"].isin(["WIN", "LOSS"])]
+        fb_staked = round(float(pd.to_numeric(ls["stake_usd"], errors="coerce").fillna(0.0).sum()), 2)
+        fb_wins = int((ls["status"] == "WIN").sum())
+        fb_losses = int((ls["status"] == "LOSS").sum())
+
+    portfolios = [{
+        "test": "1. Futebol (Dixon-Coles)",
+        "start_net": START_BANKROLL,
+        "bankroll": st_main["bankroll"],
+        "pnl_maker_usd": round(st_main["bankroll"] - START_BANKROLL, 2),
+        "pnl_taker_usd": None,
+        "staked_filled_usd": fb_staked,
+        "roi_maker_pct": st_main["roi_pct"],
+        "max_dd_pct": st_main["max_dd_pct"],
+        "orders_total": st_main["n_open"] + st_main["n_pending"] + st_main["n_settled"] + st_main["n_expired"],
+        "open_orders": st_main["n_open"],
+        "filled_pending": st_main["n_pending"],
+        "settled_fills": st_main["n_settled"],
+        "wins": fb_wins,
+        "losses": fb_losses,
+        "expired_unfilled": st_main["n_expired"],
+        "fill_rate_pct": st_main["fill_rate_pct"],
+        "adverse_fills": st_main["n_adverse"],
+    }]
+
+    sport_specs = [
+        ("2. NBA (Student-t)", "NBA"),
+        ("3. NHL (OT-Shift)", "NHL"),
+        ("4. NFL (Key-Numbers)", "NFL"),
+        ("5. CFB (Key-Numbers)", "CFB"),
+        ("6. MLB (NegBin)", "MLB"),
+    ]
+    for label, prefix in sport_specs:
+        sub = sh[sh["sport"].astype(str).str.startswith(prefix)] if (not sh.empty and "sport" in sh.columns) else pd.DataFrame()
+        portfolios.append(_simulate_single_100_portfolio(sub, label, min_ev_pct=3.0))
+
+    portfolios.append(
+        _simulate_single_100_portfolio(
+            pinn,
+            "7. Pinnacle No-Vig (PinnFeed)",
+            px_col="poly_exec_px",
+            p_adj_col="pinn_fair_p_pct",
+            ev_col="ev_pct",
+            min_ev_pct=2.0,
+            win_status="PINN_WIN",
+            loss_status="PINN_LOSS",
+            filled_status="PINN_FILLED",
+            order_status="PINN_ORDER",
+            exp_statuses=("PINN_EXPIRED", "PINN_EXPIRED_DONE"),
+        )
+    )
+
+    if print_out:
+        print("\n=== Bancas Paper Realistas Isoladas ($100 bruto -> $96.00 líq. -4% FX cada | 1/jogo | Fill CLOB pré-jogo) ===")
+        print(f"  {'Teste ($100 cada)':<29} {'Ord':>3} {'Fill':>4} {'Exp':>3} {'Fill%':>6} {'W/L':>5} {'Adv':>3} {'Giro($)':>8} {'PnL($)':>8} {'Banca($)':>9} {'MaxDD':>6} {'Taker($)':>9}")
+        for p in portfolios:
+            wl = f"{p['wins']}/{p['losses']}"
+            filled_tot = p["settled_fills"] + p["filled_pending"]
+            tk_s = f"${p['pnl_taker_usd']:>+7.2f}" if p["pnl_taker_usd"] is not None else f"{'--':>8}"
+            print(
+                f"  {p['test']:<29} {p['orders_total']:>3} {filled_tot:>4} {p['expired_unfilled']:>3} "
+                f"{p['fill_rate_pct']:>5.1f}% {wl:>5} {p['adverse_fills']:>3} "
+                f"${p['staked_filled_usd']:>7.2f} ${p['pnl_maker_usd']:>+7.2f} "
+                f"${p['bankroll']:>8.2f} {p['max_dd_pct']:>5.1f}% {tk_s:>9}"
+            )
+    return portfolios
 
 
 def print_shadow_summary():
-    """Print calibration breakdown of shadow_log.csv by filter bucket (with unique games & CLV)."""
-    ensure_shadow_log()
+    """Print realistic calibration breakdown of shadow_log.csv (separating real Maker fills vs Taker/Brier)."""
+    ensure_shadow_log(allow_v2_reset=False)
     df = pd.read_csv(SHADOW_PATH)
-    print(f"\n=== Shadow Calibration Log ({SHADOW_PATH.name}) ===")
+    print(f"\n=== Shadow Calibration Log — Paper Realista ({SHADOW_PATH.name}) ===")
     if df.empty:
-        print("Nenhum sinal shadow registrado ainda.")
+        print("Ledger zerado (v2 realista) — aguardando novos sinais pré-jogo.")
         return
-    n_open = int((df["status"] == "SHADOW_OPEN").sum())
+    if "game_start_utc" not in df.columns:
+        print(f"Aguardando próxima rodada do PC para arquivar v1 ({len(df)} linhas antigas) e iniciar v2 realista.")
+        return
+
+    n_ord = int((df["status"] == "SHADOW_ORDER").sum())
+    n_fil = int((df["status"] == "SHADOW_FILLED").sum())
+    n_exp = int(df["status"].isin(["SHADOW_EXPIRED", "SHADOW_EXPIRED_DONE"]).sum())
+    setl_m = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])].copy()
+    done_all = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS", "SHADOW_EXPIRED_DONE"])].copy()
     n_games_all = int(df["event"].nunique()) if "event" in df.columns else 0
-    setl = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])].copy()
-    n_games_setl = int(setl["event"].nunique()) if not setl.empty and "event" in setl.columns else 0
-    print(f"Total: {len(df)} linhas ({n_games_all} jogos únicos) | {n_open} abertos | {len(setl)} liquidados ({n_games_setl} jogos únicos)")
-    if setl.empty:
+    n_games_done = int(done_all["event"].nunique()) if not done_all.empty and "event" in done_all.columns else 0
+    denom = len(setl_m) + n_fil + n_exp
+    fill_rate = ((len(setl_m) + n_fil) / denom * 100.0) if denom > 0 else 0.0
+
+    print(
+        f"Total: {len(df)} sinais ({n_games_all} jogos únicos) | {n_ord} ordens | {n_fil} preenchidas | "
+        f"{len(setl_m)} liquidadas Maker | {n_exp} expiradas s/ fill (FillRate: {fill_rate:.1f}% | Resolvidos: {n_games_done} jogos)"
+    )
+    if done_all.empty:
         buckets = df["blocked_by"].fillna("PASS").value_counts().head(8)
-        print("Por filtro (aguardando liquidação):")
+        print("Por filtro (aguardando encerramento dos jogos):")
         for b, cnt in buckets.items():
             print(f"  {str(b):<24} {cnt:>4} sinais")
         return
-    setl["outcome_win"] = pd.to_numeric(setl["outcome_win"], errors="coerce").fillna(0.0)
-    setl["exec_price"] = pd.to_numeric(setl["exec_price"], errors="coerce").fillna(0.0)
-    setl["fair_p"] = pd.to_numeric(setl["fair_p_pct"], errors="coerce").fillna(0.0) / 100.0
-    setl["pnl_per_usd"] = pd.to_numeric(setl["pnl_per_usd"], errors="coerce").fillna(0.0)
-    setl["clv_num"] = pd.to_numeric(setl.get("clv_pp"), errors="coerce") if "clv_pp" in setl.columns else float("nan")
-    print(f"  {'Filtro':<22} {'N':>4} {'G':>3} {'Win%':>6} {'Mkt%':>6} {'CLVpp':>7} {'ROI/$1':>8} {'BrierM':>7} {'BrierK':>7}")
-    for b, g in setl.groupby(setl["blocked_by"].fillna("PASS")):
-        wr = g["outcome_win"].mean() * 100.0
-        mp = g["exec_price"].mean() * 100.0
-        roi = g["pnl_per_usd"].mean() * 100.0
-        bm = ((g["fair_p"] - g["outcome_win"]) ** 2).mean()
-        bk = ((g["exec_price"] - g["outcome_win"]) ** 2).mean()
-        ng = int(g["event"].nunique()) if "event" in g.columns else 0
+
+    done_all["y"] = pd.to_numeric(done_all["outcome_win"], errors="coerce").fillna(0.0)
+    done_all["mid"] = pd.to_numeric(done_all["entry_mid"], errors="coerce").fillna(0.5)
+    done_all["fair_p"] = pd.to_numeric(done_all["fair_p_pct"], errors="coerce").fillna(50.0) / 100.0
+    done_all["pnl_m"] = pd.to_numeric(done_all["pnl_per_usd"], errors="coerce").fillna(0.0)
+    done_all["pnl_t"] = pd.to_numeric(done_all["taker_pnl_per_usd"], errors="coerce").fillna(0.0)
+    done_all["clv_num"] = pd.to_numeric(done_all.get("clv_pp"), errors="coerce")
+    done_all["is_fill"] = done_all["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])
+
+    print(f"  {'Filtro':<22} {'N':>4} {'Fil':>4} {'G':>3} {'CLVpp':>7} {'ROIMkr':>8} {'ROITkr':>8} {'BrierM':>7} {'BrierK':>7}")
+    for b, g in done_all.groupby(done_all["blocked_by"].fillna("PASS")):
+        gf = g[g["is_fill"]]
+        roi_m = (gf["pnl_m"].mean() * 100.0) if not gf.empty else 0.0
+        roi_m_s = f"{roi_m:>+7.1f}%" if not gf.empty else f"{'--':>8}"
+        roi_t = g["pnl_t"].mean() * 100.0
+        bm = ((g["fair_p"] - g["y"]) ** 2).mean()
+        bk = ((g["mid"] - g["y"]) ** 2).mean()
+        ng = int(g["event"].nunique())
         clv_valid = g["clv_num"].dropna()
         clv_str = f"{clv_valid.mean():>+6.2f}" if not clv_valid.empty else f"{'--':>6}"
-        print(f"  {str(b)[:22]:<22} {len(g):>4} {ng:>3} {wr:>5.1f}% {mp:>5.1f}% {clv_str:>7} {roi:>+7.1f}% {bm:>7.4f} {bk:>7.4f}")
+        print(f"  {str(b)[:22]:<22} {len(g):>4} {len(gf):>4} {ng:>3} {clv_str:>7} {roi_m_s:>8} {roi_t:>+7.1f}% {bm:>7.4f} {bk:>7.4f}")
 
 
 def print_ab_scoreboard():
-    """Paired A/B/C/D challenger model scoreboard per sport (exact same settled games)."""
-    ensure_shadow_log()
+    """Unbiased paired A/B/C/D model scoreboard across ALL resolved markets (filled + expired, vs entry_mid)."""
+    ensure_shadow_log(allow_v2_reset=False)
     df = pd.read_csv(SHADOW_PATH)
     print(f"\n=== Torneio A/B/C/D de Modelos ({SHADOW_PATH.name}) ===")
-    if df.empty or "p_model_b_pct" not in df.columns:
-        print("Aguardando dados A/B/C/D serem coletados.")
+    if df.empty or "p_model_b_pct" not in df.columns or "game_start_utc" not in df.columns:
+        print("Aguardando jogos da fase v2 realista liquidarem.")
         return
 
     def _grp(s: str) -> str:
@@ -453,25 +790,25 @@ def print_ab_scoreboard():
                 return k
         return s
 
-    setl = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS"])].copy()
+    setl = df[df["status"].isin(["SHADOW_WIN", "SHADOW_LOSS", "SHADOW_EXPIRED_DONE"])].copy()
     if setl.empty:
-        print("Nenhum jogo liquidado ainda com probabilidades A/B/C/D.")
+        n_open_ab = int(pd.to_numeric(df["p_model_b_pct"], errors="coerce").notna().sum())
+        print(f"Aguardando liquidação ({n_open_ab} sinais abertos possuem previsões A/B/C/D).")
         return
     setl["p_b"] = pd.to_numeric(setl["p_model_b_pct"], errors="coerce") / 100.0
     setl["p_c"] = pd.to_numeric(setl["p_model_c_pct"], errors="coerce") / 100.0
     setl["p_d"] = pd.to_numeric(setl["p_model_d_pct"], errors="coerce") / 100.0
     setl = setl.dropna(subset=["p_b", "p_c", "p_d"])
     if setl.empty:
-        n_open_ab = int(pd.to_numeric(df.loc[df["status"] == "SHADOW_OPEN", "p_model_b_pct"], errors="coerce").notna().sum())
-        print(f"Aguardando liquidação ({n_open_ab} linhas abertas já possuem previsões A/B/C/D).")
+        print("Nenhum jogo liquidado ainda com probabilidades A/B/C/D.")
         return
 
     setl["y"] = pd.to_numeric(setl["outcome_win"], errors="coerce").fillna(0.0)
-    setl["p_mkt"] = pd.to_numeric(setl["exec_price"], errors="coerce").fillna(0.0)
-    setl["p_a"] = pd.to_numeric(setl["fair_p_pct"], errors="coerce").fillna(0.0) / 100.0
+    setl["p_mkt"] = pd.to_numeric(setl["entry_mid"], errors="coerce").fillna(0.5)
+    setl["p_a"] = pd.to_numeric(setl["fair_p_pct"], errors="coerce").fillna(50.0) / 100.0
     setl["sp"] = setl["sport"].apply(_grp)
 
-    print(f"  {'Esporte':<9} {'N':>4} {'G':>3} {'Mkt':>7} {'A(atual)':>9} {'B':>8} {'C':>8} {'D':>8}  Melhor")
+    print(f"  {'Esporte':<9} {'N':>4} {'G':>3} {'MktMid':>7} {'A(atual)':>9} {'B':>8} {'C':>8} {'D':>8}  Melhor")
     for sp, g in setl.groupby("sp"):
         b_mkt = float(((g["p_mkt"] - g["y"]) ** 2).mean())
         b_a = float(((g["p_a"] - g["y"]) ** 2).mean())
@@ -486,18 +823,19 @@ def print_ab_scoreboard():
         beat = "*" if best_val < b_mkt else ""
         ng = int(g["event"].nunique())
         print(f"  {sp:<9} {len(g):>4} {ng:>3} {b_mkt:>7.4f} {b_a:>9.4f} {b_b:>8.4f} {b_c:>8.4f} {b_d:>8.4f}  {best_lbl}{beat}")
-    print("  (* = menor Brier Score que o próprio mercado nos mesmos jogos)")
+    print("  (* = menor Brier Score que o preço médio real do mercado nos mesmos jogos)")
 
 
 def read_bankroll_state():
-    ensure_ledger()
+    ensure_ledger(allow_v2_reset=False)
     df = pd.read_csv(LEDGER_PATH)
-    if df.empty:
+    if df.empty or "game_start_utc" not in df.columns and df.empty:
         return {
             "bankroll": START_BANKROLL, "peak": START_BANKROLL, "dd_pct": 0.0, "max_dd_pct": 0.0,
             "n_settled": 0, "n_pending": 0, "n_open": 0, "n_expired": 0, "n_adverse": 0,
             "fill_rate_pct": 0.0, "roi_pct": 0.0, "paused": False,
-            "existing_keys": set(), "today_exposure": 0.0, "today_orders": 0,
+            "existing_keys": set(), "existing_mids": set(), "existing_fixtures": set(),
+            "today_exposure": 0.0, "today_orders": 0,
             "open_exposure": 0.0, "open_orders_total": 0,
         }
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -528,7 +866,20 @@ def read_bankroll_state():
     fill_rate = round((n_filled_total / denom) * 100.0, 1) if denom > 0 else 0.0
     n_adverse = int(pd.to_numeric(df.get("adverse_flag", 0), errors="coerce").fillna(0).sum()) if "adverse_flag" in df.columns else 0
 
-    keys = set((df["date_utc"].astype(str) + "|" + df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
+    keys = set((df["event"].astype(str) + "|" + df["pick"].astype(str)).tolist())
+    mids = (
+        {str(x).strip() for x in df["market_id"].tolist() if str(x).strip() and str(x).strip().lower() != "nan"}
+        if "market_id" in df.columns
+        else set()
+    )
+    if "game_start_utc" in df.columns:
+        kdays = df["game_start_utc"].astype(str).str.slice(0, 10)
+        fixtures = set(
+            np.where(kdays.str.len() == 10, kdays + "|" + df["event"].astype(str), df["date_utc"].astype(str) + "|" + df["event"].astype(str))
+        )
+    else:
+        fixtures = set((df["date_utc"].astype(str) + "|" + df["event"].astype(str)).tolist())
+
     today_df = df[(df["date_utc"].astype(str) == today_str) & (df["status"].isin(["OPEN_ORDER", "PENDING", "WIN", "LOSS"]))]
     today_exp = float(pd.to_numeric(today_df["stake_usd"], errors="coerce").fillna(0.0).sum())
     active_df = df[df["status"].isin(["OPEN_ORDER", "PENDING"])]
@@ -548,6 +899,8 @@ def read_bankroll_state():
         "roi_pct": round(roi, 2),
         "paused": bool(cur_dd >= STOP_DD_PCT or bank <= START_BANKROLL * (1.0 - STOP_DD_PCT / 100.0)),
         "existing_keys": keys,
+        "existing_mids": mids,
+        "existing_fixtures": fixtures,
         "today_exposure": round(today_exp, 2),
         "today_orders": int(len(today_df)),
         "open_exposure": round(open_exp, 2),
@@ -674,7 +1027,66 @@ def _is_future_game(m: dict, min_minutes_before: int = 10) -> bool:
         return True
 
 
-def scan_football_polymarket(state, clv_mids=None):
+def _build_shadow_dict(
+    today_str: str,
+    sport: str,
+    event: str,
+    x: dict,
+    maker_px: float,
+    fair_p: float,
+    adj_p: float,
+    ev_m: float,
+    blocked_by: str,
+    p_b: float,
+    p_c: float,
+    p_d: float,
+    nb: str,
+    nc: str,
+    nd: str,
+) -> dict:
+    taker_px = compute_taker_eff_px(x.get("asks") or [], float(x["ask"]))
+    ev_tk = ((adj_p / taker_px) - 1.0) if taker_px > 0 else -1.0
+    e_mid = round(float(x["mid"]), 4)
+    return {
+        "date_utc": today_str,
+        "game_start_utc": x.get("game_start_utc", ""),
+        "sport": sport,
+        "event": event,
+        "pick": x["question"],
+        "market_kind": x["kind"],
+        "line": x["param"],
+        "entry_bid": round(float(x["bid"]), 4),
+        "entry_mid": e_mid,
+        "entry_ask": round(float(x["ask"]), 4),
+        "exec_price": maker_px,
+        "taker_eff_px": taker_px,
+        "fair_p_pct": round(fair_p * 100.0, 1),
+        "adj_p_pct": round(adj_p * 100.0, 1),
+        "ev_adj_pct": round(ev_m * 100.0, 2),
+        "ev_taker_pct": round(ev_tk * 100.0, 2),
+        "blocked_by": blocked_by,
+        "depth_2c_usd": x["depth_2c"],
+        "spread": x["spread"],
+        "market_id": x.get("market_id", ""),
+        "token_id": x.get("token", ""),
+        "adverse_flag": 0,
+        "status": "SHADOW_ORDER",
+        "outcome_win": "",
+        "pnl_per_usd": "",
+        "taker_pnl_per_usd": "",
+        "closing_price": e_mid,
+        "clv_pp": 0.0,
+        "clv_exec_pp": round((e_mid - maker_px) * 100.0, 2),
+        "p_model_b_pct": round(p_b * 100.0, 1),
+        "p_model_c_pct": round(p_c * 100.0, 1),
+        "p_model_d_pct": round(p_d * 100.0, 1),
+        "model_b_name": nb,
+        "model_c_name": nc,
+        "model_d_name": nd,
+    }
+
+
+def scan_football_polymarket(state, clv_mids=None, live_books=None, pinn_pool=None):
     tags = [
         "premier-league", "la-liga", "serie-a", "bundesliga",
         "ligue-1", "champions-league", "europa-league", "primeira-liga",
@@ -709,9 +1121,12 @@ def scan_football_polymarket(state, clv_mids=None):
                 continue
             home, away = parts[0].strip(), parts[1].strip()
             if base not in raw_matches:
-                raw_matches[base] = {"tag": tag, "home": home, "away": away, "markets": []}
+                raw_matches[base] = {"tag": tag, "home": home, "away": away, "markets": [], "seen_mids": set()}
             for m in (e.get("markets") or []):
                 if not _is_future_game(m):
+                    continue
+                mid_id = str(m.get("id", "")).strip()
+                if mid_id and mid_id in raw_matches[base]["seen_mids"]:
                     continue
                 parsed = parse_football_market(m.get("question", ""), home, away)
                 if not parsed:
@@ -721,7 +1136,16 @@ def scan_football_polymarket(state, clv_mids=None):
                 except Exception:
                     continue
                 if toks:
-                    raw_matches[base]["markets"].append({"question": m.get("question", ""), "kind": parsed[0], "param": parsed[1], "token": toks[0], "market_id": str(m.get("id", ""))})
+                    if mid_id:
+                        raw_matches[base]["seen_mids"].add(mid_id)
+                    raw_matches[base]["markets"].append({
+                        "question": m.get("question", ""),
+                        "kind": parsed[0],
+                        "param": parsed[1],
+                        "token": toks[0],
+                        "market_id": mid_id,
+                        "game_start_utc": _extract_game_start(m, e),
+                    })
 
     matches = sorted(raw_matches.values(), key=lambda x: len(x["markets"]), reverse=True)[:20]
     all_toks = list({m["token"] for mt in matches for m in mt["markets"]})
@@ -734,6 +1158,8 @@ def scan_football_polymarket(state, clv_mids=None):
                 books[futs[fut]] = v
                 if clv_mids is not None:
                     clv_mids[futs[fut]] = v["mid"]
+                if live_books is not None:
+                    live_books[futs[fut]] = v
 
     approved = []
     flagged = []
@@ -743,6 +1169,25 @@ def scan_football_polymarket(state, clv_mids=None):
 
     for match in matches:
         linked = [{**m, **books[m["token"]]} for m in match["markets"] if m["token"] in books]
+        ev_name = f"{match['home']} vs. {match['away']}"
+        sport_lbl = f"Football ({match['tag']})"
+
+        # Feed ALL liquid Football markets to Pinnacle no-vig comparator (even if <6 anchors or Poisson EV<=0)
+        if pinn_pool is not None:
+            for x in linked:
+                if x["spread"] <= MAX_SPREAD and x["depth_2c"] >= MIN_DEPTH_2C_USD:
+                    m_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
+                    if m_px > 0:
+                        pinn_pool.append({
+                            "sport": sport_lbl, "event": ev_name, "pick": x["question"],
+                            "market_kind": x["kind"], "line": x["param"],
+                            "entry_bid": x["bid"], "entry_mid": x["mid"], "entry_ask": x["ask"],
+                            "exec_price": m_px, "asks": x.get("asks") or [],
+                            "depth_2c_usd": x["depth_2c"], "spread": x["spread"],
+                            "market_id": x.get("market_id", ""), "token_id": x.get("token", ""),
+                            "game_start_utc": x.get("game_start_utc", ""),
+                        })
+
         anchors = [x for x in linked if x["spread"] <= 0.04 and x["depth_2c"] >= 100.0 and 0.08 <= x["mid"] <= 0.92]
         if len(anchors) < MIN_ANCHORS:
             continue
@@ -755,23 +1200,20 @@ def scan_football_polymarket(state, clv_mids=None):
         res = minimize(loss, x0=[1.45, 1.15], bounds=[(0.25, 4.5), (0.20, 4.2)], method="L-BFGS-B")
         lh, la = float(res.x[0]), float(res.x[1])
         grid = dixon_coles_grid(lh, la)
-        ev_name = f"{match['home']} vs. {match['away']}"
         modeled_summary.append({"event": ev_name, "tag": match["tag"], "lh": round(lh, 2), "la": round(la, 2), "n_anchors": len(anchors)})
 
         for x in linked:
             if x["spread"] > MAX_SPREAD or x["depth_2c"] < MIN_DEPTH_2C_USD:
                 continue
             fair_p = grid_prob(grid, x["kind"], x["param"])
-            adj_p = max(0.01, fair_p - PROB_HAIRCUT)  # Conservative 1.0 pp haircut!
+            adj_p = max(0.01, fair_p - PROB_HAIRCUT)
 
-            # Check Maker 0% fee
             maker_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
             if maker_px <= 0:
                 continue
             eff_odd_m = 1.0 / maker_px
             ev_m = adj_p * eff_odd_m - 1.0
 
-            # Tag strict filters for shadow calibration log (non-bankroll)
             blocked = []
             if x["kind"] in ("home_spread", "away_spread") and abs(float(x["param"])) > MAX_ABS_SPREAD_LINE:
                 blocked.append(f"spread>{MAX_ABS_SPREAD_LINE}")
@@ -782,7 +1224,7 @@ def scan_football_polymarket(state, clv_mids=None):
             if ev_m < MIN_EV_MAKER_ADJ:
                 blocked.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
 
-            if 0.05 <= maker_px <= 0.95 and 0.0 < ev_m <= MAX_SANITY_EV:
+            if 0.15 <= maker_px <= 0.85 and 0.0 < ev_m <= MAX_SANITY_EV:
                 _rho_lg_map = {
                     "serie-a": -0.11, "la-liga": -0.11, "primeira-liga": -0.11,
                     "brazil-serie-a": -0.11, "brazil-serie-b": -0.11, "lib": -0.11, "sud": -0.11,
@@ -791,47 +1233,30 @@ def scan_football_polymarket(state, clv_mids=None):
                 p_b = grid_prob(dixon_coles_grid(lh, la, rho=0.0), x["kind"], x["param"])
                 p_c = grid_prob(dixon_coles_grid(lh, la, rho=_rho_lg_map.get(match["tag"], DIXON_COLES_RHO)), x["kind"], x["param"])
                 p_d = grid_prob(dixon_coles_grid(lh, la, rho=-0.14), x["kind"], x["param"])
-                shadow_candidates.append({
-                    "date_utc": today_str,
-                    "sport": f"Football ({match['tag']})",
-                    "event": ev_name,
-                    "pick": x["question"],
-                    "market_kind": x["kind"],
-                    "line": x["param"],
-                    "exec_price": maker_px,
-                    "fair_p_pct": round(fair_p * 100.0, 1),
-                    "adj_p_pct": round(adj_p * 100.0, 1),
-                    "ev_adj_pct": round(ev_m * 100.0, 2),
-                    "blocked_by": ",".join(blocked) if blocked else "PASS",
-                    "depth_2c_usd": x["depth_2c"],
-                    "spread": x["spread"],
-                    "market_id": x.get("market_id", ""),
-                    "token_id": x.get("token", ""),
-                    "status": "SHADOW_OPEN",
-                    "outcome_win": "",
-                    "pnl_per_usd": "",
-                    "p_model_b_pct": round(p_b * 100.0, 1),
-                    "p_model_c_pct": round(p_c * 100.0, 1),
-                    "p_model_d_pct": round(p_d * 100.0, 1),
-                    "model_b_name": "Pois0",
-                    "model_c_name": "DC_lg",
-                    "model_d_name": "DC_14",
-                })
+                shadow_candidates.append(
+                    _build_shadow_dict(
+                        today_str, sport_lbl, ev_name, x, maker_px, fair_p, adj_p, ev_m,
+                        ",".join(blocked) if blocked else "PASS",
+                        p_b, p_c, p_d, "Pois0", "DC_lg", "DC_14",
+                    )
+                )
 
             if not blocked:
                 b_net = eff_odd_m - 1.0
                 fk = (b_net * adj_p - (1.0 - adj_p)) / b_net
                 stake = min(state["bankroll"] * MAX_BET_PCT, max(0.0, state["bankroll"] * fk * KELLY_FRACTION))
-                # Enforce Polymarket 5-share maker minimum if still within 3.5% hard ceiling
                 shares = max(5.0, round(stake / maker_px, 1)) if (5.0 * maker_px) <= state["bankroll"] * 0.035 else 0.0
                 stake_final = round(shares * maker_px, 2)
+                e_mid = round(float(x["mid"]), 4)
                 rec = {
                     "date_utc": today_str,
+                    "game_start_utc": x.get("game_start_utc", ""),
                     "venue": "Polymarket",
-                    "sport": f"Football ({match['tag']})",
+                    "sport": sport_lbl,
                     "event": ev_name,
                     "pick": x["question"],
                     "mode": "MAKER_0%",
+                    "entry_mid": e_mid,
                     "exec_price": maker_px,
                     "eff_odd": round(eff_odd_m, 3),
                     "fair_p_pct": round(fair_p * 100.0, 1),
@@ -843,6 +1268,8 @@ def scan_football_polymarket(state, clv_mids=None):
                     "spread": x["spread"],
                     "market_id": x.get("market_id", ""),
                     "token_id": x.get("token", ""),
+                    "closing_price": e_mid,
+                    "clv_pp": 0.0,
                     "adverse_flag": 0,
                 }
                 if ev_m > MAX_SANITY_EV:
@@ -860,7 +1287,6 @@ def _nhl_prob(lh: float, la: float, kind: str, param: float) -> float:
     pa = np.array([poisson.pmf(j, la) for j in range(13)])
     g = np.outer(ph, pa)
     if kind == "team0_ml":
-        # Away wins in regulation + 50% of ties (OT/shootout approximation)
         return float(np.triu(g, 1).sum() + 0.5 * np.trace(g))
     if kind == "over":
         return float(
@@ -894,13 +1320,13 @@ def _nhl_prob(lh: float, la: float, kind: str, param: float) -> float:
     return 0.5
 
 
-def scan_nhl_polymarket(state, clv_mids=None):
+def scan_nhl_polymarket(state, clv_mids=None, live_books=None):
     """Scan ultra-liquid NHL games ($1.2M+ 24h volume) via Poisson inversion with OT tie-split."""
     try:
-        r = requests.get(
+        r = _http_session().get(
             "https://gamma-api.polymarket.com/events",
             params={"active": "true", "closed": "false", "tag_slug": "nhl", "limit": 15, "order": "volume24hr", "ascending": "false"},
-            headers=HEADERS, timeout=8,
+            timeout=8,
         )
         evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
     except Exception:
@@ -933,11 +1359,11 @@ def scan_nhl_polymarket(state, clv_mids=None):
                 else:
                     ms = re.search(r"spread:\s*(.+?)\s*\(([+-]?[0-9]+(?:\.[0-9]+)?)\)$", ql)
                     if ms:
-                        tn, val = ms.group(1).strip(), float(ms.group(2))
-                        if t1.lower() in tn or tn in t1.lower():
-                            parsed = ("home_spread", val)
-                        elif t0.lower() in tn or tn in t0.lower():
-                            parsed = ("away_spread", val)
+                        side = _match_team_side(ms.group(1), t0, t1)
+                        if side == "home":
+                            parsed = ("away_spread", float(ms.group(2)))
+                        elif side == "away":
+                            parsed = ("home_spread", float(ms.group(2)))
             if not parsed:
                 continue
             try:
@@ -945,7 +1371,14 @@ def scan_nhl_polymarket(state, clv_mids=None):
             except Exception:
                 continue
             if toks:
-                mkts.append({"question": q, "kind": parsed[0], "param": parsed[1], "token": toks[0], "market_id": str(m.get("id", ""))})
+                mkts.append({
+                    "question": q,
+                    "kind": parsed[0],
+                    "param": parsed[1],
+                    "token": toks[0],
+                    "market_id": str(m.get("id", "")),
+                    "game_start_utc": _extract_game_start(m, e),
+                })
         if len(mkts) >= 4:
             games.append({"event": title, "mkts": mkts})
 
@@ -959,6 +1392,8 @@ def scan_nhl_polymarket(state, clv_mids=None):
                 books[futs[fut]] = v
                 if clv_mids is not None:
                     clv_mids[futs[fut]] = v["mid"]
+                if live_books is not None:
+                    live_books[futs[fut]] = v
 
     modeled, approved, flagged, nhl_shadow = [], [], [], []
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -988,7 +1423,7 @@ def scan_nhl_polymarket(state, clv_mids=None):
             eff_odd = 1.0 / maker_px
             ev_m = adj_p * eff_odd - 1.0
 
-            if 0.10 <= maker_px <= 0.90 and 0.0 < ev_m <= MAX_SANITY_EV:
+            if 0.15 <= maker_px <= 0.85 and 0.0 < ev_m <= MAX_SANITY_EV:
                 def _nhl_alt(mode: str) -> float:
                     ph = np.array([poisson.pmf(i, lh) for i in range(13)])
                     pa = np.array([poisson.pmf(j, la) for j in range(13)])
@@ -1009,7 +1444,6 @@ def scan_nhl_polymarket(state, clv_mids=None):
                                 elif x["kind"] == "home_spread":
                                     tot += w if (ii + x["param"]) > jj else 0.0
                             else:
-                                # Apply OT (+1 goal on ties) and optional empty-net (1-goal margin -> 2-goal margin)
                                 outcomes = []
                                 if ii == jj:
                                     outcomes = [(ii + 1, jj, 0.5 * w), (ii, jj + 1, 0.5 * w)]
@@ -1041,32 +1475,12 @@ def scan_nhl_polymarket(state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
-                nhl_shadow.append({
-                    "date_utc": today_str,
-                    "sport": "NHL (shadow)",
-                    "event": g["event"],
-                    "pick": x["question"],
-                    "market_kind": x["kind"],
-                    "line": x["param"],
-                    "exec_price": maker_px,
-                    "fair_p_pct": round(fair_p * 100.0, 1),
-                    "adj_p_pct": round(adj_p * 100.0, 1),
-                    "ev_adj_pct": round(ev_m * 100.0, 2),
-                    "blocked_by": ",".join(tags),
-                    "depth_2c_usd": x["depth_2c"],
-                    "spread": x["spread"],
-                    "market_id": x.get("market_id", ""),
-                    "token_id": x.get("token", ""),
-                    "status": "SHADOW_OPEN",
-                    "outcome_win": "",
-                    "pnl_per_usd": "",
-                    "p_model_b_pct": round(p_b * 100.0, 1),
-                    "p_model_c_pct": round(p_c * 100.0, 1),
-                    "p_model_d_pct": round(p_d * 100.0, 1),
-                    "model_b_name": "PoisP",
-                    "model_c_name": "EN8",
-                    "model_d_name": "EN16",
-                })
+                nhl_shadow.append(
+                    _build_shadow_dict(
+                        today_str, "NHL (shadow)", g["event"], x, maker_px, fair_p, adj_p, ev_m,
+                        ",".join(tags), p_b, p_c, p_d, "PoisP", "EN8", "EN16",
+                    )
+                )
 
             if MIN_PRICE <= maker_px <= MAX_PRICE and ev_m >= MIN_EV_MAKER_ADJ:
                 b_net = eff_odd - 1.0
@@ -1127,14 +1541,13 @@ def _parse_nba_market(question: str, team0: str, team1: str):
     return None
 
 
-def scan_nba_polymarket_shadow(state, clv_mids=None):
-    """Scan liquid NBA main lines (Moneyline, Spreads, Totals) via Student-t inversion in SHADOW MODE.
-    Logs EV>0% candidates to data/shadow_log.csv only (never touches paper_trades_v3.csv)."""
+def scan_nba_polymarket_shadow(state, clv_mids=None, live_books=None, pinn_pool=None):
+    """Scan liquid NBA main lines (Moneyline, Spreads, Totals) via Student-t inversion in SHADOW MODE."""
     try:
-        r = requests.get(
+        r = _http_session().get(
             "https://gamma-api.polymarket.com/events",
             params={"active": "true", "closed": "false", "tag_slug": "nba", "limit": 15, "order": "volume24hr", "ascending": "false"},
-            headers=HEADERS, timeout=8,
+            timeout=8,
         )
         evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
     except Exception:
@@ -1167,6 +1580,7 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
                     "param": parsed[1],
                     "token": toks[0],
                     "market_id": str(m.get("id", "")),
+                    "game_start_utc": _extract_game_start(m, ev),
                 })
             if len(mkts) >= 24:
                 break
@@ -1186,6 +1600,8 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
                 books[futs[fut]] = v
                 if clv_mids is not None:
                     clv_mids[futs[fut]] = v["mid"]
+                if live_books is not None:
+                    live_books[futs[fut]] = v
 
     modeled = []
     shadow_candidates = []
@@ -1193,6 +1609,21 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
 
     for g in games:
         linked = [{**m, **books[m["token"]]} for m in g["mkts"] if m["token"] in books]
+        if pinn_pool is not None:
+            for x in linked:
+                if x["spread"] <= MAX_SPREAD and x["depth_2c"] >= MIN_DEPTH_2C_USD:
+                    m_px = round(min(x["bid"] + 0.01, x["ask"] - 0.01), 3) if x["spread"] >= 0.02 else x["bid"]
+                    if m_px > 0:
+                        pinn_pool.append({
+                            "sport": "NBA (shadow)", "event": g["event"], "pick": x["question"],
+                            "market_kind": x["kind"], "line": x["param"],
+                            "entry_bid": x["bid"], "entry_mid": x["mid"], "entry_ask": x["ask"],
+                            "exec_price": m_px, "asks": x.get("asks") or [],
+                            "depth_2c_usd": x["depth_2c"], "spread": x["spread"],
+                            "market_id": x.get("market_id", ""), "token_id": x.get("token", ""),
+                            "game_start_utc": x.get("game_start_utc", ""),
+                        })
+
         anchors = [x for x in linked if x["spread"] <= 0.04 and x["depth_2c"] >= 100.0 and 0.10 <= x["mid"] <= 0.90]
         margin_anchors = [x for x in anchors if x["kind"] in ("team0_ml", "home_spread", "away_spread")]
         total_anchors = [x for x in anchors if x["kind"] == "over"]
@@ -1248,6 +1679,7 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+
                 def _nba_alt(use_norm: bool, df_m: float, df_t: float) -> float:
                     if use_norm:
                         if x["kind"] == "team0_ml":
@@ -1272,32 +1704,12 @@ def scan_nba_polymarket_shadow(state, clv_mids=None):
                 p_b = _nba_alt(True, 0.0, 0.0)
                 p_c = _nba_alt(False, 5.0, 8.0)
                 p_d = _nba_alt(False, 15.0, 20.0)
-                shadow_candidates.append({
-                    "date_utc": today_str,
-                    "sport": "NBA (shadow)",
-                    "event": g["event"],
-                    "pick": x["question"],
-                    "market_kind": x["kind"],
-                    "line": x["param"],
-                    "exec_price": maker_px,
-                    "fair_p_pct": round(fair_p * 100.0, 1),
-                    "adj_p_pct": round(adj_p * 100.0, 1),
-                    "ev_adj_pct": round(ev_m * 100.0, 2),
-                    "blocked_by": ",".join(tags),
-                    "depth_2c_usd": x["depth_2c"],
-                    "spread": x["spread"],
-                    "market_id": x.get("market_id", ""),
-                    "token_id": x.get("token", ""),
-                    "status": "SHADOW_OPEN",
-                    "outcome_win": "",
-                    "pnl_per_usd": "",
-                    "p_model_b_pct": round(p_b * 100.0, 1),
-                    "p_model_c_pct": round(p_c * 100.0, 1),
-                    "p_model_d_pct": round(p_d * 100.0, 1),
-                    "model_b_name": "Norm",
-                    "model_c_name": "T5_8",
-                    "model_d_name": "T15",
-                })
+                shadow_candidates.append(
+                    _build_shadow_dict(
+                        today_str, "NBA (shadow)", g["event"], x, maker_px, fair_p, adj_p, ev_m,
+                        ",".join(tags), p_b, p_c, p_d, "Norm", "T5_8", "T15",
+                    )
+                )
 
     return modeled, shadow_candidates
 
@@ -1316,7 +1728,7 @@ def _fb_us_margin_pmf(mu_margin: float, sigma_margin: float, league: str = "nfl"
     for idx, val in enumerate(_FB_US_GRID):
         aval = int(abs(val))
         if aval == 0:
-            w[idx] = 0.0  # OT removes ties in shadow probability approximation
+            w[idx] = 0.0
         elif aval in mults:
             w[idx] *= mults[aval]
     s = w.sum()
@@ -1354,13 +1766,13 @@ def _parse_fb_us_market(question: str, team0: str, team1: str):
     return None
 
 
-def scan_football_us_shadow(tag: str, state, clv_mids=None):
+def scan_football_us_shadow(tag: str, state, clv_mids=None, live_books=None):
     """Scan liquid NFL/CFB main lines via key-number-adjusted margin PMF in SHADOW MODE only."""
     try:
-        r = requests.get(
+        r = _http_session().get(
             "https://gamma-api.polymarket.com/events",
             params={"active": "true", "closed": "false", "tag_slug": tag, "limit": 12, "order": "volume24hr", "ascending": "false"},
-            headers=HEADERS, timeout=8,
+            timeout=8,
         )
         evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
     except Exception:
@@ -1393,6 +1805,7 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
                     "param": parsed[1],
                     "token": toks[0],
                     "market_id": str(m.get("id", "")),
+                    "game_start_utc": _extract_game_start(m, ev),
                 })
             if len(mkts) >= 24:
                 break
@@ -1412,6 +1825,8 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
                 books[futs[fut]] = v
                 if clv_mids is not None:
                     clv_mids[futs[fut]] = v["mid"]
+                if live_books is not None:
+                    live_books[futs[fut]] = v
 
     modeled, shadow_cands = [], []
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -1479,6 +1894,7 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+
                 def _fbus_norm() -> float:
                     if x["kind"] == "team0_ml":
                         return float(norm.cdf(0.0, loc=mu_margin, scale=sigma_margin))
@@ -1514,32 +1930,12 @@ def scan_football_us_shadow(tag: str, state, clv_mids=None):
                 p_b = _fbus_norm()
                 p_c = _fb_us_prob(x["kind"], x["param"], pmf_hi, mu_total, sigma_total)
                 p_d = _fbus_t8()
-                shadow_cands.append({
-                    "date_utc": today_str,
-                    "sport": sport_name,
-                    "event": g["event"],
-                    "pick": x["question"],
-                    "market_kind": x["kind"],
-                    "line": x["param"],
-                    "exec_price": maker_px,
-                    "fair_p_pct": round(fair_p * 100.0, 1),
-                    "adj_p_pct": round(adj_p * 100.0, 1),
-                    "ev_adj_pct": round(ev_m * 100.0, 2),
-                    "blocked_by": ",".join(tags),
-                    "depth_2c_usd": x["depth_2c"],
-                    "spread": x["spread"],
-                    "market_id": x.get("market_id", ""),
-                    "token_id": x.get("token", ""),
-                    "status": "SHADOW_OPEN",
-                    "outcome_win": "",
-                    "pnl_per_usd": "",
-                    "p_model_b_pct": round(p_b * 100.0, 1),
-                    "p_model_c_pct": round(p_c * 100.0, 1),
-                    "p_model_d_pct": round(p_d * 100.0, 1),
-                    "model_b_name": "Norm",
-                    "model_c_name": "KeyHi",
-                    "model_d_name": "T8",
-                })
+                shadow_cands.append(
+                    _build_shadow_dict(
+                        today_str, sport_name, g["event"], x, maker_px, fair_p, adj_p, ev_m,
+                        ",".join(tags), p_b, p_c, p_d, "Norm", "KeyHi", "T8",
+                    )
+                )
 
     return modeled, shadow_cands
 
@@ -1608,14 +2004,13 @@ def _parse_mlb_market(question: str, team0: str, team1: str):
     return None
 
 
-def scan_mlb_shadow(state, clv_mids=None):
-    """Scan MLB games (when in season) via overdispersed Negative Binomial + extra-innings shift in SHADOW MODE.
-    No-op in off-season (returns [], [] immediately when no future 'vs.' games exist)."""
+def scan_mlb_shadow(state, clv_mids=None, live_books=None):
+    """Scan MLB games (when in season) via overdispersed Negative Binomial + extra-innings shift in SHADOW MODE."""
     try:
-        r = requests.get(
+        r = _http_session().get(
             "https://gamma-api.polymarket.com/events",
             params={"active": "true", "closed": "false", "tag_slug": "mlb", "limit": 20, "order": "volume24hr", "ascending": "false"},
-            headers=HEADERS, timeout=8,
+            timeout=8,
         )
         evs = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
     except Exception:
@@ -1648,6 +2043,7 @@ def scan_mlb_shadow(state, clv_mids=None):
                     "param": parsed[1],
                     "token": toks[0],
                     "market_id": str(m.get("id", "")),
+                    "game_start_utc": _extract_game_start(m, ev),
                 })
             if len(mkts) >= 20:
                 break
@@ -1667,6 +2063,8 @@ def scan_mlb_shadow(state, clv_mids=None):
                 books[futs[fut]] = v
                 if clv_mids is not None:
                     clv_mids[futs[fut]] = v["mid"]
+                if live_books is not None:
+                    live_books[futs[fut]] = v
 
     modeled, shadow_cands = [], []
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -1706,6 +2104,7 @@ def scan_mlb_shadow(state, clv_mids=None):
                     tags.append(f"px>{MAX_PRICE}")
                 if ev_m < MIN_EV_MAKER_ADJ:
                     tags.append(f"ev<{MIN_EV_MAKER_ADJ*100:.0f}%")
+
                 def _mlb_alt(mode: str) -> float:
                     ks = np.arange(0, 19)
                     if mode == "nb28":
@@ -1732,32 +2131,12 @@ def scan_mlb_shadow(state, clv_mids=None):
                 p_b = _mlb_alt("pois_ei")
                 p_c = _mlb_alt("nb28")
                 p_d = _mlb_alt("pois")
-                shadow_cands.append({
-                    "date_utc": today_str,
-                    "sport": "MLB (shadow)",
-                    "event": g["event"],
-                    "pick": x["question"],
-                    "market_kind": x["kind"],
-                    "line": x["param"],
-                    "exec_price": maker_px,
-                    "fair_p_pct": round(fair_p * 100.0, 1),
-                    "adj_p_pct": round(adj_p * 100.0, 1),
-                    "ev_adj_pct": round(ev_m * 100.0, 2),
-                    "blocked_by": ",".join(tags),
-                    "depth_2c_usd": x["depth_2c"],
-                    "spread": x["spread"],
-                    "market_id": x.get("market_id", ""),
-                    "token_id": x.get("token", ""),
-                    "status": "SHADOW_OPEN",
-                    "outcome_win": "",
-                    "pnl_per_usd": "",
-                    "p_model_b_pct": round(p_b * 100.0, 1),
-                    "p_model_c_pct": round(p_c * 100.0, 1),
-                    "p_model_d_pct": round(p_d * 100.0, 1),
-                    "model_b_name": "PoisEI",
-                    "model_c_name": "NB28",
-                    "model_d_name": "PoisP",
-                })
+                shadow_cands.append(
+                    _build_shadow_dict(
+                        today_str, "MLB (shadow)", g["event"], x, maker_px, fair_p, adj_p, ev_m,
+                        ",".join(tags), p_b, p_c, p_d, "PoisEI", "NB28", "PoisP",
+                    )
+                )
 
     return modeled, shadow_cands
 
@@ -1867,43 +2246,44 @@ def scan_nba_rebounds_watchlist(bankroll: float):
 
 def print_status():
     st = read_bankroll_state()
-    print("=== Sports EV Lab — Real-World Ledger Status ===")
+    print("=== Sports EV Lab — Real-World Ledger Status (v2 Paper Realista) ===")
     print(f"Ledger:         {LEDGER_PATH}")
     print(f"Bankroll (net): ${st['bankroll']:.2f} (Depósito ${GROSS_DEPOSIT_USD:.2f} − {FX_ONRAMP_DRAG_PCT:.0f}% FX/rede = ${START_BANKROLL:.2f} | Peak: ${st['peak']:.2f})")
-    print(f"Current DD:     {st['dd_pct']:.2f}% (Stop-DD limit: {STOP_DD_PCT:.0f}%)")
-    print(f"Open/Fill/Setl: {st['n_open']} open | {st['n_pending']} filled | {st['n_settled']} settled | {st['n_expired']} expired")
+    print(f"Current DD:     {st['dd_pct']:.2f}% (Max DD: {st['max_dd_pct']:.2f}% | Stop-DD limit: {STOP_DD_PCT:.0f}%)")
+    print(f"Open/Fill/Setl: {st['n_open']} open | {st['n_pending']} filled | {st['n_settled']} settled | {st['n_expired']} expired (GTD pré-jogo)")
     print(f"Fill Rate:      {st['fill_rate_pct']:.1f}% | Adverse Fills: {st['n_adverse']} | Realized ROI: {st['roi_pct']:+.2f}%")
     print(f"Today exposure: ${st['today_exposure']:.2f} / ${st['bankroll']*MAX_DAILY_PCT:.2f} ({st['today_orders']}/{MAX_DAILY_ORDERS} orders)")
     print(f"Open exposure:  ${st['open_exposure']:.2f} / ${st['bankroll']*MAX_TOTAL_EXPOSURE_PCT:.2f} ({st['open_orders_total']}/{MAX_TOTAL_OPEN_ORDERS} active across all days)")
     print(f"Status:         {'PAUSED (STOP-DD HIT)' if st['paused'] else 'ACTIVE'}")
 
-    ensure_ledger()
+    ensure_ledger(allow_v2_reset=False)
     df = pd.read_csv(LEDGER_PATH)
     if df.empty:
-        print("\nNenhuma ordem registrada ainda.")
-        return
+        print("\nNenhuma ordem registrada ainda na banca principal (fase v2 recém-iniciada).")
+    else:
+        sections = [
+            ("ABERTAS (aguardando fill CLOB pré-jogo)", ["OPEN_ORDER"]),
+            ("PREENCHIDAS PRÉ-JOGO (aguardando resultado)", ["PENDING"]),
+            ("LIQUIDADAS (WIN / LOSS)", ["WIN", "LOSS"]),
+            ("CANCELADAS NO KICKOFF SEM FILL (GTD)", ["EXPIRED_UNFILLED"]),
+        ]
+        for title, statuses in sections:
+            sub = df[df["status"].isin(statuses)]
+            if sub.empty:
+                continue
+            print(f"\n--- {title} ({len(sub)}) ---")
+            for _, r in sub.iterrows():
+                pnl = pd.to_numeric(r.get("pnl_usd", 0.0), errors="coerce")
+                pnl = 0.0 if pd.isna(pnl) else float(pnl)
+                ev = pd.to_numeric(r.get("ev_adj_pct", 0.0), errors="coerce")
+                ev = 0.0 if pd.isna(ev) else float(ev)
+                adv = " [ADVERSE]" if str(r.get("adverse_flag", "0")) in ("1", "1.0") else ""
+                print(
+                    f"  [{r['date_utc']}] {r['status']}{adv} | {r['event']} | {r['pick']} "
+                    f"@ {float(r['exec_price']):.2f} | EV {ev:+.1f}% | Stake ${float(r['stake_usd']):.2f} | PnL ${pnl:+.2f}"
+                )
 
-    sections = [
-        ("ABERTAS (aguardando fill no book)", ["OPEN_ORDER"]),
-        ("PREENCHIDAS (aguardando resultado)", ["PENDING"]),
-        ("LIQUIDADAS (WIN / LOSS)", ["WIN", "LOSS"]),
-        ("EXPIRADAS SEM FILL", ["EXPIRED_UNFILLED"]),
-    ]
-    for title, statuses in sections:
-        sub = df[df["status"].isin(statuses)]
-        if sub.empty:
-            continue
-        print(f"\n--- {title} ({len(sub)}) ---")
-        for _, r in sub.iterrows():
-            pnl = pd.to_numeric(r.get("pnl_usd", 0.0), errors="coerce")
-            pnl = 0.0 if pd.isna(pnl) else float(pnl)
-            ev = pd.to_numeric(r.get("ev_adj_pct", 0.0), errors="coerce")
-            ev = 0.0 if pd.isna(ev) else float(ev)
-            adv = " [ADVERSE]" if str(r.get("adverse_flag", "0")) in ("1", "1.0") else ""
-            print(
-                f"  [{r['date_utc']}] {r['status']}{adv} | {r['event']} | {r['pick']} "
-                f"@ {float(r['exec_price']):.2f} | EV {ev:+.1f}% | Stake ${float(r['stake_usd']):.2f} | PnL ${pnl:+.2f}"
-            )
+    simulate_and_print_paper_portfolios(print_out=True)
     print_shadow_summary()
     print_ab_scoreboard()
     print_pinn_summary()
@@ -1911,7 +2291,7 @@ def print_status():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--status", action="store_true", help="Show paper-trade ledger & drawdown status")
+    parser.add_argument("--status", action="store_true", help="Show paper-trade ledger, 7 isolated $100 portfolios & status")
     parser.add_argument("--ab", action="store_true", help="Show paired A/B/C/D model tournament scoreboard")
     args = parser.parse_args()
     if args.status:
@@ -1922,125 +2302,153 @@ def main():
         return
 
     t_start = time.time()
-    n_filled, n_expired, n_adverse = check_open_maker_orders()
+    # One-time archive of old v1 CSVs into data/archive_v1/ and clean reset to v2 realistic schema
+    ensure_v2_realistic_reset()
+    st_init = read_bankroll_state()
+
+    clv_mids = {}
+    live_books = {}
+    pinn_pool = []
+
+    # 1. Scan all live pre-kickoff Polymarket sports books first (populates live_books & clv_mids once!)
+    modeled, approved, flagged, shadow_candidates = scan_football_polymarket(
+        st_init, clv_mids=clv_mids, live_books=live_books, pinn_pool=pinn_pool
+    )
+    nhl_modeled, nhl_approved, nhl_flagged, nhl_shadow_cands = scan_nhl_polymarket(
+        st_init, clv_mids=clv_mids, live_books=live_books
+    )
+    nba_modeled, nba_shadow_cands = scan_nba_polymarket_shadow(
+        st_init, clv_mids=clv_mids, live_books=live_books, pinn_pool=pinn_pool
+    )
+    nfl_modeled, nfl_shadow_cands = scan_football_us_shadow(
+        "nfl", st_init, clv_mids=clv_mids, live_books=live_books
+    )
+    cfb_modeled, cfb_shadow_cands = scan_football_us_shadow(
+        "cfb", st_init, clv_mids=clv_mids, live_books=live_books
+    )
+    mlb_modeled, mlb_shadow_cands = scan_mlb_shadow(
+        st_init, clv_mids=clv_mids, live_books=live_books
+    )
+
+    # 2. Check fills/GTD-expirations/resolutions on PREVIOUSLY resting orders BEFORE appending new orders
+    #    (zero same-tick self-fills + zero duplicate CLOB requests for active pre-match tokens!)
+    n_filled, n_expired, n_adverse = check_open_maker_orders(live_books=live_books)
     n_settled_now = auto_settle_pending()
-    sh_settled_now, sh_open, sh_settled_total = auto_settle_shadow()
+    sh_settled_now, sh_active, sh_settled_total, clv_updated = update_and_settle_shadow(
+        clv_mids=clv_mids, live_books=live_books
+    )
     st = read_bankroll_state()
-    print(f"=== Sports EV Lab — Daily Real-World Scanner ({datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}) ===")
+
+    print(f"=== Sports EV Lab — Daily Real-World Scanner v2 ({datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}) ===")
     if n_filled or n_expired or n_settled_now or sh_settled_now:
-        print(f"Ciclo CLOB: {n_filled} filled ({n_adverse} adverse) | {n_expired} expired | {n_settled_now} liquidados | shadow: {sh_settled_now} liquidados")
-    print(f"Bankroll (net -4% FX): ${st['bankroll']:.2f} | DD: {st['dd_pct']:.2f}% | Stop-DD: {STOP_DD_PCT:.0f}% | FillRate: {st['fill_rate_pct']:.1f}% | Status: {'PAUSED' if st['paused'] else 'ACTIVE'}\n")
+        print(
+            f"Ciclo CLOB pré-jogo: {n_filled} filled ({n_adverse} adverse) | {n_expired} GTD expired | "
+            f"{n_settled_now} liquidados | shadow Maker: {sh_settled_now} liquidados"
+        )
+    print(
+        f"Bankroll (net -4% FX): ${st['bankroll']:.2f} | DD: {st['dd_pct']:.2f}% | Stop-DD: {STOP_DD_PCT:.0f}% | "
+        f"FillRate: {st['fill_rate_pct']:.1f}% | Status: {'PAUSED' if st['paused'] else 'ACTIVE'}\n"
+    )
 
     if st["paused"]:
         print("STOP-DRAWDOWN TRIGGERED — No new entries allowed until manual model review.")
         return
 
-    # Collect live pre-kickoff mid prices (zero extra API calls) to track CLV in shadow_log.csv
-    clv_mids = {}
-
-    # 1. Global Football Dixon-Coles Inversion on Polymarket
-    modeled, approved, flagged, shadow_candidates = scan_football_polymarket(st, clv_mids=clv_mids)
+    # 3. Append new shadow resting orders (SHADOW_ORDER — must fill on CLOB in a future pre-kickoff cycle!)
     sh_added = append_shadow_candidates(shadow_candidates)
-    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 17 ligas/copas principais, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
+    print(f"[1] POLYMARKET FUTEBOL GLOBAL (Dixon-Coles, 17 ligas/copas, |spread| <= {MAX_ABS_SPREAD_LINE}, >= {MIN_ANCHORS} âncoras, spread <= {MAX_SPREAD}, haircut -{PROB_HAIRCUT*100:.1f}pp, band {MIN_PRICE}-{MAX_PRICE}):")
     print(f"    Jogos qualificados analisados: {len(modeled)}")
-    print(f"    Shadow Log (EV>0% sem afetar banca): +{sh_added} novos | {sh_open + sh_added} abertos | {sh_settled_total} liquidados")
+    print(f"    Shadow Realista (ordens GTD pré-jogo): +{sh_added} novas | {sh_active + sh_added} ativas | {sh_settled_total} fills liquidados")
     for m in modeled:
         print(f"      - {m['event']} [{m['tag']}] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
 
-    # 2. NHL OT-Shift Poisson Inversion on Polymarket (SHADOW MODE -> shadow_log.csv only)
-    nhl_modeled, nhl_approved, nhl_flagged, nhl_shadow_cands = scan_nhl_polymarket(st, clv_mids=clv_mids)
     nhl_sh_added = append_shadow_candidates(nhl_shadow_cands)
-    print(f"\n[2] POLYMARKET NHL (OT-Shift Poisson) — MODO SHADOW (shadow_log.csv):")
-    print(f"    Jogos qualificados analisados: {len(nhl_modeled)} | Alertas >=3%: {len(nhl_approved)} | Shadow EV>0%: {len(nhl_shadow_cands)} (+{nhl_sh_added} novos)")
+    print(f"\n[2] POLYMARKET NHL (OT-Shift Poisson) — PAPER SHADOW REALISTA:")
+    print(f"    Jogos qualificados analisados: {len(nhl_modeled)} | Alertas >=3%: {len(nhl_approved)} | Ordens EV>0%: {len(nhl_shadow_cands)} (+{nhl_sh_added} novas)")
     for m in nhl_modeled:
         print(f"      - {m['event']} [nhl] -> λ={m['lh']:.2f}/{m['la']:.2f} ({m['n_anchors']} âncoras)")
 
-    # 2b. NBA Main Lines Student-t Inversion on Polymarket (SHADOW MODE -> shadow_log.csv only)
-    nba_modeled, nba_shadow_cands = scan_nba_polymarket_shadow(st, clv_mids=clv_mids)
     nba_sh_added = append_shadow_candidates(nba_shadow_cands)
-    print(f"\n[2b] POLYMARKET NBA (linhas principais, Student-t df={NBA_MARGIN_DF:.0f}/{NBA_TOTAL_DF:.0f}) — MODO SHADOW (shadow_log.csv):")
-    print(f"    Jogos qualificados analisados: {len(nba_modeled)} | Candidatos EV>0%: {len(nba_shadow_cands)} (+{nba_sh_added} novos)")
+    print(f"\n[2b] POLYMARKET NBA (Student-t df={NBA_MARGIN_DF:.0f}/{NBA_TOTAL_DF:.0f}) — PAPER SHADOW REALISTA:")
+    print(f"    Jogos qualificados analisados: {len(nba_modeled)} | Ordens EV>0%: {len(nba_shadow_cands)} (+{nba_sh_added} novas)")
     for m in nba_modeled:
         print(f"      - {m['event']} [nba] -> margin_home={m['mu_margin_home']:+.1f} (σ={m['sigma_margin']:.1f}) | total={m['mu_total']:.1f} (σ={m['sigma_total']:.1f}) ({m['n_anchors']} âncoras)")
 
-    # 2c. NFL Main Lines Key-Number PMF on Polymarket (SHADOW MODE -> shadow_log.csv only)
-    nfl_modeled, nfl_shadow_cands = scan_football_us_shadow("nfl", st, clv_mids=clv_mids)
     nfl_sh_added = append_shadow_candidates(nfl_shadow_cands)
-    print(f"\n[2c] POLYMARKET NFL (key-numbers 3/7/10/14) — MODO SHADOW (shadow_log.csv):")
-    print(f"    Jogos qualificados analisados: {len(nfl_modeled)} | Candidatos EV>0%: {len(nfl_shadow_cands)} (+{nfl_sh_added} novos)")
+    print(f"\n[2c] POLYMARKET NFL (key-numbers 3/7/10/14) — PAPER SHADOW REALISTA:")
+    print(f"    Jogos qualificados analisados: {len(nfl_modeled)} | Ordens EV>0%: {len(nfl_shadow_cands)} (+{nfl_sh_added} novas)")
     for m in nfl_modeled:
         print(f"      - {m['event']} [nfl] -> margin_home={m['mu_margin_home']:+.1f} (σ={m['sigma_margin']:.1f}) | total={m['mu_total']:.1f} ({m['n_anchors']} âncoras)")
 
-    # 2d. CFB Main Lines Key-Number PMF on Polymarket (SHADOW MODE -> shadow_log.csv only)
-    cfb_modeled, cfb_shadow_cands = scan_football_us_shadow("cfb", st, clv_mids=clv_mids)
     cfb_sh_added = append_shadow_candidates(cfb_shadow_cands)
-    print(f"\n[2d] POLYMARKET CFB (key-numbers 3/7/10/14) — MODO SHADOW (shadow_log.csv):")
-    print(f"    Jogos qualificados analisados: {len(cfb_modeled)} | Candidatos EV>0%: {len(cfb_shadow_cands)} (+{cfb_sh_added} novos)")
+    print(f"\n[2d] POLYMARKET CFB (key-numbers 3/7/10/14) — PAPER SHADOW REALISTA:")
+    print(f"    Jogos qualificados analisados: {len(cfb_modeled)} | Ordens EV>0%: {len(cfb_shadow_cands)} (+{cfb_sh_added} novas)")
     for m in cfb_modeled:
         print(f"      - {m['event']} [cfb] -> margin_home={m['mu_margin_home']:+.1f} (σ={m['sigma_margin']:.1f}) | total={m['mu_total']:.1f} ({m['n_anchors']} âncoras)")
 
-    # 2e. MLB Runs Negative Binomial + extra-innings shift (auto-activates in 2027 season -> shadow_log.csv)
-    mlb_modeled, mlb_shadow_cands = scan_mlb_shadow(st, clv_mids=clv_mids)
     mlb_sh_added = append_shadow_candidates(mlb_shadow_cands)
     if mlb_modeled:
-        print(f"\n[2e] POLYMARKET MLB (NegBin + extra-innings) — MODO SHADOW (shadow_log.csv):")
-        print(f"    Jogos qualificados analisados: {len(mlb_modeled)} | Candidatos EV>0%: {len(mlb_shadow_cands)} (+{mlb_sh_added} novos)")
+        print(f"\n[2e] POLYMARKET MLB (NegBin + extra-innings) — PAPER SHADOW REALISTA:")
+        print(f"    Jogos qualificados analisados: {len(mlb_modeled)} | Ordens EV>0%: {len(mlb_shadow_cands)} (+{mlb_sh_added} novas)")
     else:
         print(f"\n[2e] POLYMARKET MLB — aguardando início da temporada (0 jogos futuros)")
 
-    clv_updated = update_shadow_clv(clv_mids)
-    print(f"    CLV atualizado em {clv_updated} linhas pré-jogo no shadow_log.csv")
+    print(f"    CLV honesto (mid-to-mid) atualizado em {clv_updated} ordens pré-jogo no shadow_log.csv")
 
-    # 2f. Pinnacle (PinnFeed) no-vig vs Polymarket shadow comparison (strictly isolated)
-    pinn_enabled, pinn_matched, pinn_added = scan_pinnacle_shadow(
-        shadow_candidates + nba_shadow_cands, clv_mids=clv_mids
+    # 2f. Pinnacle (PinnFeed) no-vig vs ALL liquid Football + NBA markets (check existing orders BEFORE adding new!)
+    pinn_setl_now, pinn_active, pinn_setl_total = update_and_settle_pinn_shadow(
+        clv_mids=clv_mids, live_books=live_books
     )
+    pinn_enabled, pinn_matched, pinn_added = scan_pinnacle_shadow(pinn_pool, clv_mids=clv_mids)
     if pinn_enabled:
-        pinn_setl_now, pinn_open, pinn_setl_total = update_and_settle_pinn_shadow(clv_mids=clv_mids)
         print(
-            f"\n[2f] PINNACLE (PinnFeed) vs POLYMARKET — MODO SHADOW (pinnacle_shadow.csv): "
-            f"{pinn_matched} mercados casados | +{pinn_added} novos | {pinn_open} abertos | "
-            f"{pinn_setl_total} liquidados (+{pinn_setl_now} agora)"
+            f"\n[2f] PINNACLE (PinnFeed) vs POLYMARKET — PAPER SHADOW REALISTA (pinnacle_shadow.csv): "
+            f"{pinn_matched} mercados líquidos casados (Futebol+NBA) | +{pinn_added} novas ordens | "
+            f"{pinn_active + pinn_added} ativas | {pinn_setl_total} fills liquidados (+{pinn_setl_now} agora)"
         )
     else:
         print("\n[2f] PINNACLE (PinnFeed) — aguardando chave local (PINNFEED_API_KEY ou pinnfeed_key.txt)")
 
     all_flagged = flagged + nhl_flagged
 
-    # Log ONLY calibrated Global Football signals as OPEN_ORDER (must cross/fill on CLOB later!)
+    # 4. Log ONLY calibrated Global Football signals as OPEN_ORDER (strict GTD pre-kickoff, max 1 per fixture!)
     rem_exp = max(0.0, st["bankroll"] * MAX_DAILY_PCT - st["today_exposure"])
     rem_orders = max(0, MAX_DAILY_ORDERS - st["today_orders"])
     rem_total_exp = max(0.0, st["bankroll"] * MAX_TOTAL_EXPOSURE_PCT - st["open_exposure"])
     rem_total_orders = max(0, MAX_TOTAL_OPEN_ORDERS - st["open_orders_total"])
-    active_events = {k.split("|")[1] for k in st["existing_keys"] if "|" in k}
     logged = []
     for rec in approved:
-        key = f"{rec['date_utc']}|{rec['event']}|{rec['pick']}"
+        ep_key = f"{rec['event']}|{rec['pick']}"
+        mid_id = str(rec.get("market_id", "")).strip()
+        kday = str(rec.get("game_start_utc", ""))[:10]
+        fix_key = f"{kday if len(kday) == 10 else rec['date_utc']}|{rec['event']}"
         if (
-            key in st["existing_keys"]
+            ep_key in st["existing_keys"]
+            or (mid_id and mid_id in st["existing_mids"])
+            or fix_key in st["existing_fixtures"]
             or rem_orders <= 0
             or rem_total_orders <= 0
             or rec["stake_usd"] > rem_exp
             or rec["stake_usd"] > rem_total_exp
         ):
             continue
-        if rec["event"] in active_events:
-            continue
         with open(LEDGER_PATH, "a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow([rec[c] for c in LEDGER_COLS[:-2]] + ["OPEN_ORDER", "0.00"])
-        st["existing_keys"].add(key)
-        active_events.add(rec["event"])
+        st["existing_keys"].add(ep_key)
+        if mid_id:
+            st["existing_mids"].add(mid_id)
+        st["existing_fixtures"].add(fix_key)
         rem_exp -= rec["stake_usd"]
         rem_orders -= 1
         rem_total_exp -= rec["stake_usd"]
         rem_total_orders -= 1
         logged.append(rec)
         send_telegram(
-            f"ORDEM ABERTA (MAKER 0%) [{rec['sport']}]\n"
+            f"ORDEM ABERTA GTD PRÉ-JOGO (MAKER 0%) [{rec['sport']}]\n"
             f"{rec['event']}\n"
             f"{rec['pick']} @ {rec['exec_price']:.2f} (odd {rec['eff_odd']:.2f})\n"
             f"Fair {rec['fair_p_pct']:.1f}% -> Adj {rec['adj_p_pct']:.1f}% | EV {rec['ev_adj_pct']:+.2f}%\n"
-            f"Stake: ${rec['stake_usd']:.2f} ({rec['shares']:.1f} sh) — aguardando fill real no book"
+            f"Stake: ${rec['stake_usd']:.2f} ({rec['shares']:.1f} sh) — cancela no kickoff se não pegar fill"
         )
 
     print(f"\n    SINAIS FUTEBOL APROVADOS (EV_Maker ajustado >= +{MIN_EV_MAKER_ADJ*100:.0f}%): {len(approved)} | Novos registrados: {len(logged)}")
@@ -2049,7 +2457,10 @@ def main():
     if all_flagged:
         print(f"    Bloqueados por FLAG_NEWS_CHECK (EV > +{MAX_SANITY_EV*100:.0f}%): {len(all_flagged)}")
 
-    # 3. NBA Player Rebounds watchlist for manual .bet.br odds check
+    # 5. Print live table of 7 isolated $100 ($96.00 net) realistic paper portfolios
+    portfolios_100 = simulate_and_print_paper_portfolios(print_out=True)
+
+    # 6. NBA Player Rebounds watchlist for manual .bet.br odds check
     nba_watch = scan_nba_rebounds_watchlist(st["bankroll"])
     print(f"\n[3] WATCHLIST NBA REBOTES (PAPER TRADING em casas .bet.br — conferir odd real >= Min Odd):")
     for w in nba_watch:
@@ -2059,7 +2470,9 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({
             "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-            "bankroll_state": {k: v for k, v in st.items() if k != "existing_keys"},
+            "schema_version": "v2_realistic_gtd",
+            "bankroll_state": {k: v for k, v in st.items() if not isinstance(v, set)},
+            "paper_portfolios_100usd": portfolios_100,
             "football_modeled": modeled,
             "football_approved_maker": approved,
             "nhl_modeled": nhl_modeled,
@@ -2073,6 +2486,7 @@ def main():
             "cfb_shadow_count": len(cfb_shadow_cands),
             "mlb_modeled": mlb_modeled,
             "mlb_shadow_count": len(mlb_shadow_cands),
+            "pinnacle_matched_count": pinn_matched,
             "flagged_news": all_flagged,
             "nba_betbr_watchlist": nba_watch,
         }, f, indent=2, ensure_ascii=False)
@@ -2081,3 +2495,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
