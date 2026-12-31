@@ -49,6 +49,12 @@ from sklearn.linear_model import PoissonRegressor, Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from pinnacle_bridge import (
+    print_pinn_summary,
+    scan_pinnacle_shadow,
+    update_and_settle_pinn_shadow,
+)
+
 warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).parent
@@ -1900,6 +1906,7 @@ def print_status():
             )
     print_shadow_summary()
     print_ab_scoreboard()
+    print_pinn_summary()
 
 
 def main():
@@ -1983,6 +1990,20 @@ def main():
 
     clv_updated = update_shadow_clv(clv_mids)
     print(f"    CLV atualizado em {clv_updated} linhas pré-jogo no shadow_log.csv")
+
+    # 2f. Pinnacle (PinnFeed) no-vig vs Polymarket shadow comparison (strictly isolated)
+    pinn_enabled, pinn_matched, pinn_added = scan_pinnacle_shadow(
+        shadow_candidates + nba_shadow_cands, clv_mids=clv_mids
+    )
+    if pinn_enabled:
+        pinn_setl_now, pinn_open, pinn_setl_total = update_and_settle_pinn_shadow(clv_mids=clv_mids)
+        print(
+            f"\n[2f] PINNACLE (PinnFeed) vs POLYMARKET — MODO SHADOW (pinnacle_shadow.csv): "
+            f"{pinn_matched} mercados casados | +{pinn_added} novos | {pinn_open} abertos | "
+            f"{pinn_setl_total} liquidados (+{pinn_setl_now} agora)"
+        )
+    else:
+        print("\n[2f] PINNACLE (PinnFeed) — aguardando chave local (PINNFEED_API_KEY ou pinnfeed_key.txt)")
 
     all_flagged = flagged + nhl_flagged
 

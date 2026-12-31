@@ -40,7 +40,7 @@ python daily_scanner.py
 
 where git >nul 2>nul
 if not errorlevel 1 (
-    git add data/paper_trades_v3.csv data/shadow_log.csv results/daily_scan_latest.json >nul 2>nul
+    git add data/paper_trades_v3.csv data/shadow_log.csv data/pinnacle_shadow.csv results/daily_scan_latest.json >nul 2>nul
     git diff --cached --quiet
     if errorlevel 1 (
         git commit -m "chore: pc scan %date% %time%" >nul 2>nul
