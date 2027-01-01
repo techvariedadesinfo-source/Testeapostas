@@ -144,24 +144,36 @@ def compute_taker_eff_px(asks: list, fallback_ask: float, target_usd: float = 2.
     return round(min(0.999, vwap + fee_per_share), 4)
 
 
-def _norm(s: str, is_nba: bool = False) -> str:
-    n = re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip()
+def _norm(s: str, is_nba: bool = False, is_ncaab: bool = False) -> str:
+    n = re.sub(r"[^a-z0-9& ]+", " ", s.lower()).strip()
     n = re.sub(r"\s+", " ", n)
+    if is_ncaab:
+        # Normalize common PinnFeed college abbreviations ("New Mexico St" -> "New Mexico State")
+        n = re.sub(r"\bst\b", "state", n)
     if is_nba and n in _NBA_CANON:
         return _NBA_CANON[n]
     return n
 
 
-def _team_sim(a: str, b: str, is_nba: bool = False) -> float:
-    na, nb = _norm(a, is_nba=is_nba), _norm(b, is_nba=is_nba)
+def _team_sim(a: str, b: str, is_nba: bool = False, is_ncaab: bool = False) -> float:
+    na, nb = _norm(a, is_nba=is_nba, is_ncaab=is_ncaab), _norm(b, is_nba=is_nba, is_ncaab=is_ncaab)
     if not na or not nb:
         return 0.0
     if na == nb:
         return 1.0
     ta = {w for w in na.split() if w not in _STOP and len(w) > 1}
     tb = {w for w in nb.split() if w not in _STOP and len(w) > 1}
+    if is_ncaab:
+        # Never collide "Michigan" with "Michigan State", "Texas" with "Texas Tech/A&M", etc.
+        for qual in ("state", "tech", "a&m", "southern", "northern", "eastern", "western", "central"):
+            if (qual in ta) != (qual in tb):
+                return 0.15
     jacc = (len(ta & tb) / len(ta | tb)) if (ta and tb) else 0.0
-    return max(jacc, SequenceMatcher(None, na, nb).ratio())
+    sub = 0.0
+    if is_ncaab and ta and tb and (ta <= tb or tb <= ta):
+        # e.g. {"new", "mexico", "state"} <= {"new", "mexico", "state", "aggies"}
+        sub = 0.88 if min(len(ta), len(tb)) >= 2 else 0.78
+    return max(jacc, sub, SequenceMatcher(None, na, nb).ratio())
 
 
 def _kickoff_compatible(poly_start: str, pinn_start: str, max_hours: float = 24.0) -> bool:
@@ -176,20 +188,21 @@ def _kickoff_compatible(poly_start: str, pinn_start: str, max_hours: float = 24.
         return True
 
 
-def _match_event(home: str, away: str, pinn_events: list[dict], is_nba: bool = False, poly_start: str = ""):
+def _match_event(home: str, away: str, pinn_events: list[dict], is_nba: bool = False, is_ncaab: bool = False, poly_start: str = ""):
     """Match a Polymarket game to a PinnFeed event. Returns (ev, swapped_bool) or (None, False)."""
     best = (0.0, None, False)
     for ev in pinn_events:
         if not _kickoff_compatible(poly_start, str(ev.get("startTime") or "")):
             continue
         ph, pa = ev.get("home", ""), ev.get("away", "")
-        s_norm = 0.5 * (_team_sim(home, ph, is_nba=is_nba) + _team_sim(away, pa, is_nba=is_nba))
-        s_swap = 0.5 * (_team_sim(home, pa, is_nba=is_nba) + _team_sim(away, ph, is_nba=is_nba))
+        s_norm = 0.5 * (_team_sim(home, ph, is_nba=is_nba, is_ncaab=is_ncaab) + _team_sim(away, pa, is_nba=is_nba, is_ncaab=is_ncaab))
+        s_swap = 0.5 * (_team_sim(home, pa, is_nba=is_nba, is_ncaab=is_ncaab) + _team_sim(away, ph, is_nba=is_nba, is_ncaab=is_ncaab))
         if s_norm >= s_swap and s_norm > best[0]:
             best = (s_norm, ev, False)
         elif s_swap > s_norm and s_swap > best[0]:
             best = (s_swap, ev, True)
-    if best[0] >= 0.62:
+    thresh = 0.70 if is_ncaab else 0.62
+    if best[0] >= thresh:
         return best[1], best[2]
     return None, False
 
@@ -302,8 +315,10 @@ def scan_pinnacle_shadow(market_rows: list[dict], clv_mids: dict | None = None) 
     for r in market_rows:
         sp = str(r.get("sport", ""))
         is_nba = sp.startswith("NBA")
+        is_ncaab = sp.startswith("NCAAB")
+        is_basket = is_nba or is_ncaab
         is_fb = sp.startswith("Football")
-        if not (is_fb or is_nba):
+        if not (is_fb or is_basket):
             continue
         ev_name = str(r.get("event", ""))
         if " vs. " not in ev_name:
@@ -313,13 +328,20 @@ def scan_pinnacle_shadow(market_rows: list[dict], clv_mids: dict | None = None) 
             continue
 
         t0, t1 = [x.strip() for x in ev_name.split(" vs. ", 1)]
-        pool = pinn_basket if is_nba else pinn_soccer
-        # NBA Polymarket titles are "Away vs. Home"; Football titles are "Home vs. Away"
-        p_ev, swapped = _match_event(t1 if is_nba else t0, t0 if is_nba else t1, pool, is_nba=is_nba, poly_start=g_start)
+        pool = pinn_basket if is_basket else pinn_soccer
+        # US Basketball Polymarket titles are "Away vs. Home"; Football titles are "Home vs. Away"
+        p_ev, swapped = _match_event(
+            t1 if is_basket else t0,
+            t0 if is_basket else t1,
+            pool,
+            is_nba=is_nba,
+            is_ncaab=is_ncaab,
+            poly_start=g_start,
+        )
         if not p_ev:
             continue
         p_fair, odd_fair = _lookup_pinn_prob(
-            p_ev, swapped, str(r.get("market_kind", "")), float(r.get("line", 0.0)), is_nba=is_nba
+            p_ev, swapped, str(r.get("market_kind", "")), float(r.get("line", 0.0)), is_nba=is_basket
         )
         if p_fair is None or odd_fair is None:
             continue
